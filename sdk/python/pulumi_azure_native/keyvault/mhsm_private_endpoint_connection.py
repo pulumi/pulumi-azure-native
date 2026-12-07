@@ -33,14 +33,14 @@ class MHSMPrivateEndpointConnectionArgs:
         """
         The set of arguments for constructing a MHSMPrivateEndpointConnection resource.
 
-        :param pulumi.Input[_builtins.str] name: Name of the managed HSM Pool
-        :param pulumi.Input[_builtins.str] resource_group_name: Name of the resource group that contains the managed HSM pool.
-        :param pulumi.Input['ManagedServiceIdentityArgs'] identity: Managed service identity (system assigned and/or user assigned identities)
-        :param pulumi.Input[_builtins.str] location: The supported Azure location where the managed HSM Pool should be created.
+        :param pulumi.Input[_builtins.str] name: The name of the managed HSM Pool.
+        :param pulumi.Input[_builtins.str] resource_group_name: The name of the resource group. The name is case insensitive.
+        :param pulumi.Input['ManagedServiceIdentityArgs'] identity: Managed service identity
+        :param pulumi.Input[_builtins.str] location: The geo-location where the resource lives
         :param pulumi.Input[_builtins.str] private_endpoint_connection_name: Name of the private endpoint connection associated with the managed hsm pool.
         :param pulumi.Input['MHSMPrivateLinkServiceConnectionStateArgs'] private_link_service_connection_state: Approval state of the private link connection.
         :param pulumi.Input['ManagedHsmSkuArgs'] sku: SKU details
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Resource tags
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Resource tags.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "resource_group_name", resource_group_name)
@@ -61,7 +61,7 @@ class MHSMPrivateEndpointConnectionArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[_builtins.str]:
         """
-        Name of the managed HSM Pool
+        The name of the managed HSM Pool.
         """
         return pulumi.get(self, "name")
 
@@ -73,7 +73,7 @@ class MHSMPrivateEndpointConnectionArgs:
     @pulumi.getter(name="resourceGroupName")
     def resource_group_name(self) -> pulumi.Input[_builtins.str]:
         """
-        Name of the resource group that contains the managed HSM pool.
+        The name of the resource group. The name is case insensitive.
         """
         return pulumi.get(self, "resource_group_name")
 
@@ -85,7 +85,7 @@ class MHSMPrivateEndpointConnectionArgs:
     @pulumi.getter
     def identity(self) -> pulumi.Input[Optional['ManagedServiceIdentityArgs']]:
         """
-        Managed service identity (system assigned and/or user assigned identities)
+        Managed service identity
         """
         return pulumi.get(self, "identity")
 
@@ -97,7 +97,7 @@ class MHSMPrivateEndpointConnectionArgs:
     @pulumi.getter
     def location(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The supported Azure location where the managed HSM Pool should be created.
+        The geo-location where the resource lives
         """
         return pulumi.get(self, "location")
 
@@ -145,7 +145,7 @@ class MHSMPrivateEndpointConnectionArgs:
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        Resource tags
+        Resource tags.
         """
         return pulumi.get(self, "tags")
 
@@ -172,20 +172,20 @@ class MHSMPrivateEndpointConnection(pulumi.CustomResource):
         """
         Private endpoint connection resource.
 
-        Uses Azure REST API version 2024-11-01. In version 2.x of the Azure Native provider, it used API version 2023-02-01.
+        Uses Azure REST API version 2026-02-01. In version 2.x of the Azure Native provider, it used API version 2023-02-01.
 
-        Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-12-01-preview, 2025-05-01, 2026-02-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+        Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-11-01, 2024-12-01-preview, 2025-05-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['ManagedServiceIdentityArgs', 'ManagedServiceIdentityArgsDict']] identity: Managed service identity (system assigned and/or user assigned identities)
-        :param pulumi.Input[_builtins.str] location: The supported Azure location where the managed HSM Pool should be created.
-        :param pulumi.Input[_builtins.str] name: Name of the managed HSM Pool
+        :param pulumi.Input[Union['ManagedServiceIdentityArgs', 'ManagedServiceIdentityArgsDict']] identity: Managed service identity
+        :param pulumi.Input[_builtins.str] location: The geo-location where the resource lives
+        :param pulumi.Input[_builtins.str] name: The name of the managed HSM Pool.
         :param pulumi.Input[_builtins.str] private_endpoint_connection_name: Name of the private endpoint connection associated with the managed hsm pool.
         :param pulumi.Input[Union['MHSMPrivateLinkServiceConnectionStateArgs', 'MHSMPrivateLinkServiceConnectionStateArgsDict']] private_link_service_connection_state: Approval state of the private link connection.
-        :param pulumi.Input[_builtins.str] resource_group_name: Name of the resource group that contains the managed HSM pool.
+        :param pulumi.Input[_builtins.str] resource_group_name: The name of the resource group. The name is case insensitive.
         :param pulumi.Input[Union['ManagedHsmSkuArgs', 'ManagedHsmSkuArgsDict']] sku: SKU details
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Resource tags
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Resource tags.
         """
         ...
     @overload
@@ -196,9 +196,9 @@ class MHSMPrivateEndpointConnection(pulumi.CustomResource):
         """
         Private endpoint connection resource.
 
-        Uses Azure REST API version 2024-11-01. In version 2.x of the Azure Native provider, it used API version 2023-02-01.
+        Uses Azure REST API version 2026-02-01. In version 2.x of the Azure Native provider, it used API version 2023-02-01.
 
-        Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-12-01-preview, 2025-05-01, 2026-02-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+        Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-11-01, 2024-12-01-preview, 2025-05-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 
         :param str resource_name: The name of the resource.
         :param MHSMPrivateEndpointConnectionArgs args: The arguments to use to populate this resource's properties.
@@ -308,7 +308,7 @@ class MHSMPrivateEndpointConnection(pulumi.CustomResource):
     @pulumi.getter
     def identity(self) -> pulumi.Output[Optional['outputs.ManagedServiceIdentityResponse']]:
         """
-        Managed service identity (system assigned and/or user assigned identities)
+        Managed service identity
         """
         return pulumi.get(self, "identity")
 
@@ -316,7 +316,7 @@ class MHSMPrivateEndpointConnection(pulumi.CustomResource):
     @pulumi.getter
     def location(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The supported Azure location where the managed HSM Pool should be created.
+        The geo-location where the resource lives
         """
         return pulumi.get(self, "location")
 
@@ -324,7 +324,7 @@ class MHSMPrivateEndpointConnection(pulumi.CustomResource):
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the managed HSM Pool.
+        The name of the resource
         """
         return pulumi.get(self, "name")
 
@@ -364,7 +364,7 @@ class MHSMPrivateEndpointConnection(pulumi.CustomResource):
     @pulumi.getter(name="systemData")
     def system_data(self) -> pulumi.Output['outputs.SystemDataResponse']:
         """
-        Metadata pertaining to creation and last modification of the key vault resource.
+        Azure Resource Manager metadata containing createdBy and modifiedBy information.
         """
         return pulumi.get(self, "system_data")
 
@@ -372,7 +372,7 @@ class MHSMPrivateEndpointConnection(pulumi.CustomResource):
     @pulumi.getter
     def tags(self) -> pulumi.Output[Optional[Mapping[str, _builtins.str]]]:
         """
-        Resource tags
+        Resource tags.
         """
         return pulumi.get(self, "tags")
 
@@ -380,7 +380,7 @@ class MHSMPrivateEndpointConnection(pulumi.CustomResource):
     @pulumi.getter
     def type(self) -> pulumi.Output[_builtins.str]:
         """
-        The resource type of the managed HSM Pool.
+        The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
         """
         return pulumi.get(self, "type")
 

@@ -71,7 +71,7 @@ class GetManagedHsmResult:
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The Azure Resource Manager resource ID for the managed HSM Pool.
+        Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
         """
         return pulumi.get(self, "id")
 
@@ -79,7 +79,7 @@ class GetManagedHsmResult:
     @pulumi.getter
     def identity(self) -> Optional['outputs.ManagedServiceIdentityResponse']:
         """
-        Managed service identity (system assigned and/or user assigned identities)
+        Managed service identity
         """
         return pulumi.get(self, "identity")
 
@@ -87,7 +87,7 @@ class GetManagedHsmResult:
     @pulumi.getter
     def location(self) -> Optional[_builtins.str]:
         """
-        The supported Azure location where the managed HSM Pool should be created.
+        The geo-location where the resource lives
         """
         return pulumi.get(self, "location")
 
@@ -95,7 +95,7 @@ class GetManagedHsmResult:
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The name of the managed HSM Pool.
+        The name of the resource
         """
         return pulumi.get(self, "name")
 
@@ -119,7 +119,7 @@ class GetManagedHsmResult:
     @pulumi.getter(name="systemData")
     def system_data(self) -> 'outputs.SystemDataResponse':
         """
-        Metadata pertaining to creation and last modification of the key vault resource.
+        Azure Resource Manager metadata containing createdBy and modifiedBy information.
         """
         return pulumi.get(self, "system_data")
 
@@ -127,7 +127,7 @@ class GetManagedHsmResult:
     @pulumi.getter
     def tags(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        Resource tags
+        Resource tags.
         """
         return pulumi.get(self, "tags")
 
@@ -135,7 +135,7 @@ class GetManagedHsmResult:
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The resource type of the managed HSM Pool.
+        The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
         """
         return pulumi.get(self, "type")
 
@@ -164,12 +164,12 @@ def get_managed_hsm(name: Optional[_builtins.str] = None,
     """
     Gets the specified managed HSM Pool.
 
-    Uses Azure REST API version 2024-11-01.
+    Uses Azure REST API version 2026-02-01.
 
-    Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-12-01-preview, 2025-05-01, 2026-02-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+    Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-11-01, 2024-12-01-preview, 2025-05-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 
     :param _builtins.str name: The name of the managed HSM Pool.
-    :param _builtins.str resource_group_name: Name of the resource group that contains the managed HSM pool.
+    :param _builtins.str resource_group_name: The name of the resource group. The name is case insensitive.
     """
     __args__ = dict()
     __args__['name'] = name
@@ -194,12 +194,12 @@ def get_managed_hsm_output(name: pulumi.Input[Optional[_builtins.str]] = None,
     """
     Gets the specified managed HSM Pool.
 
-    Uses Azure REST API version 2024-11-01.
+    Uses Azure REST API version 2026-02-01.
 
-    Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-12-01-preview, 2025-05-01, 2026-02-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+    Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-11-01, 2024-12-01-preview, 2025-05-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 
     :param _builtins.str name: The name of the managed HSM Pool.
-    :param _builtins.str resource_group_name: Name of the resource group that contains the managed HSM pool.
+    :param _builtins.str resource_group_name: The name of the resource group. The name is case insensitive.
     """
     __args__ = dict()
     __args__['name'] = name

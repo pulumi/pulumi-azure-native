@@ -30,9 +30,9 @@ class SecretArgs:
         The set of arguments for constructing a Secret resource.
 
         :param pulumi.Input['SecretPropertiesArgs'] properties: Properties of the secret
-        :param pulumi.Input[_builtins.str] resource_group_name: The name of the Resource Group to which the vault belongs.
-        :param pulumi.Input[_builtins.str] vault_name: Name of the vault
-        :param pulumi.Input[_builtins.str] secret_name: Name of the secret. The value you provide may be copied globally for the purpose of running the service. The value provided should not include personally identifiable or sensitive information.
+        :param pulumi.Input[_builtins.str] resource_group_name: The name of the resource group. The name is case insensitive.
+        :param pulumi.Input[_builtins.str] vault_name: The name of the vault.
+        :param pulumi.Input[_builtins.str] secret_name: The name of the secret.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tags that will be assigned to the secret.
         """
         pulumi.set(__self__, "properties", properties)
@@ -59,7 +59,7 @@ class SecretArgs:
     @pulumi.getter(name="resourceGroupName")
     def resource_group_name(self) -> pulumi.Input[_builtins.str]:
         """
-        The name of the Resource Group to which the vault belongs.
+        The name of the resource group. The name is case insensitive.
         """
         return pulumi.get(self, "resource_group_name")
 
@@ -71,7 +71,7 @@ class SecretArgs:
     @pulumi.getter(name="vaultName")
     def vault_name(self) -> pulumi.Input[_builtins.str]:
         """
-        Name of the vault
+        The name of the vault.
         """
         return pulumi.get(self, "vault_name")
 
@@ -83,7 +83,7 @@ class SecretArgs:
     @pulumi.getter(name="secretName")
     def secret_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Name of the secret. The value you provide may be copied globally for the purpose of running the service. The value provided should not include personally identifiable or sensitive information.
+        The name of the secret.
         """
         return pulumi.get(self, "secret_name")
 
@@ -119,17 +119,17 @@ class Secret(pulumi.CustomResource):
         """
         Resource information with extended details.
 
-        Uses Azure REST API version 2024-11-01. In version 2.x of the Azure Native provider, it used API version 2023-02-01.
+        Uses Azure REST API version 2026-02-01. In version 2.x of the Azure Native provider, it used API version 2023-02-01.
 
-        Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-12-01-preview, 2025-05-01, 2026-02-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+        Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-11-01, 2024-12-01-preview, 2025-05-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union['SecretPropertiesArgs', 'SecretPropertiesArgsDict']] properties: Properties of the secret
-        :param pulumi.Input[_builtins.str] resource_group_name: The name of the Resource Group to which the vault belongs.
-        :param pulumi.Input[_builtins.str] secret_name: Name of the secret. The value you provide may be copied globally for the purpose of running the service. The value provided should not include personally identifiable or sensitive information.
+        :param pulumi.Input[_builtins.str] resource_group_name: The name of the resource group. The name is case insensitive.
+        :param pulumi.Input[_builtins.str] secret_name: The name of the secret.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tags that will be assigned to the secret.
-        :param pulumi.Input[_builtins.str] vault_name: Name of the vault
+        :param pulumi.Input[_builtins.str] vault_name: The name of the vault.
         """
         ...
     @overload
@@ -140,9 +140,9 @@ class Secret(pulumi.CustomResource):
         """
         Resource information with extended details.
 
-        Uses Azure REST API version 2024-11-01. In version 2.x of the Azure Native provider, it used API version 2023-02-01.
+        Uses Azure REST API version 2026-02-01. In version 2.x of the Azure Native provider, it used API version 2023-02-01.
 
-        Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-12-01-preview, 2025-05-01, 2026-02-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+        Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-11-01, 2024-12-01-preview, 2025-05-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 
         :param str resource_name: The name of the resource.
         :param SecretArgs args: The arguments to use to populate this resource's properties.
@@ -187,6 +187,7 @@ class Secret(pulumi.CustomResource):
             __props__.__dict__["azure_api_version"] = None
             __props__.__dict__["location"] = None
             __props__.__dict__["name"] = None
+            __props__.__dict__["system_data"] = None
             __props__.__dict__["type"] = None
         alias_opts = pulumi.ResourceOptions(aliases=[pulumi.Alias(type_="azure-native:keyvault/v20161001:Secret"), pulumi.Alias(type_="azure-native:keyvault/v20180214:Secret"), pulumi.Alias(type_="azure-native:keyvault/v20180214preview:Secret"), pulumi.Alias(type_="azure-native:keyvault/v20190901:Secret"), pulumi.Alias(type_="azure-native:keyvault/v20200401preview:Secret"), pulumi.Alias(type_="azure-native:keyvault/v20210401preview:Secret"), pulumi.Alias(type_="azure-native:keyvault/v20210601preview:Secret"), pulumi.Alias(type_="azure-native:keyvault/v20211001:Secret"), pulumi.Alias(type_="azure-native:keyvault/v20211101preview:Secret"), pulumi.Alias(type_="azure-native:keyvault/v20220201preview:Secret"), pulumi.Alias(type_="azure-native:keyvault/v20220701:Secret"), pulumi.Alias(type_="azure-native:keyvault/v20221101:Secret"), pulumi.Alias(type_="azure-native:keyvault/v20230201:Secret"), pulumi.Alias(type_="azure-native:keyvault/v20230701:Secret"), pulumi.Alias(type_="azure-native:keyvault/v20240401preview:Secret"), pulumi.Alias(type_="azure-native:keyvault/v20241101:Secret"), pulumi.Alias(type_="azure-native:keyvault/v20241201preview:Secret"), pulumi.Alias(type_="azure-native:keyvault/v20250501:Secret"), pulumi.Alias(type_="azure-native:keyvault/v20260201:Secret"), pulumi.Alias(type_="azure-native:keyvault/v20260301preview:Secret")])
         opts = pulumi.ResourceOptions.merge(opts, alias_opts)
@@ -216,6 +217,7 @@ class Secret(pulumi.CustomResource):
         __props__.__dict__["location"] = None
         __props__.__dict__["name"] = None
         __props__.__dict__["properties"] = None
+        __props__.__dict__["system_data"] = None
         __props__.__dict__["tags"] = None
         __props__.__dict__["type"] = None
         return Secret(resource_name, opts=opts, __props__=__props__)
@@ -240,7 +242,7 @@ class Secret(pulumi.CustomResource):
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        Name of the key vault resource.
+        The name of the resource
         """
         return pulumi.get(self, "name")
 
@@ -251,6 +253,14 @@ class Secret(pulumi.CustomResource):
         Properties of the secret
         """
         return pulumi.get(self, "properties")
+
+    @_builtins.property
+    @pulumi.getter(name="systemData")
+    def system_data(self) -> pulumi.Output['outputs.SystemDataResponse']:
+        """
+        Azure Resource Manager metadata containing createdBy and modifiedBy information.
+        """
+        return pulumi.get(self, "system_data")
 
     @_builtins.property
     @pulumi.getter
@@ -264,7 +274,7 @@ class Secret(pulumi.CustomResource):
     @pulumi.getter
     def type(self) -> pulumi.Output[_builtins.str]:
         """
-        Resource type of the key vault resource.
+        The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
         """
         return pulumi.get(self, "type")
 

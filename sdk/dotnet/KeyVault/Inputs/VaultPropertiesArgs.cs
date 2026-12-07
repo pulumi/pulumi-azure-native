@@ -102,7 +102,6 @@ namespace Pulumi.AzureNative.KeyVault.Inputs
 
         public VaultPropertiesArgs()
         {
-            EnableRbacAuthorization = false;
             EnableSoftDelete = true;
             EnabledForDeployment = false;
             EnabledForDiskEncryption = false;

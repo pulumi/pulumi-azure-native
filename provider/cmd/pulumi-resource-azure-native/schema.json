@@ -390981,7 +390981,7 @@
             "properties": {
                 "applicationId": {
                     "type": "string",
-                    "description": " Application ID of the client making request on behalf of a principal"
+                    "description": "Application ID of the client making request on behalf of a principal"
                 },
                 "objectId": {
                     "type": "string",
@@ -391009,7 +391009,7 @@
             "properties": {
                 "applicationId": {
                     "type": "string",
-                    "description": " Application ID of the client making request on behalf of a principal"
+                    "description": "Application ID of the client making request on behalf of a principal"
                 },
                 "objectId": {
                     "type": "string",
@@ -391055,6 +391055,7 @@
             "type": "string",
             "enum": [
                 {
+                    "name": "None",
                     "value": "None"
                 }
             ]
@@ -391063,54 +391064,71 @@
             "type": "string",
             "enum": [
                 {
+                    "name": "all",
                     "value": "all"
                 },
                 {
+                    "name": "get",
                     "value": "get"
                 },
                 {
+                    "name": "list",
                     "value": "list"
                 },
                 {
+                    "name": "delete",
                     "value": "delete"
                 },
                 {
+                    "name": "create",
                     "value": "create"
                 },
                 {
+                    "name": "import",
                     "value": "import"
                 },
                 {
+                    "name": "update",
                     "value": "update"
                 },
                 {
+                    "name": "managecontacts",
                     "value": "managecontacts"
                 },
                 {
+                    "name": "getissuers",
                     "value": "getissuers"
                 },
                 {
+                    "name": "listissuers",
                     "value": "listissuers"
                 },
                 {
+                    "name": "setissuers",
                     "value": "setissuers"
                 },
                 {
+                    "name": "deleteissuers",
                     "value": "deleteissuers"
                 },
                 {
+                    "name": "manageissuers",
                     "value": "manageissuers"
                 },
                 {
+                    "name": "recover",
                     "value": "recover"
                 },
                 {
+                    "name": "purge",
                     "value": "purge"
                 },
                 {
+                    "name": "backup",
                     "value": "backup"
                 },
                 {
+                    "name": "restore",
                     "value": "restore"
                 }
             ]
@@ -391158,15 +391176,19 @@
             "type": "string",
             "enum": [
                 {
+                    "name": "P-256",
                     "value": "P-256"
                 },
                 {
+                    "name": "P-384",
                     "value": "P-384"
                 },
                 {
+                    "name": "P-521",
                     "value": "P-521"
                 },
                 {
+                    "name": "P-256K",
                     "value": "P-256K"
                 }
             ]
@@ -391176,27 +391198,35 @@
             "type": "string",
             "enum": [
                 {
+                    "name": "encrypt",
                     "value": "encrypt"
                 },
                 {
+                    "name": "decrypt",
                     "value": "decrypt"
                 },
                 {
+                    "name": "sign",
                     "value": "sign"
                 },
                 {
+                    "name": "verify",
                     "value": "verify"
                 },
                 {
+                    "name": "wrapKey",
                     "value": "wrapKey"
                 },
                 {
+                    "name": "unwrapKey",
                     "value": "unwrapKey"
                 },
                 {
+                    "name": "import",
                     "value": "import"
                 },
                 {
+                    "name": "release",
                     "value": "release"
                 }
             ]
@@ -391206,15 +391236,19 @@
             "type": "string",
             "enum": [
                 {
+                    "name": "EC",
                     "value": "EC"
                 },
                 {
+                    "name": "EC-HSM",
                     "value": "EC-HSM"
                 },
                 {
+                    "name": "RSA",
                     "value": "RSA"
                 },
                 {
+                    "name": "RSA-HSM",
                     "value": "RSA-HSM"
                 }
             ]
@@ -391286,66 +391320,87 @@
             "type": "string",
             "enum": [
                 {
+                    "name": "all",
                     "value": "all"
                 },
                 {
+                    "name": "encrypt",
                     "value": "encrypt"
                 },
                 {
+                    "name": "decrypt",
                     "value": "decrypt"
                 },
                 {
+                    "name": "wrapKey",
                     "value": "wrapKey"
                 },
                 {
+                    "name": "unwrapKey",
                     "value": "unwrapKey"
                 },
                 {
+                    "name": "sign",
                     "value": "sign"
                 },
                 {
+                    "name": "verify",
                     "value": "verify"
                 },
                 {
+                    "name": "get",
                     "value": "get"
                 },
                 {
+                    "name": "list",
                     "value": "list"
                 },
                 {
+                    "name": "create",
                     "value": "create"
                 },
                 {
+                    "name": "update",
                     "value": "update"
                 },
                 {
+                    "name": "import",
                     "value": "import"
                 },
                 {
+                    "name": "delete",
                     "value": "delete"
                 },
                 {
+                    "name": "backup",
                     "value": "backup"
                 },
                 {
+                    "name": "restore",
                     "value": "restore"
                 },
                 {
+                    "name": "recover",
                     "value": "recover"
                 },
                 {
+                    "name": "purge",
                     "value": "purge"
                 },
                 {
+                    "name": "release",
                     "value": "release"
                 },
                 {
+                    "name": "rotate",
                     "value": "rotate"
                 },
                 {
+                    "name": "getrotationpolicy",
                     "value": "getrotationpolicy"
                 },
                 {
+                    "name": "setrotationpolicy",
                     "value": "setrotationpolicy"
                 }
             ]
@@ -391604,6 +391659,14 @@
                     },
                     "description": "The list of IP address rules."
                 },
+                "serviceTags": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "$ref": "#/types/azure-native:keyvault:MHSMServiceTagRule"
+                    },
+                    "description": "The list of service tags."
+                },
                 "virtualNetworkRules": {
                     "type": "array",
                     "items": {
@@ -391633,6 +391696,14 @@
                         "$ref": "#/types/azure-native:keyvault:MHSMIPRuleResponse"
                     },
                     "description": "The list of IP address rules."
+                },
+                "serviceTags": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "$ref": "#/types/azure-native:keyvault:MHSMServiceTagRuleResponse"
+                    },
+                    "description": "The list of service tags."
                 },
                 "virtualNetworkRules": {
                     "type": "array",
@@ -391738,6 +391809,32 @@
                 }
             },
             "type": "object"
+        },
+        "azure-native:keyvault:MHSMServiceTagRule": {
+            "description": "A rule governing the accessibility of a managed hsm pool from a specific service tags.",
+            "properties": {
+                "tag": {
+                    "type": "string",
+                    "description": "Name of the service tag."
+                }
+            },
+            "type": "object",
+            "required": [
+                "tag"
+            ]
+        },
+        "azure-native:keyvault:MHSMServiceTagRuleResponse": {
+            "description": "A rule governing the accessibility of a managed hsm pool from a specific service tags.",
+            "properties": {
+                "tag": {
+                    "type": "string",
+                    "description": "Name of the service tag."
+                }
+            },
+            "type": "object",
+            "required": [
+                "tag"
+            ]
         },
         "azure-native:keyvault:MHSMVirtualNetworkRule": {
             "description": "A rule governing the accessibility of a managed hsm pool from a specific virtual network.",
@@ -391961,9 +392058,11 @@
             "type": "string",
             "enum": [
                 {
+                    "name": "B",
                     "value": "B"
                 },
                 {
+                    "name": "C",
                     "value": "C"
                 }
             ]
@@ -392088,9 +392187,11 @@
             "type": "string",
             "enum": [
                 {
+                    "name": "Allow",
                     "value": "Allow"
                 },
                 {
+                    "name": "Deny",
                     "value": "Deny"
                 }
             ]
@@ -392100,9 +392201,11 @@
             "type": "string",
             "enum": [
                 {
+                    "name": "AzureServices",
                     "value": "AzureServices"
                 },
                 {
+                    "name": "None",
                     "value": "None"
                 }
             ]
@@ -392326,15 +392429,19 @@
             "type": "string",
             "enum": [
                 {
+                    "name": "Pending",
                     "value": "Pending"
                 },
                 {
+                    "name": "Approved",
                     "value": "Approved"
                 },
                 {
+                    "name": "Rejected",
                     "value": "Rejected"
                 },
                 {
+                    "name": "Disconnected",
                     "value": "Disconnected"
                 }
             ]
@@ -392394,9 +392501,11 @@
             "type": "string",
             "enum": [
                 {
+                    "name": "Enabled",
                     "value": "Enabled"
                 },
                 {
+                    "name": "Disabled",
                     "value": "Disabled"
                 }
             ]
@@ -392489,30 +392598,39 @@
             "type": "string",
             "enum": [
                 {
+                    "name": "all",
                     "value": "all"
                 },
                 {
+                    "name": "get",
                     "value": "get"
                 },
                 {
+                    "name": "list",
                     "value": "list"
                 },
                 {
+                    "name": "set",
                     "value": "set"
                 },
                 {
+                    "name": "delete",
                     "value": "delete"
                 },
                 {
+                    "name": "backup",
                     "value": "backup"
                 },
                 {
+                    "name": "restore",
                     "value": "restore"
                 },
                 {
+                    "name": "recover",
                     "value": "recover"
                 },
                 {
+                    "name": "purge",
                     "value": "purge"
                 }
             ]
@@ -392597,6 +392715,7 @@
             "type": "string",
             "enum": [
                 {
+                    "name": "A",
                     "value": "A"
                 }
             ]
@@ -392635,78 +392754,93 @@
             "type": "string",
             "enum": [
                 {
+                    "name": "all",
                     "value": "all"
                 },
                 {
+                    "name": "get",
                     "value": "get"
                 },
                 {
+                    "name": "list",
                     "value": "list"
                 },
                 {
+                    "name": "delete",
                     "value": "delete"
                 },
                 {
+                    "name": "set",
                     "value": "set"
                 },
                 {
+                    "name": "update",
                     "value": "update"
                 },
                 {
+                    "name": "regeneratekey",
                     "value": "regeneratekey"
                 },
                 {
+                    "name": "recover",
                     "value": "recover"
                 },
                 {
+                    "name": "purge",
                     "value": "purge"
                 },
                 {
+                    "name": "backup",
                     "value": "backup"
                 },
                 {
+                    "name": "restore",
                     "value": "restore"
                 },
                 {
+                    "name": "setsas",
                     "value": "setsas"
                 },
                 {
+                    "name": "listsas",
                     "value": "listsas"
                 },
                 {
+                    "name": "getsas",
                     "value": "getsas"
                 },
                 {
+                    "name": "deletesas",
                     "value": "deletesas"
                 }
             ]
         },
         "azure-native:keyvault:SystemDataResponse": {
-            "description": "Metadata pertaining to creation and last modification of the key vault resource.",
+            "description": "Metadata pertaining to creation and last modification of the resource.",
             "properties": {
                 "createdAt": {
                     "type": "string",
-                    "description": "The timestamp of the key vault resource creation (UTC)."
+                    "description": "The timestamp of resource creation (UTC)."
                 },
                 "createdBy": {
                     "type": "string",
-                    "description": "The identity that created the key vault resource."
+                    "description": "The identity that created the resource."
                 },
                 "createdByType": {
                     "type": "string",
-                    "description": "The type of identity that created the key vault resource."
+                    "description": "The type of identity that created the resource."
                 },
                 "lastModifiedAt": {
                     "type": "string",
-                    "description": "The timestamp of the key vault resource last modification (UTC)."
+                    "description": "The timestamp of resource last modification (UTC)"
                 },
                 "lastModifiedBy": {
                     "type": "string",
-                    "description": "The identity that last modified the key vault resource."
+                    "description": "The identity that last modified the resource."
                 },
                 "lastModifiedByType": {
                     "type": "string",
-                    "description": "The type of identity that last modified the key vault resource."
+                    "description": "The type of identity that last modified the resource."
                 }
             },
             "type": "object"
@@ -392776,8 +392910,7 @@
                 },
                 "enableRbacAuthorization": {
                     "type": "boolean",
-                    "description": "Property that controls how data actions are authorized. When true, the key vault will use Role Based Access Control (RBAC) for authorization of data actions, and the access policies specified in vault properties will be  ignored. When false, the key vault will use the access policies specified in vault properties, and any policy stored on Azure Resource Manager will be ignored. If null or not specified, the vault is created with the default value of false. Note that management actions are always authorized with RBAC.",
-                    "default": false
+                    "description": "Property that controls how data actions are authorized. When true, the key vault will use Role Based Access Control (RBAC) for authorization of data actions, and the access policies specified in vault properties will be  ignored. When false, the key vault will use the access policies specified in vault properties, and any policy stored on Azure Resource Manager will be ignored. If null or not specified, the vault is created with the default value of false. Note that management actions are always authorized with RBAC."
                 },
                 "enableSoftDelete": {
                     "type": "boolean",
@@ -392847,8 +392980,7 @@
                 },
                 "enableRbacAuthorization": {
                     "type": "boolean",
-                    "description": "Property that controls how data actions are authorized. When true, the key vault will use Role Based Access Control (RBAC) for authorization of data actions, and the access policies specified in vault properties will be  ignored. When false, the key vault will use the access policies specified in vault properties, and any policy stored on Azure Resource Manager will be ignored. If null or not specified, the vault is created with the default value of false. Note that management actions are always authorized with RBAC.",
-                    "default": false
+                    "description": "Property that controls how data actions are authorized. When true, the key vault will use Role Based Access Control (RBAC) for authorization of data actions, and the access policies specified in vault properties will be  ignored. When false, the key vault will use the access policies specified in vault properties, and any policy stored on Azure Resource Manager will be ignored. If null or not specified, the vault is created with the default value of false. Note that management actions are always authorized with RBAC."
                 },
                 "enableSoftDelete": {
                     "type": "boolean",
@@ -829994,7 +830126,7 @@
             ]
         },
         "azure-native:keyvault:Key": {
-            "description": "The key resource.\n\nUses Azure REST API version 2024-11-01. In version 2.x of the Azure Native provider, it used API version 2023-02-01.\n\nOther available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-12-01-preview, 2025-05-01, 2026-02-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.\n\n{{% examples %}}\n## Example Usage\n{{% example %}}\n### Create a key\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing AzureNative = Pulumi.AzureNative;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var key = new AzureNative.KeyVault.Key(\"key\", new()\n    {\n        KeyName = \"sample-key-name\",\n        Properties = new AzureNative.KeyVault.Inputs.KeyPropertiesArgs\n        {\n            Kty = AzureNative.KeyVault.JsonWebKeyType.RSA,\n        },\n        ResourceGroupName = \"sample-group\",\n        VaultName = \"sample-vault-name\",\n    });\n\n});\n\n\n```\n\n```go\npackage main\n\nimport (\n\tkeyvault \"github.com/pulumi/pulumi-azure-native-sdk/keyvault/v3\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := keyvault.NewKey(ctx, \"key\", \u0026keyvault.KeyArgs{\n\t\t\tKeyName: pulumi.String(\"sample-key-name\"),\n\t\t\tProperties: \u0026keyvault.KeyPropertiesArgs{\n\t\t\t\tKty: pulumi.String(keyvault.JsonWebKeyTypeRSA),\n\t\t\t},\n\t\t\tResourceGroupName: pulumi.String(\"sample-group\"),\n\t\t\tVaultName:         pulumi.String(\"sample-vault-name\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n\n```\n\n```hcl\nterraform {\n  required_providers {\n    azure-native = {\n      source = \"pulumi/azure-native\"\n    }\n  }\n}\n\nresource \"azure-native_keyvault_key\" \"key\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  key_name = \"sample-key-name\"\n  properties = {\n    kty = \"RSA\"\n  }\n  resource_group_name = \"sample-group\"\n  vault_name          = \"sample-vault-name\"\n}\n\n```\n\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.azurenative.keyvault.Key;\nimport com.pulumi.azurenative.keyvault.KeyArgs;\nimport com.pulumi.azurenative.keyvault.inputs.KeyPropertiesArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var key = new Key(\"key\", KeyArgs.builder()\n            .keyName(\"sample-key-name\")\n            .properties(KeyPropertiesArgs.builder()\n                .kty(\"RSA\")\n                .build())\n            .resourceGroupName(\"sample-group\")\n            .vaultName(\"sample-vault-name\")\n            .build());\n\n    }\n}\n\n```\n\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as azure_native from \"@pulumi/azure-native\";\n\nconst key = new azure_native.keyvault.Key(\"key\", {\n    keyName: \"sample-key-name\",\n    properties: {\n        kty: azure_native.keyvault.JsonWebKeyType.RSA,\n    },\n    resourceGroupName: \"sample-group\",\n    vaultName: \"sample-vault-name\",\n});\n\n```\n\n```python\nimport pulumi\nimport pulumi_azure_native as azure_native\n\nkey = azure_native.keyvault.Key(\"key\",\n    key_name=\"sample-key-name\",\n    properties={\n        \"kty\": azure_native.keyvault.JsonWebKeyType.RSA,\n    },\n    resource_group_name=\"sample-group\",\n    vault_name=\"sample-vault-name\")\n\n```\n\n```yaml\nresources:\n  key:\n    type: azure-native:keyvault:Key\n    properties:\n      keyName: sample-key-name\n      properties:\n        kty: RSA\n      resourceGroupName: sample-group\n      vaultName: sample-vault-name\n\n```\n\n{{% /example %}}\n{{% /examples %}}\n\n## Import\n\nAn existing resource can be imported using its type token, name, and identifier, e.g.\n\n```sh\n$ pulumi import azure-native:keyvault:Key sample-key-name /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.KeyVault/vaults/{vaultName}/keys/{keyName} \n```\n",
+            "description": "The key resource.\n\nUses Azure REST API version 2026-02-01. In version 2.x of the Azure Native provider, it used API version 2023-02-01.\n\nOther available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-11-01, 2024-12-01-preview, 2025-05-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.\n\n{{% examples %}}\n## Example Usage\n{{% example %}}\n### Create a key\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing AzureNative = Pulumi.AzureNative;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var key = new AzureNative.KeyVault.Key(\"key\", new()\n    {\n        KeyName = \"sample-key-name\",\n        Properties = new AzureNative.KeyVault.Inputs.KeyPropertiesArgs\n        {\n            Kty = AzureNative.KeyVault.JsonWebKeyType.RSA,\n        },\n        ResourceGroupName = \"sample-group\",\n        VaultName = \"sample-vault-name\",\n    });\n\n});\n\n\n```\n\n```go\npackage main\n\nimport (\n\tkeyvault \"github.com/pulumi/pulumi-azure-native-sdk/keyvault/v3\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := keyvault.NewKey(ctx, \"key\", \u0026keyvault.KeyArgs{\n\t\t\tKeyName: pulumi.String(\"sample-key-name\"),\n\t\t\tProperties: \u0026keyvault.KeyPropertiesArgs{\n\t\t\t\tKty: pulumi.String(keyvault.JsonWebKeyTypeRSA),\n\t\t\t},\n\t\t\tResourceGroupName: pulumi.String(\"sample-group\"),\n\t\t\tVaultName:         pulumi.String(\"sample-vault-name\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n\n```\n\n```hcl\nterraform {\n  required_providers {\n    azure-native = {\n      source = \"pulumi/azure-native\"\n    }\n  }\n}\n\nresource \"azure-native_keyvault_key\" \"key\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  key_name = \"sample-key-name\"\n  properties = {\n    kty = \"RSA\"\n  }\n  resource_group_name = \"sample-group\"\n  vault_name          = \"sample-vault-name\"\n}\n\n```\n\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.azurenative.keyvault.Key;\nimport com.pulumi.azurenative.keyvault.KeyArgs;\nimport com.pulumi.azurenative.keyvault.inputs.KeyPropertiesArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var key = new Key(\"key\", KeyArgs.builder()\n            .keyName(\"sample-key-name\")\n            .properties(KeyPropertiesArgs.builder()\n                .kty(\"RSA\")\n                .build())\n            .resourceGroupName(\"sample-group\")\n            .vaultName(\"sample-vault-name\")\n            .build());\n\n    }\n}\n\n```\n\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as azure_native from \"@pulumi/azure-native\";\n\nconst key = new azure_native.keyvault.Key(\"key\", {\n    keyName: \"sample-key-name\",\n    properties: {\n        kty: azure_native.keyvault.JsonWebKeyType.RSA,\n    },\n    resourceGroupName: \"sample-group\",\n    vaultName: \"sample-vault-name\",\n});\n\n```\n\n```python\nimport pulumi\nimport pulumi_azure_native as azure_native\n\nkey = azure_native.keyvault.Key(\"key\",\n    key_name=\"sample-key-name\",\n    properties={\n        \"kty\": azure_native.keyvault.JsonWebKeyType.RSA,\n    },\n    resource_group_name=\"sample-group\",\n    vault_name=\"sample-vault-name\")\n\n```\n\n```yaml\nresources:\n  key:\n    type: azure-native:keyvault:Key\n    properties:\n      keyName: sample-key-name\n      properties:\n        kty: RSA\n      resourceGroupName: sample-group\n      vaultName: sample-vault-name\n\n```\n\n{{% /example %}}\n{{% /examples %}}\n\n## Import\n\nAn existing resource can be imported using its type token, name, and identifier, e.g.\n\n```sh\n$ pulumi import azure-native:keyvault:Key sample-key-name /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.KeyVault/vaults/{vaultName}/keys/{keyName} \n```\n",
             "properties": {
                 "attributes": {
                     "type": "object",
@@ -830033,11 +830165,11 @@
                 },
                 "location": {
                     "type": "string",
-                    "description": "Azure location of the key vault resource."
+                    "description": "The supported Azure location where the managed HSM Pool should be created."
                 },
                 "name": {
                     "type": "string",
-                    "description": "Name of the key vault resource."
+                    "description": "The name of the resource"
                 },
                 "releasePolicy": {
                     "type": "object",
@@ -830049,16 +830181,21 @@
                     "$ref": "#/types/azure-native:keyvault:RotationPolicyResponse",
                     "description": "Key rotation policy in response. It will be used for both output and input. Omitted if empty"
                 },
+                "systemData": {
+                    "type": "object",
+                    "$ref": "#/types/azure-native:keyvault:SystemDataResponse",
+                    "description": "Azure Resource Manager metadata containing createdBy and modifiedBy information."
+                },
                 "tags": {
                     "type": "object",
                     "additionalProperties": {
                         "type": "string"
                     },
-                    "description": "Tags assigned to the key vault resource."
+                    "description": "Resource tags"
                 },
                 "type": {
                     "type": "string",
-                    "description": "Resource type of the key vault resource."
+                    "description": "The type of the resource. E.g. \"Microsoft.Compute/virtualMachines\" or \"Microsoft.Storage/storageAccounts\""
                 }
             },
             "type": "object",
@@ -830068,13 +830205,14 @@
                 "keyUriWithVersion",
                 "location",
                 "name",
+                "systemData",
                 "tags",
                 "type"
             ],
             "inputProperties": {
                 "keyName": {
                     "type": "string",
-                    "description": "The name of the key to be created. The value you provide may be copied globally for the purpose of running the service. The value provided should not include personally identifiable or sensitive information.",
+                    "description": "The name of the key to be retrieved.",
                     "willReplaceOnChanges": true
                 },
                 "properties": {
@@ -830084,7 +830222,7 @@
                 },
                 "resourceGroupName": {
                     "type": "string",
-                    "description": "The name of the resource group which contains the specified key vault.",
+                    "description": "The name of the resource group. The name is case insensitive.",
                     "willReplaceOnChanges": true
                 },
                 "tags": {
@@ -830096,7 +830234,7 @@
                 },
                 "vaultName": {
                     "type": "string",
-                    "description": "The name of the key vault which contains the key to be created.",
+                    "description": "The name of the vault which contains the key to be retrieved.",
                     "willReplaceOnChanges": true
                 }
             },
@@ -830110,15 +830248,15 @@
                 "properties": {
                     "resourceGroupName": {
                         "type": "string",
-                        "description": "The name of the resource group which contains the specified key vault."
+                        "description": "The name of the resource group. The name is case insensitive."
                     },
                     "subscriptionId": {
                         "type": "string",
-                        "description": "Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call."
+                        "description": "The ID of the target subscription. The value must be an UUID."
                     },
                     "vaultName": {
                         "type": "string",
-                        "description": "The name of the vault which contains the keys to be retrieved."
+                        "description": "The name of the vault which contains the key to be retrieved."
                     }
                 },
                 "type": "object",
@@ -830182,7 +830320,7 @@
             ]
         },
         "azure-native:keyvault:MHSMPrivateEndpointConnection": {
-            "description": "Private endpoint connection resource.\n\nUses Azure REST API version 2024-11-01. In version 2.x of the Azure Native provider, it used API version 2023-02-01.\n\nOther available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-12-01-preview, 2025-05-01, 2026-02-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.\n\n{{% examples %}}\n## Example Usage\n{{% example %}}\n### ManagedHsmPutPrivateEndpointConnection\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing AzureNative = Pulumi.AzureNative;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var mhsmPrivateEndpointConnection = new AzureNative.KeyVault.MHSMPrivateEndpointConnection(\"mhsmPrivateEndpointConnection\", new()\n    {\n        Name = \"sample-mhsm\",\n        PrivateEndpointConnectionName = \"sample-pec\",\n        PrivateLinkServiceConnectionState = new AzureNative.KeyVault.Inputs.MHSMPrivateLinkServiceConnectionStateArgs\n        {\n            Description = \"My name is Joe and I'm approving this.\",\n            Status = AzureNative.KeyVault.PrivateEndpointServiceConnectionStatus.Approved,\n        },\n        ResourceGroupName = \"sample-group\",\n    });\n\n});\n\n\n```\n\n```go\npackage main\n\nimport (\n\tkeyvault \"github.com/pulumi/pulumi-azure-native-sdk/keyvault/v3\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := keyvault.NewMHSMPrivateEndpointConnection(ctx, \"mhsmPrivateEndpointConnection\", \u0026keyvault.MHSMPrivateEndpointConnectionArgs{\n\t\t\tName:                          pulumi.String(\"sample-mhsm\"),\n\t\t\tPrivateEndpointConnectionName: pulumi.String(\"sample-pec\"),\n\t\t\tPrivateLinkServiceConnectionState: \u0026keyvault.MHSMPrivateLinkServiceConnectionStateArgs{\n\t\t\t\tDescription: pulumi.String(\"My name is Joe and I'm approving this.\"),\n\t\t\t\tStatus:      pulumi.String(keyvault.PrivateEndpointServiceConnectionStatusApproved),\n\t\t\t},\n\t\t\tResourceGroupName: pulumi.String(\"sample-group\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n\n```\n\n```hcl\nterraform {\n  required_providers {\n    azure-native = {\n      source = \"pulumi/azure-native\"\n    }\n  }\n}\n\nresource \"azure-native_keyvault_m_h_s_m_private_endpoint_connection\" \"mhsmPrivateEndpointConnection\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  name                             = \"sample-mhsm\"\n  private_endpoint_connection_name = \"sample-pec\"\n  private_link_service_connection_state = {\n    description = \"My name is Joe and I'm approving this.\"\n    status      = \"Approved\"\n  }\n  resource_group_name = \"sample-group\"\n}\n\n```\n\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.azurenative.keyvault.MHSMPrivateEndpointConnection;\nimport com.pulumi.azurenative.keyvault.MHSMPrivateEndpointConnectionArgs;\nimport com.pulumi.azurenative.keyvault.inputs.MHSMPrivateLinkServiceConnectionStateArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var mhsmPrivateEndpointConnection = new MHSMPrivateEndpointConnection(\"mhsmPrivateEndpointConnection\", MHSMPrivateEndpointConnectionArgs.builder()\n            .name(\"sample-mhsm\")\n            .privateEndpointConnectionName(\"sample-pec\")\n            .privateLinkServiceConnectionState(MHSMPrivateLinkServiceConnectionStateArgs.builder()\n                .description(\"My name is Joe and I'm approving this.\")\n                .status(\"Approved\")\n                .build())\n            .resourceGroupName(\"sample-group\")\n            .build());\n\n    }\n}\n\n```\n\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as azure_native from \"@pulumi/azure-native\";\n\nconst mhsmPrivateEndpointConnection = new azure_native.keyvault.MHSMPrivateEndpointConnection(\"mhsmPrivateEndpointConnection\", {\n    name: \"sample-mhsm\",\n    privateEndpointConnectionName: \"sample-pec\",\n    privateLinkServiceConnectionState: {\n        description: \"My name is Joe and I'm approving this.\",\n        status: azure_native.keyvault.PrivateEndpointServiceConnectionStatus.Approved,\n    },\n    resourceGroupName: \"sample-group\",\n});\n\n```\n\n```python\nimport pulumi\nimport pulumi_azure_native as azure_native\n\nmhsm_private_endpoint_connection = azure_native.keyvault.MHSMPrivateEndpointConnection(\"mhsmPrivateEndpointConnection\",\n    name=\"sample-mhsm\",\n    private_endpoint_connection_name=\"sample-pec\",\n    private_link_service_connection_state={\n        \"description\": \"My name is Joe and I'm approving this.\",\n        \"status\": azure_native.keyvault.PrivateEndpointServiceConnectionStatus.APPROVED,\n    },\n    resource_group_name=\"sample-group\")\n\n```\n\n```yaml\nresources:\n  mhsmPrivateEndpointConnection:\n    type: azure-native:keyvault:MHSMPrivateEndpointConnection\n    properties:\n      name: sample-mhsm\n      privateEndpointConnectionName: sample-pec\n      privateLinkServiceConnectionState:\n        description: My name is Joe and I'm approving this.\n        status: Approved\n      resourceGroupName: sample-group\n\n```\n\n{{% /example %}}\n{{% /examples %}}\n\n## Import\n\nAn existing resource can be imported using its type token, name, and identifier, e.g.\n\n```sh\n$ pulumi import azure-native:keyvault:MHSMPrivateEndpointConnection sample-pec /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.KeyVault/managedHSMs/{name}/privateEndpointConnections/{privateEndpointConnectionName} \n```\n",
+            "description": "Private endpoint connection resource.\n\nUses Azure REST API version 2026-02-01. In version 2.x of the Azure Native provider, it used API version 2023-02-01.\n\nOther available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-11-01, 2024-12-01-preview, 2025-05-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.\n\n{{% examples %}}\n## Example Usage\n{{% example %}}\n### ManagedHsmPutPrivateEndpointConnection\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing AzureNative = Pulumi.AzureNative;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var mhsmPrivateEndpointConnection = new AzureNative.KeyVault.MHSMPrivateEndpointConnection(\"mhsmPrivateEndpointConnection\", new()\n    {\n        Name = \"sample-mhsm\",\n        PrivateEndpointConnectionName = \"sample-pec\",\n        PrivateLinkServiceConnectionState = new AzureNative.KeyVault.Inputs.MHSMPrivateLinkServiceConnectionStateArgs\n        {\n            Description = \"My name is Joe and I'm approving this.\",\n            Status = AzureNative.KeyVault.PrivateEndpointServiceConnectionStatus.Approved,\n        },\n        ResourceGroupName = \"sample-group\",\n    });\n\n});\n\n\n```\n\n```go\npackage main\n\nimport (\n\tkeyvault \"github.com/pulumi/pulumi-azure-native-sdk/keyvault/v3\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := keyvault.NewMHSMPrivateEndpointConnection(ctx, \"mhsmPrivateEndpointConnection\", \u0026keyvault.MHSMPrivateEndpointConnectionArgs{\n\t\t\tName:                          pulumi.String(\"sample-mhsm\"),\n\t\t\tPrivateEndpointConnectionName: pulumi.String(\"sample-pec\"),\n\t\t\tPrivateLinkServiceConnectionState: \u0026keyvault.MHSMPrivateLinkServiceConnectionStateArgs{\n\t\t\t\tDescription: pulumi.String(\"My name is Joe and I'm approving this.\"),\n\t\t\t\tStatus:      pulumi.String(keyvault.PrivateEndpointServiceConnectionStatusApproved),\n\t\t\t},\n\t\t\tResourceGroupName: pulumi.String(\"sample-group\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n\n```\n\n```hcl\nterraform {\n  required_providers {\n    azure-native = {\n      source = \"pulumi/azure-native\"\n    }\n  }\n}\n\nresource \"azure-native_keyvault_m_h_s_m_private_endpoint_connection\" \"mhsmPrivateEndpointConnection\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  name                             = \"sample-mhsm\"\n  private_endpoint_connection_name = \"sample-pec\"\n  private_link_service_connection_state = {\n    description = \"My name is Joe and I'm approving this.\"\n    status      = \"Approved\"\n  }\n  resource_group_name = \"sample-group\"\n}\n\n```\n\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.azurenative.keyvault.MHSMPrivateEndpointConnection;\nimport com.pulumi.azurenative.keyvault.MHSMPrivateEndpointConnectionArgs;\nimport com.pulumi.azurenative.keyvault.inputs.MHSMPrivateLinkServiceConnectionStateArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var mhsmPrivateEndpointConnection = new MHSMPrivateEndpointConnection(\"mhsmPrivateEndpointConnection\", MHSMPrivateEndpointConnectionArgs.builder()\n            .name(\"sample-mhsm\")\n            .privateEndpointConnectionName(\"sample-pec\")\n            .privateLinkServiceConnectionState(MHSMPrivateLinkServiceConnectionStateArgs.builder()\n                .description(\"My name is Joe and I'm approving this.\")\n                .status(\"Approved\")\n                .build())\n            .resourceGroupName(\"sample-group\")\n            .build());\n\n    }\n}\n\n```\n\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as azure_native from \"@pulumi/azure-native\";\n\nconst mhsmPrivateEndpointConnection = new azure_native.keyvault.MHSMPrivateEndpointConnection(\"mhsmPrivateEndpointConnection\", {\n    name: \"sample-mhsm\",\n    privateEndpointConnectionName: \"sample-pec\",\n    privateLinkServiceConnectionState: {\n        description: \"My name is Joe and I'm approving this.\",\n        status: azure_native.keyvault.PrivateEndpointServiceConnectionStatus.Approved,\n    },\n    resourceGroupName: \"sample-group\",\n});\n\n```\n\n```python\nimport pulumi\nimport pulumi_azure_native as azure_native\n\nmhsm_private_endpoint_connection = azure_native.keyvault.MHSMPrivateEndpointConnection(\"mhsmPrivateEndpointConnection\",\n    name=\"sample-mhsm\",\n    private_endpoint_connection_name=\"sample-pec\",\n    private_link_service_connection_state={\n        \"description\": \"My name is Joe and I'm approving this.\",\n        \"status\": azure_native.keyvault.PrivateEndpointServiceConnectionStatus.APPROVED,\n    },\n    resource_group_name=\"sample-group\")\n\n```\n\n```yaml\nresources:\n  mhsmPrivateEndpointConnection:\n    type: azure-native:keyvault:MHSMPrivateEndpointConnection\n    properties:\n      name: sample-mhsm\n      privateEndpointConnectionName: sample-pec\n      privateLinkServiceConnectionState:\n        description: My name is Joe and I'm approving this.\n        status: Approved\n      resourceGroupName: sample-group\n\n```\n\n{{% /example %}}\n{{% /examples %}}\n\n## Import\n\nAn existing resource can be imported using its type token, name, and identifier, e.g.\n\n```sh\n$ pulumi import azure-native:keyvault:MHSMPrivateEndpointConnection sample-pec /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.KeyVault/managedHSMs/{name}/privateEndpointConnections/{privateEndpointConnectionName} \n```\n",
             "properties": {
                 "azureApiVersion": {
                     "type": "string",
@@ -830195,15 +830333,15 @@
                 "identity": {
                     "type": "object",
                     "$ref": "#/types/azure-native:keyvault:ManagedServiceIdentityResponse",
-                    "description": "Managed service identity (system assigned and/or user assigned identities)"
+                    "description": "Managed service identity"
                 },
                 "location": {
                     "type": "string",
-                    "description": "The supported Azure location where the managed HSM Pool should be created."
+                    "description": "The geo-location where the resource lives"
                 },
                 "name": {
                     "type": "string",
-                    "description": "The name of the managed HSM Pool."
+                    "description": "The name of the resource"
                 },
                 "privateEndpoint": {
                     "type": "object",
@@ -830227,18 +830365,18 @@
                 "systemData": {
                     "type": "object",
                     "$ref": "#/types/azure-native:keyvault:SystemDataResponse",
-                    "description": "Metadata pertaining to creation and last modification of the key vault resource."
+                    "description": "Azure Resource Manager metadata containing createdBy and modifiedBy information."
                 },
                 "tags": {
                     "type": "object",
                     "additionalProperties": {
                         "type": "string"
                     },
-                    "description": "Resource tags"
+                    "description": "Resource tags."
                 },
                 "type": {
                     "type": "string",
-                    "description": "The resource type of the managed HSM Pool."
+                    "description": "The type of the resource. E.g. \"Microsoft.Compute/virtualMachines\" or \"Microsoft.Storage/storageAccounts\""
                 }
             },
             "type": "object",
@@ -830253,16 +830391,16 @@
                 "identity": {
                     "type": "object",
                     "$ref": "#/types/azure-native:keyvault:ManagedServiceIdentity",
-                    "description": "Managed service identity (system assigned and/or user assigned identities)"
+                    "description": "Managed service identity"
                 },
                 "location": {
                     "type": "string",
-                    "description": "The supported Azure location where the managed HSM Pool should be created.",
+                    "description": "The geo-location where the resource lives",
                     "willReplaceOnChanges": true
                 },
                 "name": {
                     "type": "string",
-                    "description": "Name of the managed HSM Pool",
+                    "description": "The name of the managed HSM Pool.",
                     "willReplaceOnChanges": true
                 },
                 "privateEndpointConnectionName": {
@@ -830277,7 +830415,7 @@
                 },
                 "resourceGroupName": {
                     "type": "string",
-                    "description": "Name of the resource group that contains the managed HSM pool.",
+                    "description": "The name of the resource group. The name is case insensitive.",
                     "willReplaceOnChanges": true
                 },
                 "sku": {
@@ -830290,7 +830428,7 @@
                     "additionalProperties": {
                         "type": "string"
                     },
-                    "description": "Resource tags"
+                    "description": "Resource tags."
                 }
             },
             "requiredInputs": [
@@ -830346,7 +830484,7 @@
             ]
         },
         "azure-native:keyvault:ManagedHsm": {
-            "description": "Resource information with extended details.\n\nUses Azure REST API version 2024-11-01. In version 2.x of the Azure Native provider, it used API version 2023-02-01.\n\nOther available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-12-01-preview, 2025-05-01, 2026-02-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.\n\n{{% examples %}}\n## Example Usage\n{{% example %}}\n### Create a new managed HSM Pool or update an existing managed HSM Pool\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing AzureNative = Pulumi.AzureNative;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var managedHsm = new AzureNative.KeyVault.ManagedHsm(\"managedHsm\", new()\n    {\n        Location = \"westus\",\n        Name = \"hsm1\",\n        Properties = new AzureNative.KeyVault.Inputs.ManagedHsmPropertiesArgs\n        {\n            EnablePurgeProtection = false,\n            EnableSoftDelete = true,\n            InitialAdminObjectIds = new[]\n            {\n                \"00000000-0000-0000-0000-000000000000\",\n            },\n            SoftDeleteRetentionInDays = 90,\n            TenantId = \"00000000-0000-0000-0000-000000000000\",\n        },\n        ResourceGroupName = \"hsm-group\",\n        Sku = new AzureNative.KeyVault.Inputs.ManagedHsmSkuArgs\n        {\n            Family = AzureNative.KeyVault.ManagedHsmSkuFamily.B,\n            Name = AzureNative.KeyVault.ManagedHsmSkuName.Standard_B1,\n        },\n        Tags = \n        {\n            { \"Dept\", \"hsm\" },\n            { \"Environment\", \"dogfood\" },\n        },\n    });\n\n});\n\n\n```\n\n```go\npackage main\n\nimport (\n\tkeyvault \"github.com/pulumi/pulumi-azure-native-sdk/keyvault/v3\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := keyvault.NewManagedHsm(ctx, \"managedHsm\", \u0026keyvault.ManagedHsmArgs{\n\t\t\tLocation: pulumi.String(\"westus\"),\n\t\t\tName:     pulumi.String(\"hsm1\"),\n\t\t\tProperties: \u0026keyvault.ManagedHsmPropertiesArgs{\n\t\t\t\tEnablePurgeProtection: pulumi.Bool(false),\n\t\t\t\tEnableSoftDelete:      pulumi.Bool(true),\n\t\t\t\tInitialAdminObjectIds: pulumi.StringArray{\n\t\t\t\t\tpulumi.String(\"00000000-0000-0000-0000-000000000000\"),\n\t\t\t\t},\n\t\t\t\tSoftDeleteRetentionInDays: pulumi.Int(90),\n\t\t\t\tTenantId:                  pulumi.String(\"00000000-0000-0000-0000-000000000000\"),\n\t\t\t},\n\t\t\tResourceGroupName: pulumi.String(\"hsm-group\"),\n\t\t\tSku: \u0026keyvault.ManagedHsmSkuArgs{\n\t\t\t\tFamily: pulumi.String(keyvault.ManagedHsmSkuFamilyB),\n\t\t\t\tName:   keyvault.ManagedHsmSkuName_Standard_B1,\n\t\t\t},\n\t\t\tTags: pulumi.StringMap{\n\t\t\t\t\"Dept\":        pulumi.String(\"hsm\"),\n\t\t\t\t\"Environment\": pulumi.String(\"dogfood\"),\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n\n```\n\n```hcl\nterraform {\n  required_providers {\n    azure-native = {\n      source = \"pulumi/azure-native\"\n    }\n  }\n}\n\nresource \"azure-native_keyvault_managed_hsm\" \"managedHsm\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  location = \"westus\"\n  name     = \"hsm1\"\n  properties = {\n    enable_purge_protection       = false\n    enable_soft_delete            = true\n    initial_admin_object_ids      = [\"00000000-0000-0000-0000-000000000000\"]\n    soft_delete_retention_in_days = 90\n    tenant_id                     = \"00000000-0000-0000-0000-000000000000\"\n  }\n  resource_group_name = \"hsm-group\"\n  sku = {\n    family = \"B\"\n    name   = \"Standard_B1\"\n  }\n  tags = {\n    \"Dept\"        = \"hsm\"\n    \"Environment\" = \"dogfood\"\n  }\n}\n\n```\n\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.azurenative.keyvault.ManagedHsm;\nimport com.pulumi.azurenative.keyvault.ManagedHsmArgs;\nimport com.pulumi.azurenative.keyvault.inputs.ManagedHsmPropertiesArgs;\nimport com.pulumi.azurenative.keyvault.inputs.ManagedHsmSkuArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var managedHsm = new ManagedHsm(\"managedHsm\", ManagedHsmArgs.builder()\n            .location(\"westus\")\n            .name(\"hsm1\")\n            .properties(ManagedHsmPropertiesArgs.builder()\n                .enablePurgeProtection(false)\n                .enableSoftDelete(true)\n                .initialAdminObjectIds(\"00000000-0000-0000-0000-000000000000\")\n                .softDeleteRetentionInDays(90)\n                .tenantId(\"00000000-0000-0000-0000-000000000000\")\n                .build())\n            .resourceGroupName(\"hsm-group\")\n            .sku(ManagedHsmSkuArgs.builder()\n                .family(\"B\")\n                .name(\"Standard_B1\")\n                .build())\n            .tags(Map.ofEntries(\n                Map.entry(\"Dept\", \"hsm\"),\n                Map.entry(\"Environment\", \"dogfood\")\n            ))\n            .build());\n\n    }\n}\n\n```\n\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as azure_native from \"@pulumi/azure-native\";\n\nconst managedHsm = new azure_native.keyvault.ManagedHsm(\"managedHsm\", {\n    location: \"westus\",\n    name: \"hsm1\",\n    properties: {\n        enablePurgeProtection: false,\n        enableSoftDelete: true,\n        initialAdminObjectIds: [\"00000000-0000-0000-0000-000000000000\"],\n        softDeleteRetentionInDays: 90,\n        tenantId: \"00000000-0000-0000-0000-000000000000\",\n    },\n    resourceGroupName: \"hsm-group\",\n    sku: {\n        family: azure_native.keyvault.ManagedHsmSkuFamily.B,\n        name: azure_native.keyvault.ManagedHsmSkuName.Standard_B1,\n    },\n    tags: {\n        Dept: \"hsm\",\n        Environment: \"dogfood\",\n    },\n});\n\n```\n\n```python\nimport pulumi\nimport pulumi_azure_native as azure_native\n\nmanaged_hsm = azure_native.keyvault.ManagedHsm(\"managedHsm\",\n    location=\"westus\",\n    name=\"hsm1\",\n    properties={\n        \"enable_purge_protection\": False,\n        \"enable_soft_delete\": True,\n        \"initial_admin_object_ids\": [\"00000000-0000-0000-0000-000000000000\"],\n        \"soft_delete_retention_in_days\": 90,\n        \"tenant_id\": \"00000000-0000-0000-0000-000000000000\",\n    },\n    resource_group_name=\"hsm-group\",\n    sku={\n        \"family\": azure_native.keyvault.ManagedHsmSkuFamily.B,\n        \"name\": azure_native.keyvault.ManagedHsmSkuName.STANDARD_B1,\n    },\n    tags={\n        \"Dept\": \"hsm\",\n        \"Environment\": \"dogfood\",\n    })\n\n```\n\n```yaml\nresources:\n  managedHsm:\n    type: azure-native:keyvault:ManagedHsm\n    properties:\n      location: westus\n      name: hsm1\n      properties:\n        enablePurgeProtection: false\n        enableSoftDelete: true\n        initialAdminObjectIds:\n          - 00000000-0000-0000-0000-000000000000\n        softDeleteRetentionInDays: 90\n        tenantId: 00000000-0000-0000-0000-000000000000\n      resourceGroupName: hsm-group\n      sku:\n        family: B\n        name: Standard_B1\n      tags:\n        Dept: hsm\n        Environment: dogfood\n\n```\n\n{{% /example %}}\n{{% /examples %}}\n\n## Import\n\nAn existing resource can be imported using its type token, name, and identifier, e.g.\n\n```sh\n$ pulumi import azure-native:keyvault:ManagedHsm hsm1 /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.KeyVault/managedHSMs/{name} \n```\n",
+            "description": "Resource information with extended details.\n\nUses Azure REST API version 2026-02-01. In version 2.x of the Azure Native provider, it used API version 2023-02-01.\n\nOther available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-11-01, 2024-12-01-preview, 2025-05-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.\n\n{{% examples %}}\n## Example Usage\n{{% example %}}\n### Create a new managed HSM Pool or update an existing managed HSM Pool\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing AzureNative = Pulumi.AzureNative;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var managedHsm = new AzureNative.KeyVault.ManagedHsm(\"managedHsm\", new()\n    {\n        Location = \"westus\",\n        Name = \"hsm1\",\n        Properties = new AzureNative.KeyVault.Inputs.ManagedHsmPropertiesArgs\n        {\n            EnablePurgeProtection = false,\n            EnableSoftDelete = true,\n            InitialAdminObjectIds = new[]\n            {\n                \"00000000-0000-0000-0000-000000000000\",\n            },\n            SoftDeleteRetentionInDays = 90,\n            TenantId = \"00000000-0000-0000-0000-000000000000\",\n        },\n        ResourceGroupName = \"hsm-group\",\n        Sku = new AzureNative.KeyVault.Inputs.ManagedHsmSkuArgs\n        {\n            Family = AzureNative.KeyVault.ManagedHsmSkuFamily.B,\n            Name = AzureNative.KeyVault.ManagedHsmSkuName.Standard_B1,\n        },\n        Tags = \n        {\n            { \"Dept\", \"hsm\" },\n            { \"Environment\", \"dogfood\" },\n        },\n    });\n\n});\n\n\n```\n\n```go\npackage main\n\nimport (\n\tkeyvault \"github.com/pulumi/pulumi-azure-native-sdk/keyvault/v3\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := keyvault.NewManagedHsm(ctx, \"managedHsm\", \u0026keyvault.ManagedHsmArgs{\n\t\t\tLocation: pulumi.String(\"westus\"),\n\t\t\tName:     pulumi.String(\"hsm1\"),\n\t\t\tProperties: \u0026keyvault.ManagedHsmPropertiesArgs{\n\t\t\t\tEnablePurgeProtection: pulumi.Bool(false),\n\t\t\t\tEnableSoftDelete:      pulumi.Bool(true),\n\t\t\t\tInitialAdminObjectIds: pulumi.StringArray{\n\t\t\t\t\tpulumi.String(\"00000000-0000-0000-0000-000000000000\"),\n\t\t\t\t},\n\t\t\t\tSoftDeleteRetentionInDays: pulumi.Int(90),\n\t\t\t\tTenantId:                  pulumi.String(\"00000000-0000-0000-0000-000000000000\"),\n\t\t\t},\n\t\t\tResourceGroupName: pulumi.String(\"hsm-group\"),\n\t\t\tSku: \u0026keyvault.ManagedHsmSkuArgs{\n\t\t\t\tFamily: pulumi.String(keyvault.ManagedHsmSkuFamilyB),\n\t\t\t\tName:   keyvault.ManagedHsmSkuName_Standard_B1,\n\t\t\t},\n\t\t\tTags: pulumi.StringMap{\n\t\t\t\t\"Dept\":        pulumi.String(\"hsm\"),\n\t\t\t\t\"Environment\": pulumi.String(\"dogfood\"),\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n\n```\n\n```hcl\nterraform {\n  required_providers {\n    azure-native = {\n      source = \"pulumi/azure-native\"\n    }\n  }\n}\n\nresource \"azure-native_keyvault_managed_hsm\" \"managedHsm\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  location = \"westus\"\n  name     = \"hsm1\"\n  properties = {\n    enable_purge_protection       = false\n    enable_soft_delete            = true\n    initial_admin_object_ids      = [\"00000000-0000-0000-0000-000000000000\"]\n    soft_delete_retention_in_days = 90\n    tenant_id                     = \"00000000-0000-0000-0000-000000000000\"\n  }\n  resource_group_name = \"hsm-group\"\n  sku = {\n    family = \"B\"\n    name   = \"Standard_B1\"\n  }\n  tags = {\n    \"Dept\"        = \"hsm\"\n    \"Environment\" = \"dogfood\"\n  }\n}\n\n```\n\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.azurenative.keyvault.ManagedHsm;\nimport com.pulumi.azurenative.keyvault.ManagedHsmArgs;\nimport com.pulumi.azurenative.keyvault.inputs.ManagedHsmPropertiesArgs;\nimport com.pulumi.azurenative.keyvault.inputs.ManagedHsmSkuArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var managedHsm = new ManagedHsm(\"managedHsm\", ManagedHsmArgs.builder()\n            .location(\"westus\")\n            .name(\"hsm1\")\n            .properties(ManagedHsmPropertiesArgs.builder()\n                .enablePurgeProtection(false)\n                .enableSoftDelete(true)\n                .initialAdminObjectIds(\"00000000-0000-0000-0000-000000000000\")\n                .softDeleteRetentionInDays(90)\n                .tenantId(\"00000000-0000-0000-0000-000000000000\")\n                .build())\n            .resourceGroupName(\"hsm-group\")\n            .sku(ManagedHsmSkuArgs.builder()\n                .family(\"B\")\n                .name(\"Standard_B1\")\n                .build())\n            .tags(Map.ofEntries(\n                Map.entry(\"Dept\", \"hsm\"),\n                Map.entry(\"Environment\", \"dogfood\")\n            ))\n            .build());\n\n    }\n}\n\n```\n\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as azure_native from \"@pulumi/azure-native\";\n\nconst managedHsm = new azure_native.keyvault.ManagedHsm(\"managedHsm\", {\n    location: \"westus\",\n    name: \"hsm1\",\n    properties: {\n        enablePurgeProtection: false,\n        enableSoftDelete: true,\n        initialAdminObjectIds: [\"00000000-0000-0000-0000-000000000000\"],\n        softDeleteRetentionInDays: 90,\n        tenantId: \"00000000-0000-0000-0000-000000000000\",\n    },\n    resourceGroupName: \"hsm-group\",\n    sku: {\n        family: azure_native.keyvault.ManagedHsmSkuFamily.B,\n        name: azure_native.keyvault.ManagedHsmSkuName.Standard_B1,\n    },\n    tags: {\n        Dept: \"hsm\",\n        Environment: \"dogfood\",\n    },\n});\n\n```\n\n```python\nimport pulumi\nimport pulumi_azure_native as azure_native\n\nmanaged_hsm = azure_native.keyvault.ManagedHsm(\"managedHsm\",\n    location=\"westus\",\n    name=\"hsm1\",\n    properties={\n        \"enable_purge_protection\": False,\n        \"enable_soft_delete\": True,\n        \"initial_admin_object_ids\": [\"00000000-0000-0000-0000-000000000000\"],\n        \"soft_delete_retention_in_days\": 90,\n        \"tenant_id\": \"00000000-0000-0000-0000-000000000000\",\n    },\n    resource_group_name=\"hsm-group\",\n    sku={\n        \"family\": azure_native.keyvault.ManagedHsmSkuFamily.B,\n        \"name\": azure_native.keyvault.ManagedHsmSkuName.STANDARD_B1,\n    },\n    tags={\n        \"Dept\": \"hsm\",\n        \"Environment\": \"dogfood\",\n    })\n\n```\n\n```yaml\nresources:\n  managedHsm:\n    type: azure-native:keyvault:ManagedHsm\n    properties:\n      location: westus\n      name: hsm1\n      properties:\n        enablePurgeProtection: false\n        enableSoftDelete: true\n        initialAdminObjectIds:\n          - 00000000-0000-0000-0000-000000000000\n        softDeleteRetentionInDays: 90\n        tenantId: 00000000-0000-0000-0000-000000000000\n      resourceGroupName: hsm-group\n      sku:\n        family: B\n        name: Standard_B1\n      tags:\n        Dept: hsm\n        Environment: dogfood\n\n```\n\n{{% /example %}}\n{{% /examples %}}\n\n## Import\n\nAn existing resource can be imported using its type token, name, and identifier, e.g.\n\n```sh\n$ pulumi import azure-native:keyvault:ManagedHsm hsm1 /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.KeyVault/managedHSMs/{name} \n```\n",
             "properties": {
                 "azureApiVersion": {
                     "type": "string",
@@ -830355,15 +830493,15 @@
                 "identity": {
                     "type": "object",
                     "$ref": "#/types/azure-native:keyvault:ManagedServiceIdentityResponse",
-                    "description": "Managed service identity (system assigned and/or user assigned identities)"
+                    "description": "Managed service identity"
                 },
                 "location": {
                     "type": "string",
-                    "description": "The supported Azure location where the managed HSM Pool should be created."
+                    "description": "The geo-location where the resource lives"
                 },
                 "name": {
                     "type": "string",
-                    "description": "The name of the managed HSM Pool."
+                    "description": "The name of the resource"
                 },
                 "properties": {
                     "type": "object",
@@ -830378,18 +830516,18 @@
                 "systemData": {
                     "type": "object",
                     "$ref": "#/types/azure-native:keyvault:SystemDataResponse",
-                    "description": "Metadata pertaining to creation and last modification of the key vault resource."
+                    "description": "Azure Resource Manager metadata containing createdBy and modifiedBy information."
                 },
                 "tags": {
                     "type": "object",
                     "additionalProperties": {
                         "type": "string"
                     },
-                    "description": "Resource tags"
+                    "description": "Resource tags."
                 },
                 "type": {
                     "type": "string",
-                    "description": "The resource type of the managed HSM Pool."
+                    "description": "The type of the resource. E.g. \"Microsoft.Compute/virtualMachines\" or \"Microsoft.Storage/storageAccounts\""
                 }
             },
             "type": "object",
@@ -830404,16 +830542,16 @@
                 "identity": {
                     "type": "object",
                     "$ref": "#/types/azure-native:keyvault:ManagedServiceIdentity",
-                    "description": "Managed service identity (system assigned and/or user assigned identities)"
+                    "description": "Managed service identity"
                 },
                 "location": {
                     "type": "string",
-                    "description": "The supported Azure location where the managed HSM Pool should be created.",
+                    "description": "The geo-location where the resource lives",
                     "willReplaceOnChanges": true
                 },
                 "name": {
                     "type": "string",
-                    "description": "Name of the managed HSM Pool",
+                    "description": "The name of the managed HSM Pool.",
                     "willReplaceOnChanges": true
                 },
                 "properties": {
@@ -830423,7 +830561,7 @@
                 },
                 "resourceGroupName": {
                     "type": "string",
-                    "description": "Name of the resource group that contains the managed HSM pool.",
+                    "description": "The name of the resource group. The name is case insensitive.",
                     "willReplaceOnChanges": true
                 },
                 "sku": {
@@ -830436,7 +830574,7 @@
                     "additionalProperties": {
                         "type": "string"
                     },
-                    "description": "Resource tags"
+                    "description": "Resource tags."
                 }
             },
             "requiredInputs": [
@@ -830494,7 +830632,7 @@
             ]
         },
         "azure-native:keyvault:PrivateEndpointConnection": {
-            "description": "Private endpoint connection resource.\n\nUses Azure REST API version 2024-11-01. In version 2.x of the Azure Native provider, it used API version 2023-02-01.\n\nOther available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-12-01-preview, 2025-05-01, 2026-02-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.\n\n{{% examples %}}\n## Example Usage\n{{% example %}}\n### KeyVaultPutPrivateEndpointConnection\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing AzureNative = Pulumi.AzureNative;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var privateEndpointConnection = new AzureNative.KeyVault.PrivateEndpointConnection(\"privateEndpointConnection\", new()\n    {\n        PrivateEndpointConnectionName = \"sample-pec\",\n        PrivateLinkServiceConnectionState = new AzureNative.KeyVault.Inputs.PrivateLinkServiceConnectionStateArgs\n        {\n            Description = \"My name is Joe and I'm approving this.\",\n            Status = AzureNative.KeyVault.PrivateEndpointServiceConnectionStatus.Approved,\n        },\n        ResourceGroupName = \"sample-group\",\n        VaultName = \"sample-vault\",\n    });\n\n});\n\n\n```\n\n```go\npackage main\n\nimport (\n\tkeyvault \"github.com/pulumi/pulumi-azure-native-sdk/keyvault/v3\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := keyvault.NewPrivateEndpointConnection(ctx, \"privateEndpointConnection\", \u0026keyvault.PrivateEndpointConnectionArgs{\n\t\t\tPrivateEndpointConnectionName: pulumi.String(\"sample-pec\"),\n\t\t\tPrivateLinkServiceConnectionState: \u0026keyvault.PrivateLinkServiceConnectionStateArgs{\n\t\t\t\tDescription: pulumi.String(\"My name is Joe and I'm approving this.\"),\n\t\t\t\tStatus:      pulumi.String(keyvault.PrivateEndpointServiceConnectionStatusApproved),\n\t\t\t},\n\t\t\tResourceGroupName: pulumi.String(\"sample-group\"),\n\t\t\tVaultName:         pulumi.String(\"sample-vault\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n\n```\n\n```hcl\nterraform {\n  required_providers {\n    azure-native = {\n      source = \"pulumi/azure-native\"\n    }\n  }\n}\n\nresource \"azure-native_keyvault_private_endpoint_connection\" \"privateEndpointConnection\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  private_endpoint_connection_name = \"sample-pec\"\n  private_link_service_connection_state = {\n    description = \"My name is Joe and I'm approving this.\"\n    status      = \"Approved\"\n  }\n  resource_group_name = \"sample-group\"\n  vault_name          = \"sample-vault\"\n}\n\n```\n\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.azurenative.keyvault.PrivateEndpointConnection;\nimport com.pulumi.azurenative.keyvault.PrivateEndpointConnectionArgs;\nimport com.pulumi.azurenative.keyvault.inputs.PrivateLinkServiceConnectionStateArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var privateEndpointConnection = new PrivateEndpointConnection(\"privateEndpointConnection\", PrivateEndpointConnectionArgs.builder()\n            .privateEndpointConnectionName(\"sample-pec\")\n            .privateLinkServiceConnectionState(PrivateLinkServiceConnectionStateArgs.builder()\n                .description(\"My name is Joe and I'm approving this.\")\n                .status(\"Approved\")\n                .build())\n            .resourceGroupName(\"sample-group\")\n            .vaultName(\"sample-vault\")\n            .build());\n\n    }\n}\n\n```\n\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as azure_native from \"@pulumi/azure-native\";\n\nconst privateEndpointConnection = new azure_native.keyvault.PrivateEndpointConnection(\"privateEndpointConnection\", {\n    privateEndpointConnectionName: \"sample-pec\",\n    privateLinkServiceConnectionState: {\n        description: \"My name is Joe and I'm approving this.\",\n        status: azure_native.keyvault.PrivateEndpointServiceConnectionStatus.Approved,\n    },\n    resourceGroupName: \"sample-group\",\n    vaultName: \"sample-vault\",\n});\n\n```\n\n```python\nimport pulumi\nimport pulumi_azure_native as azure_native\n\nprivate_endpoint_connection = azure_native.keyvault.PrivateEndpointConnection(\"privateEndpointConnection\",\n    private_endpoint_connection_name=\"sample-pec\",\n    private_link_service_connection_state={\n        \"description\": \"My name is Joe and I'm approving this.\",\n        \"status\": azure_native.keyvault.PrivateEndpointServiceConnectionStatus.APPROVED,\n    },\n    resource_group_name=\"sample-group\",\n    vault_name=\"sample-vault\")\n\n```\n\n```yaml\nresources:\n  privateEndpointConnection:\n    type: azure-native:keyvault:PrivateEndpointConnection\n    properties:\n      privateEndpointConnectionName: sample-pec\n      privateLinkServiceConnectionState:\n        description: My name is Joe and I'm approving this.\n        status: Approved\n      resourceGroupName: sample-group\n      vaultName: sample-vault\n\n```\n\n{{% /example %}}\n{{% /examples %}}\n\n## Import\n\nAn existing resource can be imported using its type token, name, and identifier, e.g.\n\n```sh\n$ pulumi import azure-native:keyvault:PrivateEndpointConnection sample-pec /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.KeyVault/vaults/{vaultName}/privateEndpointConnections/{privateEndpointConnectionName} \n```\n",
+            "description": "Private endpoint connection resource.\n\nUses Azure REST API version 2026-02-01. In version 2.x of the Azure Native provider, it used API version 2023-02-01.\n\nOther available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-11-01, 2024-12-01-preview, 2025-05-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.\n\n{{% examples %}}\n## Example Usage\n{{% example %}}\n### KeyVaultPutPrivateEndpointConnection\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing AzureNative = Pulumi.AzureNative;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var privateEndpointConnection = new AzureNative.KeyVault.PrivateEndpointConnection(\"privateEndpointConnection\", new()\n    {\n        PrivateEndpointConnectionName = \"sample-pec\",\n        PrivateLinkServiceConnectionState = new AzureNative.KeyVault.Inputs.PrivateLinkServiceConnectionStateArgs\n        {\n            Description = \"My name is Joe and I'm approving this.\",\n            Status = AzureNative.KeyVault.PrivateEndpointServiceConnectionStatus.Approved,\n        },\n        ResourceGroupName = \"sample-group\",\n        VaultName = \"sample-vault\",\n    });\n\n});\n\n\n```\n\n```go\npackage main\n\nimport (\n\tkeyvault \"github.com/pulumi/pulumi-azure-native-sdk/keyvault/v3\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := keyvault.NewPrivateEndpointConnection(ctx, \"privateEndpointConnection\", \u0026keyvault.PrivateEndpointConnectionArgs{\n\t\t\tPrivateEndpointConnectionName: pulumi.String(\"sample-pec\"),\n\t\t\tPrivateLinkServiceConnectionState: \u0026keyvault.PrivateLinkServiceConnectionStateArgs{\n\t\t\t\tDescription: pulumi.String(\"My name is Joe and I'm approving this.\"),\n\t\t\t\tStatus:      pulumi.String(keyvault.PrivateEndpointServiceConnectionStatusApproved),\n\t\t\t},\n\t\t\tResourceGroupName: pulumi.String(\"sample-group\"),\n\t\t\tVaultName:         pulumi.String(\"sample-vault\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n\n```\n\n```hcl\nterraform {\n  required_providers {\n    azure-native = {\n      source = \"pulumi/azure-native\"\n    }\n  }\n}\n\nresource \"azure-native_keyvault_private_endpoint_connection\" \"privateEndpointConnection\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  private_endpoint_connection_name = \"sample-pec\"\n  private_link_service_connection_state = {\n    description = \"My name is Joe and I'm approving this.\"\n    status      = \"Approved\"\n  }\n  resource_group_name = \"sample-group\"\n  vault_name          = \"sample-vault\"\n}\n\n```\n\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.azurenative.keyvault.PrivateEndpointConnection;\nimport com.pulumi.azurenative.keyvault.PrivateEndpointConnectionArgs;\nimport com.pulumi.azurenative.keyvault.inputs.PrivateLinkServiceConnectionStateArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var privateEndpointConnection = new PrivateEndpointConnection(\"privateEndpointConnection\", PrivateEndpointConnectionArgs.builder()\n            .privateEndpointConnectionName(\"sample-pec\")\n            .privateLinkServiceConnectionState(PrivateLinkServiceConnectionStateArgs.builder()\n                .description(\"My name is Joe and I'm approving this.\")\n                .status(\"Approved\")\n                .build())\n            .resourceGroupName(\"sample-group\")\n            .vaultName(\"sample-vault\")\n            .build());\n\n    }\n}\n\n```\n\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as azure_native from \"@pulumi/azure-native\";\n\nconst privateEndpointConnection = new azure_native.keyvault.PrivateEndpointConnection(\"privateEndpointConnection\", {\n    privateEndpointConnectionName: \"sample-pec\",\n    privateLinkServiceConnectionState: {\n        description: \"My name is Joe and I'm approving this.\",\n        status: azure_native.keyvault.PrivateEndpointServiceConnectionStatus.Approved,\n    },\n    resourceGroupName: \"sample-group\",\n    vaultName: \"sample-vault\",\n});\n\n```\n\n```python\nimport pulumi\nimport pulumi_azure_native as azure_native\n\nprivate_endpoint_connection = azure_native.keyvault.PrivateEndpointConnection(\"privateEndpointConnection\",\n    private_endpoint_connection_name=\"sample-pec\",\n    private_link_service_connection_state={\n        \"description\": \"My name is Joe and I'm approving this.\",\n        \"status\": azure_native.keyvault.PrivateEndpointServiceConnectionStatus.APPROVED,\n    },\n    resource_group_name=\"sample-group\",\n    vault_name=\"sample-vault\")\n\n```\n\n```yaml\nresources:\n  privateEndpointConnection:\n    type: azure-native:keyvault:PrivateEndpointConnection\n    properties:\n      privateEndpointConnectionName: sample-pec\n      privateLinkServiceConnectionState:\n        description: My name is Joe and I'm approving this.\n        status: Approved\n      resourceGroupName: sample-group\n      vaultName: sample-vault\n\n```\n\n{{% /example %}}\n{{% /examples %}}\n\n## Import\n\nAn existing resource can be imported using its type token, name, and identifier, e.g.\n\n```sh\n$ pulumi import azure-native:keyvault:PrivateEndpointConnection sample-pec /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.KeyVault/vaults/{vaultName}/privateEndpointConnections/{privateEndpointConnectionName} \n```\n",
             "properties": {
                 "azureApiVersion": {
                     "type": "string",
@@ -830510,7 +830648,7 @@
                 },
                 "name": {
                     "type": "string",
-                    "description": "Name of the key vault resource."
+                    "description": "The name of the resource"
                 },
                 "privateEndpoint": {
                     "type": "object",
@@ -830526,6 +830664,11 @@
                     "type": "string",
                     "description": "Provisioning state of the private endpoint connection."
                 },
+                "systemData": {
+                    "type": "object",
+                    "$ref": "#/types/azure-native:keyvault:SystemDataResponse",
+                    "description": "Azure Resource Manager metadata containing createdBy and modifiedBy information."
+                },
                 "tags": {
                     "type": "object",
                     "additionalProperties": {
@@ -830535,7 +830678,7 @@
                 },
                 "type": {
                     "type": "string",
-                    "description": "Resource type of the key vault resource."
+                    "description": "The type of the resource. E.g. \"Microsoft.Compute/virtualMachines\" or \"Microsoft.Storage/storageAccounts\""
                 }
             },
             "type": "object",
@@ -830544,6 +830687,7 @@
                 "location",
                 "name",
                 "provisioningState",
+                "systemData",
                 "tags",
                 "type"
             ],
@@ -830560,12 +830704,12 @@
                 },
                 "resourceGroupName": {
                     "type": "string",
-                    "description": "Name of the resource group that contains the key vault.",
+                    "description": "The name of the resource group. The name is case insensitive.",
                     "willReplaceOnChanges": true
                 },
                 "vaultName": {
                     "type": "string",
-                    "description": "The name of the key vault.",
+                    "description": "The name of the vault.",
                     "willReplaceOnChanges": true
                 }
             },
@@ -830631,7 +830775,7 @@
             ]
         },
         "azure-native:keyvault:Secret": {
-            "description": "Resource information with extended details.\n\nUses Azure REST API version 2024-11-01. In version 2.x of the Azure Native provider, it used API version 2023-02-01.\n\nOther available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-12-01-preview, 2025-05-01, 2026-02-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.\n\n{{% examples %}}\n## Example Usage\n{{% example %}}\n### Create a secret\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing AzureNative = Pulumi.AzureNative;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var secret = new AzureNative.KeyVault.Secret(\"secret\", new()\n    {\n        Properties = new AzureNative.KeyVault.Inputs.SecretPropertiesArgs\n        {\n            Value = \"secret-value\",\n        },\n        ResourceGroupName = \"sample-group\",\n        SecretName = \"secret-name\",\n        VaultName = \"sample-vault\",\n    });\n\n});\n\n\n```\n\n```go\npackage main\n\nimport (\n\tkeyvault \"github.com/pulumi/pulumi-azure-native-sdk/keyvault/v3\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := keyvault.NewSecret(ctx, \"secret\", \u0026keyvault.SecretArgs{\n\t\t\tProperties: \u0026keyvault.SecretPropertiesArgs{\n\t\t\t\tValue: pulumi.String(\"secret-value\"),\n\t\t\t},\n\t\t\tResourceGroupName: pulumi.String(\"sample-group\"),\n\t\t\tSecretName:        pulumi.String(\"secret-name\"),\n\t\t\tVaultName:         pulumi.String(\"sample-vault\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n\n```\n\n```hcl\nterraform {\n  required_providers {\n    azure-native = {\n      source = \"pulumi/azure-native\"\n    }\n  }\n}\n\nresource \"azure-native_keyvault_secret\" \"secret\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  properties = {\n    value = \"secret-value\"\n  }\n  resource_group_name = \"sample-group\"\n  secret_name         = \"secret-name\"\n  vault_name          = \"sample-vault\"\n}\n\n```\n\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.azurenative.keyvault.Secret;\nimport com.pulumi.azurenative.keyvault.SecretArgs;\nimport com.pulumi.azurenative.keyvault.inputs.SecretPropertiesArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var secret = new Secret(\"secret\", SecretArgs.builder()\n            .properties(SecretPropertiesArgs.builder()\n                .value(\"secret-value\")\n                .build())\n            .resourceGroupName(\"sample-group\")\n            .secretName(\"secret-name\")\n            .vaultName(\"sample-vault\")\n            .build());\n\n    }\n}\n\n```\n\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as azure_native from \"@pulumi/azure-native\";\n\nconst secret = new azure_native.keyvault.Secret(\"secret\", {\n    properties: {\n        value: \"secret-value\",\n    },\n    resourceGroupName: \"sample-group\",\n    secretName: \"secret-name\",\n    vaultName: \"sample-vault\",\n});\n\n```\n\n```python\nimport pulumi\nimport pulumi_azure_native as azure_native\n\nsecret = azure_native.keyvault.Secret(\"secret\",\n    properties={\n        \"value\": \"secret-value\",\n    },\n    resource_group_name=\"sample-group\",\n    secret_name=\"secret-name\",\n    vault_name=\"sample-vault\")\n\n```\n\n```yaml\nresources:\n  secret:\n    type: azure-native:keyvault:Secret\n    properties:\n      properties:\n        value: secret-value\n      resourceGroupName: sample-group\n      secretName: secret-name\n      vaultName: sample-vault\n\n```\n\n{{% /example %}}\n{{% /examples %}}\n\n## Import\n\nAn existing resource can be imported using its type token, name, and identifier, e.g.\n\n```sh\n$ pulumi import azure-native:keyvault:Secret secret-name /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.KeyVault/vaults/{vaultName}/secrets/{secretName} \n```\n",
+            "description": "Resource information with extended details.\n\nUses Azure REST API version 2026-02-01. In version 2.x of the Azure Native provider, it used API version 2023-02-01.\n\nOther available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-11-01, 2024-12-01-preview, 2025-05-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.\n\n{{% examples %}}\n## Example Usage\n{{% example %}}\n### Create a secret\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing AzureNative = Pulumi.AzureNative;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var secret = new AzureNative.KeyVault.Secret(\"secret\", new()\n    {\n        Properties = new AzureNative.KeyVault.Inputs.SecretPropertiesArgs\n        {\n            Value = \"secret-value\",\n        },\n        ResourceGroupName = \"sample-group\",\n        SecretName = \"secret-name\",\n        VaultName = \"sample-vault\",\n    });\n\n});\n\n\n```\n\n```go\npackage main\n\nimport (\n\tkeyvault \"github.com/pulumi/pulumi-azure-native-sdk/keyvault/v3\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := keyvault.NewSecret(ctx, \"secret\", \u0026keyvault.SecretArgs{\n\t\t\tProperties: \u0026keyvault.SecretPropertiesArgs{\n\t\t\t\tValue: pulumi.String(\"secret-value\"),\n\t\t\t},\n\t\t\tResourceGroupName: pulumi.String(\"sample-group\"),\n\t\t\tSecretName:        pulumi.String(\"secret-name\"),\n\t\t\tVaultName:         pulumi.String(\"sample-vault\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n\n```\n\n```hcl\nterraform {\n  required_providers {\n    azure-native = {\n      source = \"pulumi/azure-native\"\n    }\n  }\n}\n\nresource \"azure-native_keyvault_secret\" \"secret\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  properties = {\n    value = \"secret-value\"\n  }\n  resource_group_name = \"sample-group\"\n  secret_name         = \"secret-name\"\n  vault_name          = \"sample-vault\"\n}\n\n```\n\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.azurenative.keyvault.Secret;\nimport com.pulumi.azurenative.keyvault.SecretArgs;\nimport com.pulumi.azurenative.keyvault.inputs.SecretPropertiesArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var secret = new Secret(\"secret\", SecretArgs.builder()\n            .properties(SecretPropertiesArgs.builder()\n                .value(\"secret-value\")\n                .build())\n            .resourceGroupName(\"sample-group\")\n            .secretName(\"secret-name\")\n            .vaultName(\"sample-vault\")\n            .build());\n\n    }\n}\n\n```\n\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as azure_native from \"@pulumi/azure-native\";\n\nconst secret = new azure_native.keyvault.Secret(\"secret\", {\n    properties: {\n        value: \"secret-value\",\n    },\n    resourceGroupName: \"sample-group\",\n    secretName: \"secret-name\",\n    vaultName: \"sample-vault\",\n});\n\n```\n\n```python\nimport pulumi\nimport pulumi_azure_native as azure_native\n\nsecret = azure_native.keyvault.Secret(\"secret\",\n    properties={\n        \"value\": \"secret-value\",\n    },\n    resource_group_name=\"sample-group\",\n    secret_name=\"secret-name\",\n    vault_name=\"sample-vault\")\n\n```\n\n```yaml\nresources:\n  secret:\n    type: azure-native:keyvault:Secret\n    properties:\n      properties:\n        value: secret-value\n      resourceGroupName: sample-group\n      secretName: secret-name\n      vaultName: sample-vault\n\n```\n\n{{% /example %}}\n{{% /examples %}}\n\n## Import\n\nAn existing resource can be imported using its type token, name, and identifier, e.g.\n\n```sh\n$ pulumi import azure-native:keyvault:Secret secret-name /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.KeyVault/vaults/{vaultName}/secrets/{secretName} \n```\n",
             "properties": {
                 "azureApiVersion": {
                     "type": "string",
@@ -830643,12 +830787,17 @@
                 },
                 "name": {
                     "type": "string",
-                    "description": "Name of the key vault resource."
+                    "description": "The name of the resource"
                 },
                 "properties": {
                     "type": "object",
                     "$ref": "#/types/azure-native:keyvault:SecretPropertiesResponse",
                     "description": "Properties of the secret"
+                },
+                "systemData": {
+                    "type": "object",
+                    "$ref": "#/types/azure-native:keyvault:SystemDataResponse",
+                    "description": "Azure Resource Manager metadata containing createdBy and modifiedBy information."
                 },
                 "tags": {
                     "type": "object",
@@ -830659,7 +830808,7 @@
                 },
                 "type": {
                     "type": "string",
-                    "description": "Resource type of the key vault resource."
+                    "description": "The type of the resource. E.g. \"Microsoft.Compute/virtualMachines\" or \"Microsoft.Storage/storageAccounts\""
                 }
             },
             "type": "object",
@@ -830668,6 +830817,7 @@
                 "location",
                 "name",
                 "properties",
+                "systemData",
                 "tags",
                 "type"
             ],
@@ -830679,12 +830829,12 @@
                 },
                 "resourceGroupName": {
                     "type": "string",
-                    "description": "The name of the Resource Group to which the vault belongs.",
+                    "description": "The name of the resource group. The name is case insensitive.",
                     "willReplaceOnChanges": true
                 },
                 "secretName": {
                     "type": "string",
-                    "description": "Name of the secret. The value you provide may be copied globally for the purpose of running the service. The value provided should not include personally identifiable or sensitive information.",
+                    "description": "The name of the secret.",
                     "willReplaceOnChanges": true
                 },
                 "tags": {
@@ -830692,11 +830842,11 @@
                     "additionalProperties": {
                         "type": "string"
                     },
-                    "description": "The tags that will be assigned to the secret. "
+                    "description": "The tags that will be assigned to the secret."
                 },
                 "vaultName": {
                     "type": "string",
-                    "description": "Name of the vault",
+                    "description": "The name of the vault.",
                     "willReplaceOnChanges": true
                 }
             },
@@ -830710,11 +830860,11 @@
                 "properties": {
                     "resourceGroupName": {
                         "type": "string",
-                        "description": "The name of the Resource Group to which the vault belongs."
+                        "description": "The name of the resource group. The name is case insensitive."
                     },
                     "subscriptionId": {
                         "type": "string",
-                        "description": "Subscription credentials which uniquely identify Microsoft Azure subscription. The subscription ID forms part of the URI for every service call."
+                        "description": "The ID of the target subscription. The value must be an UUID."
                     },
                     "top": {
                         "type": "integer",
@@ -830795,7 +830945,7 @@
             ]
         },
         "azure-native:keyvault:Vault": {
-            "description": "Resource information with extended details.\n\nUses Azure REST API version 2024-11-01. In version 2.x of the Azure Native provider, it used API version 2023-02-01.\n\nOther available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-12-01-preview, 2025-05-01, 2026-02-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.\n\n{{% examples %}}\n## Example Usage\n{{% example %}}\n### Create a new vault or update an existing vault\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing AzureNative = Pulumi.AzureNative;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var vault = new AzureNative.KeyVault.Vault(\"vault\", new()\n    {\n        Location = \"westus\",\n        Properties = new AzureNative.KeyVault.Inputs.VaultPropertiesArgs\n        {\n            AccessPolicies = new[]\n            {\n                new AzureNative.KeyVault.Inputs.AccessPolicyEntryArgs\n                {\n                    ObjectId = \"00000000-0000-0000-0000-000000000000\",\n                    Permissions = new AzureNative.KeyVault.Inputs.PermissionsArgs\n                    {\n                        Certificates = \n                        {\n                            AzureNative.KeyVault.CertificatePermissions.@Get,\n                            AzureNative.KeyVault.CertificatePermissions.List,\n                            AzureNative.KeyVault.CertificatePermissions.Delete,\n                            AzureNative.KeyVault.CertificatePermissions.Create,\n                            AzureNative.KeyVault.CertificatePermissions.Import,\n                            AzureNative.KeyVault.CertificatePermissions.Update,\n                            AzureNative.KeyVault.CertificatePermissions.Managecontacts,\n                            AzureNative.KeyVault.CertificatePermissions.Getissuers,\n                            AzureNative.KeyVault.CertificatePermissions.Listissuers,\n                            AzureNative.KeyVault.CertificatePermissions.Setissuers,\n                            AzureNative.KeyVault.CertificatePermissions.Deleteissuers,\n                            AzureNative.KeyVault.CertificatePermissions.Manageissuers,\n                            AzureNative.KeyVault.CertificatePermissions.Recover,\n                            AzureNative.KeyVault.CertificatePermissions.Purge,\n                        },\n                        Keys = \n                        {\n                            AzureNative.KeyVault.KeyPermissions.Encrypt,\n                            AzureNative.KeyVault.KeyPermissions.Decrypt,\n                            AzureNative.KeyVault.KeyPermissions.WrapKey,\n                            AzureNative.KeyVault.KeyPermissions.UnwrapKey,\n                            AzureNative.KeyVault.KeyPermissions.Sign,\n                            AzureNative.KeyVault.KeyPermissions.Verify,\n                            AzureNative.KeyVault.KeyPermissions.@Get,\n                            AzureNative.KeyVault.KeyPermissions.List,\n                            AzureNative.KeyVault.KeyPermissions.Create,\n                            AzureNative.KeyVault.KeyPermissions.Update,\n                            AzureNative.KeyVault.KeyPermissions.Import,\n                            AzureNative.KeyVault.KeyPermissions.Delete,\n                            AzureNative.KeyVault.KeyPermissions.Backup,\n                            AzureNative.KeyVault.KeyPermissions.Restore,\n                            AzureNative.KeyVault.KeyPermissions.Recover,\n                            AzureNative.KeyVault.KeyPermissions.Purge,\n                        },\n                        Secrets = \n                        {\n                            AzureNative.KeyVault.SecretPermissions.@Get,\n                            AzureNative.KeyVault.SecretPermissions.List,\n                            AzureNative.KeyVault.SecretPermissions.@Set,\n                            AzureNative.KeyVault.SecretPermissions.Delete,\n                            AzureNative.KeyVault.SecretPermissions.Backup,\n                            AzureNative.KeyVault.SecretPermissions.Restore,\n                            AzureNative.KeyVault.SecretPermissions.Recover,\n                            AzureNative.KeyVault.SecretPermissions.Purge,\n                        },\n                    },\n                    TenantId = \"00000000-0000-0000-0000-000000000000\",\n                },\n            },\n            EnabledForDeployment = true,\n            EnabledForDiskEncryption = true,\n            EnabledForTemplateDeployment = true,\n            PublicNetworkAccess = \"Enabled\",\n            Sku = new AzureNative.KeyVault.Inputs.SkuArgs\n            {\n                Family = AzureNative.KeyVault.SkuFamily.A,\n                Name = AzureNative.KeyVault.SkuName.Standard,\n            },\n            TenantId = \"00000000-0000-0000-0000-000000000000\",\n        },\n        ResourceGroupName = \"sample-resource-group\",\n        VaultName = \"sample-vault\",\n    });\n\n});\n\n\n```\n\n```go\npackage main\n\nimport (\n\tkeyvault \"github.com/pulumi/pulumi-azure-native-sdk/keyvault/v3\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := keyvault.NewVault(ctx, \"vault\", \u0026keyvault.VaultArgs{\n\t\t\tLocation: pulumi.String(\"westus\"),\n\t\t\tProperties: \u0026keyvault.VaultPropertiesArgs{\n\t\t\t\tAccessPolicies: keyvault.AccessPolicyEntryArray{\n\t\t\t\t\t\u0026keyvault.AccessPolicyEntryArgs{\n\t\t\t\t\t\tObjectId: pulumi.String(\"00000000-0000-0000-0000-000000000000\"),\n\t\t\t\t\t\tPermissions: \u0026keyvault.PermissionsArgs{\n\t\t\t\t\t\t\tCertificates: pulumi.StringArray{\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.CertificatePermissionsGet),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.CertificatePermissionsList),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.CertificatePermissionsDelete),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.CertificatePermissionsCreate),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.CertificatePermissionsImport),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.CertificatePermissionsUpdate),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.CertificatePermissionsManagecontacts),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.CertificatePermissionsGetissuers),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.CertificatePermissionsListissuers),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.CertificatePermissionsSetissuers),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.CertificatePermissionsDeleteissuers),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.CertificatePermissionsManageissuers),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.CertificatePermissionsRecover),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.CertificatePermissionsPurge),\n\t\t\t\t\t\t\t},\n\t\t\t\t\t\t\tKeys: pulumi.StringArray{\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.KeyPermissionsEncrypt),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.KeyPermissionsDecrypt),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.KeyPermissionsWrapKey),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.KeyPermissionsUnwrapKey),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.KeyPermissionsSign),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.KeyPermissionsVerify),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.KeyPermissionsGet),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.KeyPermissionsList),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.KeyPermissionsCreate),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.KeyPermissionsUpdate),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.KeyPermissionsImport),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.KeyPermissionsDelete),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.KeyPermissionsBackup),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.KeyPermissionsRestore),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.KeyPermissionsRecover),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.KeyPermissionsPurge),\n\t\t\t\t\t\t\t},\n\t\t\t\t\t\t\tSecrets: pulumi.StringArray{\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.SecretPermissionsGet),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.SecretPermissionsList),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.SecretPermissionsSet),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.SecretPermissionsDelete),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.SecretPermissionsBackup),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.SecretPermissionsRestore),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.SecretPermissionsRecover),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.SecretPermissionsPurge),\n\t\t\t\t\t\t\t},\n\t\t\t\t\t\t},\n\t\t\t\t\t\tTenantId: pulumi.String(\"00000000-0000-0000-0000-000000000000\"),\n\t\t\t\t\t},\n\t\t\t\t},\n\t\t\t\tEnabledForDeployment:         pulumi.Bool(true),\n\t\t\t\tEnabledForDiskEncryption:     pulumi.Bool(true),\n\t\t\t\tEnabledForTemplateDeployment: pulumi.Bool(true),\n\t\t\t\tPublicNetworkAccess:          pulumi.String(\"Enabled\"),\n\t\t\t\tSku: \u0026keyvault.SkuArgs{\n\t\t\t\t\tFamily: pulumi.String(keyvault.SkuFamilyA),\n\t\t\t\t\tName:   keyvault.SkuNameStandard,\n\t\t\t\t},\n\t\t\t\tTenantId: pulumi.String(\"00000000-0000-0000-0000-000000000000\"),\n\t\t\t},\n\t\t\tResourceGroupName: pulumi.String(\"sample-resource-group\"),\n\t\t\tVaultName:         pulumi.String(\"sample-vault\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n\n```\n\n```hcl\nterraform {\n  required_providers {\n    azure-native = {\n      source = \"pulumi/azure-native\"\n    }\n  }\n}\n\nresource \"azure-native_keyvault_vault\" \"vault\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  location = \"westus\"\n  properties = {\n    access_policies = [{\n      object_id = \"00000000-0000-0000-0000-000000000000\"\n      permissions = {\n        certificates = [\"get\", \"list\", \"delete\", \"create\", \"import\", \"update\", \"managecontacts\", \"getissuers\", \"listissuers\", \"setissuers\", \"deleteissuers\", \"manageissuers\", \"recover\", \"purge\"]\n        keys         = [\"encrypt\", \"decrypt\", \"wrapKey\", \"unwrapKey\", \"sign\", \"verify\", \"get\", \"list\", \"create\", \"update\", \"import\", \"delete\", \"backup\", \"restore\", \"recover\", \"purge\"]\n        secrets      = [\"get\", \"list\", \"set\", \"delete\", \"backup\", \"restore\", \"recover\", \"purge\"]\n      }\n      tenant_id = \"00000000-0000-0000-0000-000000000000\"\n    }]\n    enabled_for_deployment          = true\n    enabled_for_disk_encryption     = true\n    enabled_for_template_deployment = true\n    public_network_access           = \"Enabled\"\n    sku = {\n      family = \"A\"\n      name   = \"standard\"\n    }\n    tenant_id = \"00000000-0000-0000-0000-000000000000\"\n  }\n  resource_group_name = \"sample-resource-group\"\n  vault_name          = \"sample-vault\"\n}\n\n```\n\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.azurenative.keyvault.Vault;\nimport com.pulumi.azurenative.keyvault.VaultArgs;\nimport com.pulumi.azurenative.keyvault.inputs.VaultPropertiesArgs;\nimport com.pulumi.azurenative.keyvault.inputs.AccessPolicyEntryArgs;\nimport com.pulumi.azurenative.keyvault.inputs.PermissionsArgs;\nimport com.pulumi.azurenative.keyvault.inputs.SkuArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var vault = new Vault(\"vault\", VaultArgs.builder()\n            .location(\"westus\")\n            .properties(VaultPropertiesArgs.builder()\n                .accessPolicies(AccessPolicyEntryArgs.builder()\n                    .objectId(\"00000000-0000-0000-0000-000000000000\")\n                    .permissions(PermissionsArgs.builder()\n                        .certificates(                        \n                            \"get\",\n                            \"list\",\n                            \"delete\",\n                            \"create\",\n                            \"import\",\n                            \"update\",\n                            \"managecontacts\",\n                            \"getissuers\",\n                            \"listissuers\",\n                            \"setissuers\",\n                            \"deleteissuers\",\n                            \"manageissuers\",\n                            \"recover\",\n                            \"purge\")\n                        .keys(                        \n                            \"encrypt\",\n                            \"decrypt\",\n                            \"wrapKey\",\n                            \"unwrapKey\",\n                            \"sign\",\n                            \"verify\",\n                            \"get\",\n                            \"list\",\n                            \"create\",\n                            \"update\",\n                            \"import\",\n                            \"delete\",\n                            \"backup\",\n                            \"restore\",\n                            \"recover\",\n                            \"purge\")\n                        .secrets(                        \n                            \"get\",\n                            \"list\",\n                            \"set\",\n                            \"delete\",\n                            \"backup\",\n                            \"restore\",\n                            \"recover\",\n                            \"purge\")\n                        .build())\n                    .tenantId(\"00000000-0000-0000-0000-000000000000\")\n                    .build())\n                .enabledForDeployment(true)\n                .enabledForDiskEncryption(true)\n                .enabledForTemplateDeployment(true)\n                .publicNetworkAccess(\"Enabled\")\n                .sku(SkuArgs.builder()\n                    .family(\"A\")\n                    .name(\"standard\")\n                    .build())\n                .tenantId(\"00000000-0000-0000-0000-000000000000\")\n                .build())\n            .resourceGroupName(\"sample-resource-group\")\n            .vaultName(\"sample-vault\")\n            .build());\n\n    }\n}\n\n```\n\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as azure_native from \"@pulumi/azure-native\";\n\nconst vault = new azure_native.keyvault.Vault(\"vault\", {\n    location: \"westus\",\n    properties: {\n        accessPolicies: [{\n            objectId: \"00000000-0000-0000-0000-000000000000\",\n            permissions: {\n                certificates: [\n                    azure_native.keyvault.CertificatePermissions.Get,\n                    azure_native.keyvault.CertificatePermissions.List,\n                    azure_native.keyvault.CertificatePermissions.Delete,\n                    azure_native.keyvault.CertificatePermissions.Create,\n                    azure_native.keyvault.CertificatePermissions.Import,\n                    azure_native.keyvault.CertificatePermissions.Update,\n                    azure_native.keyvault.CertificatePermissions.Managecontacts,\n                    azure_native.keyvault.CertificatePermissions.Getissuers,\n                    azure_native.keyvault.CertificatePermissions.Listissuers,\n                    azure_native.keyvault.CertificatePermissions.Setissuers,\n                    azure_native.keyvault.CertificatePermissions.Deleteissuers,\n                    azure_native.keyvault.CertificatePermissions.Manageissuers,\n                    azure_native.keyvault.CertificatePermissions.Recover,\n                    azure_native.keyvault.CertificatePermissions.Purge,\n                ],\n                keys: [\n                    azure_native.keyvault.KeyPermissions.Encrypt,\n                    azure_native.keyvault.KeyPermissions.Decrypt,\n                    azure_native.keyvault.KeyPermissions.WrapKey,\n                    azure_native.keyvault.KeyPermissions.UnwrapKey,\n                    azure_native.keyvault.KeyPermissions.Sign,\n                    azure_native.keyvault.KeyPermissions.Verify,\n                    azure_native.keyvault.KeyPermissions.Get,\n                    azure_native.keyvault.KeyPermissions.List,\n                    azure_native.keyvault.KeyPermissions.Create,\n                    azure_native.keyvault.KeyPermissions.Update,\n                    azure_native.keyvault.KeyPermissions.Import,\n                    azure_native.keyvault.KeyPermissions.Delete,\n                    azure_native.keyvault.KeyPermissions.Backup,\n                    azure_native.keyvault.KeyPermissions.Restore,\n                    azure_native.keyvault.KeyPermissions.Recover,\n                    azure_native.keyvault.KeyPermissions.Purge,\n                ],\n                secrets: [\n                    azure_native.keyvault.SecretPermissions.Get,\n                    azure_native.keyvault.SecretPermissions.List,\n                    azure_native.keyvault.SecretPermissions.Set,\n                    azure_native.keyvault.SecretPermissions.Delete,\n                    azure_native.keyvault.SecretPermissions.Backup,\n                    azure_native.keyvault.SecretPermissions.Restore,\n                    azure_native.keyvault.SecretPermissions.Recover,\n                    azure_native.keyvault.SecretPermissions.Purge,\n                ],\n            },\n            tenantId: \"00000000-0000-0000-0000-000000000000\",\n        }],\n        enabledForDeployment: true,\n        enabledForDiskEncryption: true,\n        enabledForTemplateDeployment: true,\n        publicNetworkAccess: \"Enabled\",\n        sku: {\n            family: azure_native.keyvault.SkuFamily.A,\n            name: azure_native.keyvault.SkuName.Standard,\n        },\n        tenantId: \"00000000-0000-0000-0000-000000000000\",\n    },\n    resourceGroupName: \"sample-resource-group\",\n    vaultName: \"sample-vault\",\n});\n\n```\n\n```python\nimport pulumi\nimport pulumi_azure_native as azure_native\n\nvault = azure_native.keyvault.Vault(\"vault\",\n    location=\"westus\",\n    properties={\n        \"access_policies\": [{\n            \"object_id\": \"00000000-0000-0000-0000-000000000000\",\n            \"permissions\": {\n                \"certificates\": [\n                    azure_native.keyvault.CertificatePermissions.GET,\n                    azure_native.keyvault.CertificatePermissions.LIST,\n                    azure_native.keyvault.CertificatePermissions.DELETE,\n                    azure_native.keyvault.CertificatePermissions.CREATE,\n                    azure_native.keyvault.CertificatePermissions.IMPORT_,\n                    azure_native.keyvault.CertificatePermissions.UPDATE,\n                    azure_native.keyvault.CertificatePermissions.MANAGECONTACTS,\n                    azure_native.keyvault.CertificatePermissions.GETISSUERS,\n                    azure_native.keyvault.CertificatePermissions.LISTISSUERS,\n                    azure_native.keyvault.CertificatePermissions.SETISSUERS,\n                    azure_native.keyvault.CertificatePermissions.DELETEISSUERS,\n                    azure_native.keyvault.CertificatePermissions.MANAGEISSUERS,\n                    azure_native.keyvault.CertificatePermissions.RECOVER,\n                    azure_native.keyvault.CertificatePermissions.PURGE,\n                ],\n                \"keys\": [\n                    azure_native.keyvault.KeyPermissions.ENCRYPT,\n                    azure_native.keyvault.KeyPermissions.DECRYPT,\n                    azure_native.keyvault.KeyPermissions.WRAP_KEY,\n                    azure_native.keyvault.KeyPermissions.UNWRAP_KEY,\n                    azure_native.keyvault.KeyPermissions.SIGN,\n                    azure_native.keyvault.KeyPermissions.VERIFY,\n                    azure_native.keyvault.KeyPermissions.GET,\n                    azure_native.keyvault.KeyPermissions.LIST,\n                    azure_native.keyvault.KeyPermissions.CREATE,\n                    azure_native.keyvault.KeyPermissions.UPDATE,\n                    azure_native.keyvault.KeyPermissions.IMPORT_,\n                    azure_native.keyvault.KeyPermissions.DELETE,\n                    azure_native.keyvault.KeyPermissions.BACKUP,\n                    azure_native.keyvault.KeyPermissions.RESTORE,\n                    azure_native.keyvault.KeyPermissions.RECOVER,\n                    azure_native.keyvault.KeyPermissions.PURGE,\n                ],\n                \"secrets\": [\n                    azure_native.keyvault.SecretPermissions.GET,\n                    azure_native.keyvault.SecretPermissions.LIST,\n                    azure_native.keyvault.SecretPermissions.SET,\n                    azure_native.keyvault.SecretPermissions.DELETE,\n                    azure_native.keyvault.SecretPermissions.BACKUP,\n                    azure_native.keyvault.SecretPermissions.RESTORE,\n                    azure_native.keyvault.SecretPermissions.RECOVER,\n                    azure_native.keyvault.SecretPermissions.PURGE,\n                ],\n            },\n            \"tenant_id\": \"00000000-0000-0000-0000-000000000000\",\n        }],\n        \"enabled_for_deployment\": True,\n        \"enabled_for_disk_encryption\": True,\n        \"enabled_for_template_deployment\": True,\n        \"public_network_access\": \"Enabled\",\n        \"sku\": {\n            \"family\": azure_native.keyvault.SkuFamily.A,\n            \"name\": azure_native.keyvault.SkuName.STANDARD,\n        },\n        \"tenant_id\": \"00000000-0000-0000-0000-000000000000\",\n    },\n    resource_group_name=\"sample-resource-group\",\n    vault_name=\"sample-vault\")\n\n```\n\n```yaml\nresources:\n  vault:\n    type: azure-native:keyvault:Vault\n    properties:\n      location: westus\n      properties:\n        accessPolicies:\n          - objectId: 00000000-0000-0000-0000-000000000000\n            permissions:\n              certificates:\n                - get\n                - list\n                - delete\n                - create\n                - import\n                - update\n                - managecontacts\n                - getissuers\n                - listissuers\n                - setissuers\n                - deleteissuers\n                - manageissuers\n                - recover\n                - purge\n              keys:\n                - encrypt\n                - decrypt\n                - wrapKey\n                - unwrapKey\n                - sign\n                - verify\n                - get\n                - list\n                - create\n                - update\n                - import\n                - delete\n                - backup\n                - restore\n                - recover\n                - purge\n              secrets:\n                - get\n                - list\n                - set\n                - delete\n                - backup\n                - restore\n                - recover\n                - purge\n            tenantId: 00000000-0000-0000-0000-000000000000\n        enabledForDeployment: true\n        enabledForDiskEncryption: true\n        enabledForTemplateDeployment: true\n        publicNetworkAccess: Enabled\n        sku:\n          family: A\n          name: standard\n        tenantId: 00000000-0000-0000-0000-000000000000\n      resourceGroupName: sample-resource-group\n      vaultName: sample-vault\n\n```\n\n{{% /example %}}\n{{% example %}}\n### Create or update a vault with network acls\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing AzureNative = Pulumi.AzureNative;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var vault = new AzureNative.KeyVault.Vault(\"vault\", new()\n    {\n        Location = \"westus\",\n        Properties = new AzureNative.KeyVault.Inputs.VaultPropertiesArgs\n        {\n            EnabledForDeployment = true,\n            EnabledForDiskEncryption = true,\n            EnabledForTemplateDeployment = true,\n            NetworkAcls = new AzureNative.KeyVault.Inputs.NetworkRuleSetArgs\n            {\n                Bypass = AzureNative.KeyVault.NetworkRuleBypassOptions.AzureServices,\n                DefaultAction = AzureNative.KeyVault.NetworkRuleAction.Deny,\n                IpRules = new[]\n                {\n                    new AzureNative.KeyVault.Inputs.IPRuleArgs\n                    {\n                        Value = \"124.56.78.91\",\n                    },\n                    new AzureNative.KeyVault.Inputs.IPRuleArgs\n                    {\n                        Value = \"'10.91.4.0/24'\",\n                    },\n                },\n                VirtualNetworkRules = new[]\n                {\n                    new AzureNative.KeyVault.Inputs.VirtualNetworkRuleArgs\n                    {\n                        Id = \"/subscriptions/subid/resourceGroups/rg1/providers/Microsoft.Network/virtualNetworks/test-vnet/subnets/subnet1\",\n                    },\n                },\n            },\n            Sku = new AzureNative.KeyVault.Inputs.SkuArgs\n            {\n                Family = AzureNative.KeyVault.SkuFamily.A,\n                Name = AzureNative.KeyVault.SkuName.Standard,\n            },\n            TenantId = \"00000000-0000-0000-0000-000000000000\",\n        },\n        ResourceGroupName = \"sample-resource-group\",\n        VaultName = \"sample-vault\",\n    });\n\n});\n\n\n```\n\n```go\npackage main\n\nimport (\n\tkeyvault \"github.com/pulumi/pulumi-azure-native-sdk/keyvault/v3\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := keyvault.NewVault(ctx, \"vault\", \u0026keyvault.VaultArgs{\n\t\t\tLocation: pulumi.String(\"westus\"),\n\t\t\tProperties: \u0026keyvault.VaultPropertiesArgs{\n\t\t\t\tEnabledForDeployment:         pulumi.Bool(true),\n\t\t\t\tEnabledForDiskEncryption:     pulumi.Bool(true),\n\t\t\t\tEnabledForTemplateDeployment: pulumi.Bool(true),\n\t\t\t\tNetworkAcls: \u0026keyvault.NetworkRuleSetArgs{\n\t\t\t\t\tBypass:        pulumi.String(keyvault.NetworkRuleBypassOptionsAzureServices),\n\t\t\t\t\tDefaultAction: pulumi.String(keyvault.NetworkRuleActionDeny),\n\t\t\t\t\tIpRules: keyvault.IPRuleArray{\n\t\t\t\t\t\t\u0026keyvault.IPRuleArgs{\n\t\t\t\t\t\t\tValue: pulumi.String(\"124.56.78.91\"),\n\t\t\t\t\t\t},\n\t\t\t\t\t\t\u0026keyvault.IPRuleArgs{\n\t\t\t\t\t\t\tValue: pulumi.String(\"'10.91.4.0/24'\"),\n\t\t\t\t\t\t},\n\t\t\t\t\t},\n\t\t\t\t\tVirtualNetworkRules: keyvault.VirtualNetworkRuleArray{\n\t\t\t\t\t\t\u0026keyvault.VirtualNetworkRuleArgs{\n\t\t\t\t\t\t\tId: pulumi.String(\"/subscriptions/subid/resourceGroups/rg1/providers/Microsoft.Network/virtualNetworks/test-vnet/subnets/subnet1\"),\n\t\t\t\t\t\t},\n\t\t\t\t\t},\n\t\t\t\t},\n\t\t\t\tSku: \u0026keyvault.SkuArgs{\n\t\t\t\t\tFamily: pulumi.String(keyvault.SkuFamilyA),\n\t\t\t\t\tName:   keyvault.SkuNameStandard,\n\t\t\t\t},\n\t\t\t\tTenantId: pulumi.String(\"00000000-0000-0000-0000-000000000000\"),\n\t\t\t},\n\t\t\tResourceGroupName: pulumi.String(\"sample-resource-group\"),\n\t\t\tVaultName:         pulumi.String(\"sample-vault\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n\n```\n\n```hcl\nterraform {\n  required_providers {\n    azure-native = {\n      source = \"pulumi/azure-native\"\n    }\n  }\n}\n\nresource \"azure-native_keyvault_vault\" \"vault\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  location = \"westus\"\n  properties = {\n    enabled_for_deployment          = true\n    enabled_for_disk_encryption     = true\n    enabled_for_template_deployment = true\n    network_acls = {\n      bypass         = \"AzureServices\"\n      default_action = \"Deny\"\n      ip_rules = [{\n        value = \"124.56.78.91\"\n        }, {\n        value = \"'10.91.4.0/24'\"\n      }]\n      virtual_network_rules = [{\n        id = \"/subscriptions/subid/resourceGroups/rg1/providers/Microsoft.Network/virtualNetworks/test-vnet/subnets/subnet1\"\n      }]\n    }\n    sku = {\n      family = \"A\"\n      name   = \"standard\"\n    }\n    tenant_id = \"00000000-0000-0000-0000-000000000000\"\n  }\n  resource_group_name = \"sample-resource-group\"\n  vault_name          = \"sample-vault\"\n}\n\n```\n\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.azurenative.keyvault.Vault;\nimport com.pulumi.azurenative.keyvault.VaultArgs;\nimport com.pulumi.azurenative.keyvault.inputs.VaultPropertiesArgs;\nimport com.pulumi.azurenative.keyvault.inputs.NetworkRuleSetArgs;\nimport com.pulumi.azurenative.keyvault.inputs.IPRuleArgs;\nimport com.pulumi.azurenative.keyvault.inputs.VirtualNetworkRuleArgs;\nimport com.pulumi.azurenative.keyvault.inputs.SkuArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var vault = new Vault(\"vault\", VaultArgs.builder()\n            .location(\"westus\")\n            .properties(VaultPropertiesArgs.builder()\n                .enabledForDeployment(true)\n                .enabledForDiskEncryption(true)\n                .enabledForTemplateDeployment(true)\n                .networkAcls(NetworkRuleSetArgs.builder()\n                    .bypass(\"AzureServices\")\n                    .defaultAction(\"Deny\")\n                    .ipRules(                    \n                        IPRuleArgs.builder()\n                            .value(\"124.56.78.91\")\n                            .build(),\n                        IPRuleArgs.builder()\n                            .value(\"'10.91.4.0/24'\")\n                            .build())\n                    .virtualNetworkRules(VirtualNetworkRuleArgs.builder()\n                        .id(\"/subscriptions/subid/resourceGroups/rg1/providers/Microsoft.Network/virtualNetworks/test-vnet/subnets/subnet1\")\n                        .build())\n                    .build())\n                .sku(SkuArgs.builder()\n                    .family(\"A\")\n                    .name(\"standard\")\n                    .build())\n                .tenantId(\"00000000-0000-0000-0000-000000000000\")\n                .build())\n            .resourceGroupName(\"sample-resource-group\")\n            .vaultName(\"sample-vault\")\n            .build());\n\n    }\n}\n\n```\n\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as azure_native from \"@pulumi/azure-native\";\n\nconst vault = new azure_native.keyvault.Vault(\"vault\", {\n    location: \"westus\",\n    properties: {\n        enabledForDeployment: true,\n        enabledForDiskEncryption: true,\n        enabledForTemplateDeployment: true,\n        networkAcls: {\n            bypass: azure_native.keyvault.NetworkRuleBypassOptions.AzureServices,\n            defaultAction: azure_native.keyvault.NetworkRuleAction.Deny,\n            ipRules: [\n                {\n                    value: \"124.56.78.91\",\n                },\n                {\n                    value: \"'10.91.4.0/24'\",\n                },\n            ],\n            virtualNetworkRules: [{\n                id: \"/subscriptions/subid/resourceGroups/rg1/providers/Microsoft.Network/virtualNetworks/test-vnet/subnets/subnet1\",\n            }],\n        },\n        sku: {\n            family: azure_native.keyvault.SkuFamily.A,\n            name: azure_native.keyvault.SkuName.Standard,\n        },\n        tenantId: \"00000000-0000-0000-0000-000000000000\",\n    },\n    resourceGroupName: \"sample-resource-group\",\n    vaultName: \"sample-vault\",\n});\n\n```\n\n```python\nimport pulumi\nimport pulumi_azure_native as azure_native\n\nvault = azure_native.keyvault.Vault(\"vault\",\n    location=\"westus\",\n    properties={\n        \"enabled_for_deployment\": True,\n        \"enabled_for_disk_encryption\": True,\n        \"enabled_for_template_deployment\": True,\n        \"network_acls\": {\n            \"bypass\": azure_native.keyvault.NetworkRuleBypassOptions.AZURE_SERVICES,\n            \"default_action\": azure_native.keyvault.NetworkRuleAction.DENY,\n            \"ip_rules\": [\n                {\n                    \"value\": \"124.56.78.91\",\n                },\n                {\n                    \"value\": \"'10.91.4.0/24'\",\n                },\n            ],\n            \"virtual_network_rules\": [{\n                \"id\": \"/subscriptions/subid/resourceGroups/rg1/providers/Microsoft.Network/virtualNetworks/test-vnet/subnets/subnet1\",\n            }],\n        },\n        \"sku\": {\n            \"family\": azure_native.keyvault.SkuFamily.A,\n            \"name\": azure_native.keyvault.SkuName.STANDARD,\n        },\n        \"tenant_id\": \"00000000-0000-0000-0000-000000000000\",\n    },\n    resource_group_name=\"sample-resource-group\",\n    vault_name=\"sample-vault\")\n\n```\n\n```yaml\nresources:\n  vault:\n    type: azure-native:keyvault:Vault\n    properties:\n      location: westus\n      properties:\n        enabledForDeployment: true\n        enabledForDiskEncryption: true\n        enabledForTemplateDeployment: true\n        networkAcls:\n          bypass: AzureServices\n          defaultAction: Deny\n          ipRules:\n            - value: 124.56.78.91\n            - value: '''10.91.4.0/24'''\n          virtualNetworkRules:\n            - id: /subscriptions/subid/resourceGroups/rg1/providers/Microsoft.Network/virtualNetworks/test-vnet/subnets/subnet1\n        sku:\n          family: A\n          name: standard\n        tenantId: 00000000-0000-0000-0000-000000000000\n      resourceGroupName: sample-resource-group\n      vaultName: sample-vault\n\n```\n\n{{% /example %}}\n{{% /examples %}}\n\n## Import\n\nAn existing resource can be imported using its type token, name, and identifier, e.g.\n\n```sh\n$ pulumi import azure-native:keyvault:Vault sample-vault /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.KeyVault/vaults/{vaultName} \n```\n",
+            "description": "Resource information with extended details.\n\nUses Azure REST API version 2026-02-01. In version 2.x of the Azure Native provider, it used API version 2023-02-01.\n\nOther available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-11-01, 2024-12-01-preview, 2025-05-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.\n\n{{% examples %}}\n## Example Usage\n{{% example %}}\n### Create a new vault or update an existing vault\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing AzureNative = Pulumi.AzureNative;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var vault = new AzureNative.KeyVault.Vault(\"vault\", new()\n    {\n        Location = \"westus\",\n        Properties = new AzureNative.KeyVault.Inputs.VaultPropertiesArgs\n        {\n            AccessPolicies = new[]\n            {\n                new AzureNative.KeyVault.Inputs.AccessPolicyEntryArgs\n                {\n                    ObjectId = \"00000000-0000-0000-0000-000000000000\",\n                    Permissions = new AzureNative.KeyVault.Inputs.PermissionsArgs\n                    {\n                        Certificates = \n                        {\n                            AzureNative.KeyVault.CertificatePermissions.@Get,\n                            AzureNative.KeyVault.CertificatePermissions.List,\n                            AzureNative.KeyVault.CertificatePermissions.Delete,\n                            AzureNative.KeyVault.CertificatePermissions.Create,\n                            AzureNative.KeyVault.CertificatePermissions.Import,\n                            AzureNative.KeyVault.CertificatePermissions.Update,\n                            AzureNative.KeyVault.CertificatePermissions.Managecontacts,\n                            AzureNative.KeyVault.CertificatePermissions.Getissuers,\n                            AzureNative.KeyVault.CertificatePermissions.Listissuers,\n                            AzureNative.KeyVault.CertificatePermissions.Setissuers,\n                            AzureNative.KeyVault.CertificatePermissions.Deleteissuers,\n                            AzureNative.KeyVault.CertificatePermissions.Manageissuers,\n                            AzureNative.KeyVault.CertificatePermissions.Recover,\n                            AzureNative.KeyVault.CertificatePermissions.Purge,\n                        },\n                        Keys = \n                        {\n                            AzureNative.KeyVault.KeyPermissions.Encrypt,\n                            AzureNative.KeyVault.KeyPermissions.Decrypt,\n                            AzureNative.KeyVault.KeyPermissions.WrapKey,\n                            AzureNative.KeyVault.KeyPermissions.UnwrapKey,\n                            AzureNative.KeyVault.KeyPermissions.Sign,\n                            AzureNative.KeyVault.KeyPermissions.Verify,\n                            AzureNative.KeyVault.KeyPermissions.@Get,\n                            AzureNative.KeyVault.KeyPermissions.List,\n                            AzureNative.KeyVault.KeyPermissions.Create,\n                            AzureNative.KeyVault.KeyPermissions.Update,\n                            AzureNative.KeyVault.KeyPermissions.Import,\n                            AzureNative.KeyVault.KeyPermissions.Delete,\n                            AzureNative.KeyVault.KeyPermissions.Backup,\n                            AzureNative.KeyVault.KeyPermissions.Restore,\n                            AzureNative.KeyVault.KeyPermissions.Recover,\n                            AzureNative.KeyVault.KeyPermissions.Purge,\n                        },\n                        Secrets = \n                        {\n                            AzureNative.KeyVault.SecretPermissions.@Get,\n                            AzureNative.KeyVault.SecretPermissions.List,\n                            AzureNative.KeyVault.SecretPermissions.@Set,\n                            AzureNative.KeyVault.SecretPermissions.Delete,\n                            AzureNative.KeyVault.SecretPermissions.Backup,\n                            AzureNative.KeyVault.SecretPermissions.Restore,\n                            AzureNative.KeyVault.SecretPermissions.Recover,\n                            AzureNative.KeyVault.SecretPermissions.Purge,\n                        },\n                    },\n                    TenantId = \"00000000-0000-0000-0000-000000000000\",\n                },\n            },\n            EnabledForDeployment = true,\n            EnabledForDiskEncryption = true,\n            EnabledForTemplateDeployment = true,\n            PublicNetworkAccess = \"Enabled\",\n            Sku = new AzureNative.KeyVault.Inputs.SkuArgs\n            {\n                Family = AzureNative.KeyVault.SkuFamily.A,\n                Name = AzureNative.KeyVault.SkuName.Standard,\n            },\n            TenantId = \"00000000-0000-0000-0000-000000000000\",\n        },\n        ResourceGroupName = \"sample-resource-group\",\n        VaultName = \"sample-vault\",\n    });\n\n});\n\n\n```\n\n```go\npackage main\n\nimport (\n\tkeyvault \"github.com/pulumi/pulumi-azure-native-sdk/keyvault/v3\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := keyvault.NewVault(ctx, \"vault\", \u0026keyvault.VaultArgs{\n\t\t\tLocation: pulumi.String(\"westus\"),\n\t\t\tProperties: \u0026keyvault.VaultPropertiesArgs{\n\t\t\t\tAccessPolicies: keyvault.AccessPolicyEntryArray{\n\t\t\t\t\t\u0026keyvault.AccessPolicyEntryArgs{\n\t\t\t\t\t\tObjectId: pulumi.String(\"00000000-0000-0000-0000-000000000000\"),\n\t\t\t\t\t\tPermissions: \u0026keyvault.PermissionsArgs{\n\t\t\t\t\t\t\tCertificates: pulumi.StringArray{\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.CertificatePermissionsGet),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.CertificatePermissionsList),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.CertificatePermissionsDelete),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.CertificatePermissionsCreate),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.CertificatePermissionsImport),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.CertificatePermissionsUpdate),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.CertificatePermissionsManagecontacts),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.CertificatePermissionsGetissuers),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.CertificatePermissionsListissuers),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.CertificatePermissionsSetissuers),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.CertificatePermissionsDeleteissuers),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.CertificatePermissionsManageissuers),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.CertificatePermissionsRecover),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.CertificatePermissionsPurge),\n\t\t\t\t\t\t\t},\n\t\t\t\t\t\t\tKeys: pulumi.StringArray{\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.KeyPermissionsEncrypt),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.KeyPermissionsDecrypt),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.KeyPermissionsWrapKey),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.KeyPermissionsUnwrapKey),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.KeyPermissionsSign),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.KeyPermissionsVerify),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.KeyPermissionsGet),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.KeyPermissionsList),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.KeyPermissionsCreate),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.KeyPermissionsUpdate),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.KeyPermissionsImport),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.KeyPermissionsDelete),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.KeyPermissionsBackup),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.KeyPermissionsRestore),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.KeyPermissionsRecover),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.KeyPermissionsPurge),\n\t\t\t\t\t\t\t},\n\t\t\t\t\t\t\tSecrets: pulumi.StringArray{\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.SecretPermissionsGet),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.SecretPermissionsList),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.SecretPermissionsSet),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.SecretPermissionsDelete),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.SecretPermissionsBackup),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.SecretPermissionsRestore),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.SecretPermissionsRecover),\n\t\t\t\t\t\t\t\tpulumi.String(keyvault.SecretPermissionsPurge),\n\t\t\t\t\t\t\t},\n\t\t\t\t\t\t},\n\t\t\t\t\t\tTenantId: pulumi.String(\"00000000-0000-0000-0000-000000000000\"),\n\t\t\t\t\t},\n\t\t\t\t},\n\t\t\t\tEnabledForDeployment:         pulumi.Bool(true),\n\t\t\t\tEnabledForDiskEncryption:     pulumi.Bool(true),\n\t\t\t\tEnabledForTemplateDeployment: pulumi.Bool(true),\n\t\t\t\tPublicNetworkAccess:          pulumi.String(\"Enabled\"),\n\t\t\t\tSku: \u0026keyvault.SkuArgs{\n\t\t\t\t\tFamily: pulumi.String(keyvault.SkuFamilyA),\n\t\t\t\t\tName:   keyvault.SkuNameStandard,\n\t\t\t\t},\n\t\t\t\tTenantId: pulumi.String(\"00000000-0000-0000-0000-000000000000\"),\n\t\t\t},\n\t\t\tResourceGroupName: pulumi.String(\"sample-resource-group\"),\n\t\t\tVaultName:         pulumi.String(\"sample-vault\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n\n```\n\n```hcl\nterraform {\n  required_providers {\n    azure-native = {\n      source = \"pulumi/azure-native\"\n    }\n  }\n}\n\nresource \"azure-native_keyvault_vault\" \"vault\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  location = \"westus\"\n  properties = {\n    access_policies = [{\n      object_id = \"00000000-0000-0000-0000-000000000000\"\n      permissions = {\n        certificates = [\"get\", \"list\", \"delete\", \"create\", \"import\", \"update\", \"managecontacts\", \"getissuers\", \"listissuers\", \"setissuers\", \"deleteissuers\", \"manageissuers\", \"recover\", \"purge\"]\n        keys         = [\"encrypt\", \"decrypt\", \"wrapKey\", \"unwrapKey\", \"sign\", \"verify\", \"get\", \"list\", \"create\", \"update\", \"import\", \"delete\", \"backup\", \"restore\", \"recover\", \"purge\"]\n        secrets      = [\"get\", \"list\", \"set\", \"delete\", \"backup\", \"restore\", \"recover\", \"purge\"]\n      }\n      tenant_id = \"00000000-0000-0000-0000-000000000000\"\n    }]\n    enabled_for_deployment          = true\n    enabled_for_disk_encryption     = true\n    enabled_for_template_deployment = true\n    public_network_access           = \"Enabled\"\n    sku = {\n      family = \"A\"\n      name   = \"standard\"\n    }\n    tenant_id = \"00000000-0000-0000-0000-000000000000\"\n  }\n  resource_group_name = \"sample-resource-group\"\n  vault_name          = \"sample-vault\"\n}\n\n```\n\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.azurenative.keyvault.Vault;\nimport com.pulumi.azurenative.keyvault.VaultArgs;\nimport com.pulumi.azurenative.keyvault.inputs.VaultPropertiesArgs;\nimport com.pulumi.azurenative.keyvault.inputs.AccessPolicyEntryArgs;\nimport com.pulumi.azurenative.keyvault.inputs.PermissionsArgs;\nimport com.pulumi.azurenative.keyvault.inputs.SkuArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var vault = new Vault(\"vault\", VaultArgs.builder()\n            .location(\"westus\")\n            .properties(VaultPropertiesArgs.builder()\n                .accessPolicies(AccessPolicyEntryArgs.builder()\n                    .objectId(\"00000000-0000-0000-0000-000000000000\")\n                    .permissions(PermissionsArgs.builder()\n                        .certificates(                        \n                            \"get\",\n                            \"list\",\n                            \"delete\",\n                            \"create\",\n                            \"import\",\n                            \"update\",\n                            \"managecontacts\",\n                            \"getissuers\",\n                            \"listissuers\",\n                            \"setissuers\",\n                            \"deleteissuers\",\n                            \"manageissuers\",\n                            \"recover\",\n                            \"purge\")\n                        .keys(                        \n                            \"encrypt\",\n                            \"decrypt\",\n                            \"wrapKey\",\n                            \"unwrapKey\",\n                            \"sign\",\n                            \"verify\",\n                            \"get\",\n                            \"list\",\n                            \"create\",\n                            \"update\",\n                            \"import\",\n                            \"delete\",\n                            \"backup\",\n                            \"restore\",\n                            \"recover\",\n                            \"purge\")\n                        .secrets(                        \n                            \"get\",\n                            \"list\",\n                            \"set\",\n                            \"delete\",\n                            \"backup\",\n                            \"restore\",\n                            \"recover\",\n                            \"purge\")\n                        .build())\n                    .tenantId(\"00000000-0000-0000-0000-000000000000\")\n                    .build())\n                .enabledForDeployment(true)\n                .enabledForDiskEncryption(true)\n                .enabledForTemplateDeployment(true)\n                .publicNetworkAccess(\"Enabled\")\n                .sku(SkuArgs.builder()\n                    .family(\"A\")\n                    .name(\"standard\")\n                    .build())\n                .tenantId(\"00000000-0000-0000-0000-000000000000\")\n                .build())\n            .resourceGroupName(\"sample-resource-group\")\n            .vaultName(\"sample-vault\")\n            .build());\n\n    }\n}\n\n```\n\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as azure_native from \"@pulumi/azure-native\";\n\nconst vault = new azure_native.keyvault.Vault(\"vault\", {\n    location: \"westus\",\n    properties: {\n        accessPolicies: [{\n            objectId: \"00000000-0000-0000-0000-000000000000\",\n            permissions: {\n                certificates: [\n                    azure_native.keyvault.CertificatePermissions.Get,\n                    azure_native.keyvault.CertificatePermissions.List,\n                    azure_native.keyvault.CertificatePermissions.Delete,\n                    azure_native.keyvault.CertificatePermissions.Create,\n                    azure_native.keyvault.CertificatePermissions.Import,\n                    azure_native.keyvault.CertificatePermissions.Update,\n                    azure_native.keyvault.CertificatePermissions.Managecontacts,\n                    azure_native.keyvault.CertificatePermissions.Getissuers,\n                    azure_native.keyvault.CertificatePermissions.Listissuers,\n                    azure_native.keyvault.CertificatePermissions.Setissuers,\n                    azure_native.keyvault.CertificatePermissions.Deleteissuers,\n                    azure_native.keyvault.CertificatePermissions.Manageissuers,\n                    azure_native.keyvault.CertificatePermissions.Recover,\n                    azure_native.keyvault.CertificatePermissions.Purge,\n                ],\n                keys: [\n                    azure_native.keyvault.KeyPermissions.Encrypt,\n                    azure_native.keyvault.KeyPermissions.Decrypt,\n                    azure_native.keyvault.KeyPermissions.WrapKey,\n                    azure_native.keyvault.KeyPermissions.UnwrapKey,\n                    azure_native.keyvault.KeyPermissions.Sign,\n                    azure_native.keyvault.KeyPermissions.Verify,\n                    azure_native.keyvault.KeyPermissions.Get,\n                    azure_native.keyvault.KeyPermissions.List,\n                    azure_native.keyvault.KeyPermissions.Create,\n                    azure_native.keyvault.KeyPermissions.Update,\n                    azure_native.keyvault.KeyPermissions.Import,\n                    azure_native.keyvault.KeyPermissions.Delete,\n                    azure_native.keyvault.KeyPermissions.Backup,\n                    azure_native.keyvault.KeyPermissions.Restore,\n                    azure_native.keyvault.KeyPermissions.Recover,\n                    azure_native.keyvault.KeyPermissions.Purge,\n                ],\n                secrets: [\n                    azure_native.keyvault.SecretPermissions.Get,\n                    azure_native.keyvault.SecretPermissions.List,\n                    azure_native.keyvault.SecretPermissions.Set,\n                    azure_native.keyvault.SecretPermissions.Delete,\n                    azure_native.keyvault.SecretPermissions.Backup,\n                    azure_native.keyvault.SecretPermissions.Restore,\n                    azure_native.keyvault.SecretPermissions.Recover,\n                    azure_native.keyvault.SecretPermissions.Purge,\n                ],\n            },\n            tenantId: \"00000000-0000-0000-0000-000000000000\",\n        }],\n        enabledForDeployment: true,\n        enabledForDiskEncryption: true,\n        enabledForTemplateDeployment: true,\n        publicNetworkAccess: \"Enabled\",\n        sku: {\n            family: azure_native.keyvault.SkuFamily.A,\n            name: azure_native.keyvault.SkuName.Standard,\n        },\n        tenantId: \"00000000-0000-0000-0000-000000000000\",\n    },\n    resourceGroupName: \"sample-resource-group\",\n    vaultName: \"sample-vault\",\n});\n\n```\n\n```python\nimport pulumi\nimport pulumi_azure_native as azure_native\n\nvault = azure_native.keyvault.Vault(\"vault\",\n    location=\"westus\",\n    properties={\n        \"access_policies\": [{\n            \"object_id\": \"00000000-0000-0000-0000-000000000000\",\n            \"permissions\": {\n                \"certificates\": [\n                    azure_native.keyvault.CertificatePermissions.GET,\n                    azure_native.keyvault.CertificatePermissions.LIST,\n                    azure_native.keyvault.CertificatePermissions.DELETE,\n                    azure_native.keyvault.CertificatePermissions.CREATE,\n                    azure_native.keyvault.CertificatePermissions.IMPORT_,\n                    azure_native.keyvault.CertificatePermissions.UPDATE,\n                    azure_native.keyvault.CertificatePermissions.MANAGECONTACTS,\n                    azure_native.keyvault.CertificatePermissions.GETISSUERS,\n                    azure_native.keyvault.CertificatePermissions.LISTISSUERS,\n                    azure_native.keyvault.CertificatePermissions.SETISSUERS,\n                    azure_native.keyvault.CertificatePermissions.DELETEISSUERS,\n                    azure_native.keyvault.CertificatePermissions.MANAGEISSUERS,\n                    azure_native.keyvault.CertificatePermissions.RECOVER,\n                    azure_native.keyvault.CertificatePermissions.PURGE,\n                ],\n                \"keys\": [\n                    azure_native.keyvault.KeyPermissions.ENCRYPT,\n                    azure_native.keyvault.KeyPermissions.DECRYPT,\n                    azure_native.keyvault.KeyPermissions.WRAP_KEY,\n                    azure_native.keyvault.KeyPermissions.UNWRAP_KEY,\n                    azure_native.keyvault.KeyPermissions.SIGN,\n                    azure_native.keyvault.KeyPermissions.VERIFY,\n                    azure_native.keyvault.KeyPermissions.GET,\n                    azure_native.keyvault.KeyPermissions.LIST,\n                    azure_native.keyvault.KeyPermissions.CREATE,\n                    azure_native.keyvault.KeyPermissions.UPDATE,\n                    azure_native.keyvault.KeyPermissions.IMPORT_,\n                    azure_native.keyvault.KeyPermissions.DELETE,\n                    azure_native.keyvault.KeyPermissions.BACKUP,\n                    azure_native.keyvault.KeyPermissions.RESTORE,\n                    azure_native.keyvault.KeyPermissions.RECOVER,\n                    azure_native.keyvault.KeyPermissions.PURGE,\n                ],\n                \"secrets\": [\n                    azure_native.keyvault.SecretPermissions.GET,\n                    azure_native.keyvault.SecretPermissions.LIST,\n                    azure_native.keyvault.SecretPermissions.SET,\n                    azure_native.keyvault.SecretPermissions.DELETE,\n                    azure_native.keyvault.SecretPermissions.BACKUP,\n                    azure_native.keyvault.SecretPermissions.RESTORE,\n                    azure_native.keyvault.SecretPermissions.RECOVER,\n                    azure_native.keyvault.SecretPermissions.PURGE,\n                ],\n            },\n            \"tenant_id\": \"00000000-0000-0000-0000-000000000000\",\n        }],\n        \"enabled_for_deployment\": True,\n        \"enabled_for_disk_encryption\": True,\n        \"enabled_for_template_deployment\": True,\n        \"public_network_access\": \"Enabled\",\n        \"sku\": {\n            \"family\": azure_native.keyvault.SkuFamily.A,\n            \"name\": azure_native.keyvault.SkuName.STANDARD,\n        },\n        \"tenant_id\": \"00000000-0000-0000-0000-000000000000\",\n    },\n    resource_group_name=\"sample-resource-group\",\n    vault_name=\"sample-vault\")\n\n```\n\n```yaml\nresources:\n  vault:\n    type: azure-native:keyvault:Vault\n    properties:\n      location: westus\n      properties:\n        accessPolicies:\n          - objectId: 00000000-0000-0000-0000-000000000000\n            permissions:\n              certificates:\n                - get\n                - list\n                - delete\n                - create\n                - import\n                - update\n                - managecontacts\n                - getissuers\n                - listissuers\n                - setissuers\n                - deleteissuers\n                - manageissuers\n                - recover\n                - purge\n              keys:\n                - encrypt\n                - decrypt\n                - wrapKey\n                - unwrapKey\n                - sign\n                - verify\n                - get\n                - list\n                - create\n                - update\n                - import\n                - delete\n                - backup\n                - restore\n                - recover\n                - purge\n              secrets:\n                - get\n                - list\n                - set\n                - delete\n                - backup\n                - restore\n                - recover\n                - purge\n            tenantId: 00000000-0000-0000-0000-000000000000\n        enabledForDeployment: true\n        enabledForDiskEncryption: true\n        enabledForTemplateDeployment: true\n        publicNetworkAccess: Enabled\n        sku:\n          family: A\n          name: standard\n        tenantId: 00000000-0000-0000-0000-000000000000\n      resourceGroupName: sample-resource-group\n      vaultName: sample-vault\n\n```\n\n{{% /example %}}\n{{% example %}}\n### Create or update a vault with network acls\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing AzureNative = Pulumi.AzureNative;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var vault = new AzureNative.KeyVault.Vault(\"vault\", new()\n    {\n        Location = \"westus\",\n        Properties = new AzureNative.KeyVault.Inputs.VaultPropertiesArgs\n        {\n            EnabledForDeployment = true,\n            EnabledForDiskEncryption = true,\n            EnabledForTemplateDeployment = true,\n            NetworkAcls = new AzureNative.KeyVault.Inputs.NetworkRuleSetArgs\n            {\n                Bypass = AzureNative.KeyVault.NetworkRuleBypassOptions.AzureServices,\n                DefaultAction = AzureNative.KeyVault.NetworkRuleAction.Deny,\n                IpRules = new[]\n                {\n                    new AzureNative.KeyVault.Inputs.IPRuleArgs\n                    {\n                        Value = \"124.56.78.91\",\n                    },\n                    new AzureNative.KeyVault.Inputs.IPRuleArgs\n                    {\n                        Value = \"'10.91.4.0/24'\",\n                    },\n                },\n                VirtualNetworkRules = new[]\n                {\n                    new AzureNative.KeyVault.Inputs.VirtualNetworkRuleArgs\n                    {\n                        Id = \"/subscriptions/subid/resourceGroups/rg1/providers/Microsoft.Network/virtualNetworks/test-vnet/subnets/subnet1\",\n                    },\n                },\n            },\n            Sku = new AzureNative.KeyVault.Inputs.SkuArgs\n            {\n                Family = AzureNative.KeyVault.SkuFamily.A,\n                Name = AzureNative.KeyVault.SkuName.Standard,\n            },\n            TenantId = \"00000000-0000-0000-0000-000000000000\",\n        },\n        ResourceGroupName = \"sample-resource-group\",\n        VaultName = \"sample-vault\",\n    });\n\n});\n\n\n```\n\n```go\npackage main\n\nimport (\n\tkeyvault \"github.com/pulumi/pulumi-azure-native-sdk/keyvault/v3\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := keyvault.NewVault(ctx, \"vault\", \u0026keyvault.VaultArgs{\n\t\t\tLocation: pulumi.String(\"westus\"),\n\t\t\tProperties: \u0026keyvault.VaultPropertiesArgs{\n\t\t\t\tEnabledForDeployment:         pulumi.Bool(true),\n\t\t\t\tEnabledForDiskEncryption:     pulumi.Bool(true),\n\t\t\t\tEnabledForTemplateDeployment: pulumi.Bool(true),\n\t\t\t\tNetworkAcls: \u0026keyvault.NetworkRuleSetArgs{\n\t\t\t\t\tBypass:        pulumi.String(keyvault.NetworkRuleBypassOptionsAzureServices),\n\t\t\t\t\tDefaultAction: pulumi.String(keyvault.NetworkRuleActionDeny),\n\t\t\t\t\tIpRules: keyvault.IPRuleArray{\n\t\t\t\t\t\t\u0026keyvault.IPRuleArgs{\n\t\t\t\t\t\t\tValue: pulumi.String(\"124.56.78.91\"),\n\t\t\t\t\t\t},\n\t\t\t\t\t\t\u0026keyvault.IPRuleArgs{\n\t\t\t\t\t\t\tValue: pulumi.String(\"'10.91.4.0/24'\"),\n\t\t\t\t\t\t},\n\t\t\t\t\t},\n\t\t\t\t\tVirtualNetworkRules: keyvault.VirtualNetworkRuleArray{\n\t\t\t\t\t\t\u0026keyvault.VirtualNetworkRuleArgs{\n\t\t\t\t\t\t\tId: pulumi.String(\"/subscriptions/subid/resourceGroups/rg1/providers/Microsoft.Network/virtualNetworks/test-vnet/subnets/subnet1\"),\n\t\t\t\t\t\t},\n\t\t\t\t\t},\n\t\t\t\t},\n\t\t\t\tSku: \u0026keyvault.SkuArgs{\n\t\t\t\t\tFamily: pulumi.String(keyvault.SkuFamilyA),\n\t\t\t\t\tName:   keyvault.SkuNameStandard,\n\t\t\t\t},\n\t\t\t\tTenantId: pulumi.String(\"00000000-0000-0000-0000-000000000000\"),\n\t\t\t},\n\t\t\tResourceGroupName: pulumi.String(\"sample-resource-group\"),\n\t\t\tVaultName:         pulumi.String(\"sample-vault\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n\n```\n\n```hcl\nterraform {\n  required_providers {\n    azure-native = {\n      source = \"pulumi/azure-native\"\n    }\n  }\n}\n\nresource \"azure-native_keyvault_vault\" \"vault\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  location = \"westus\"\n  properties = {\n    enabled_for_deployment          = true\n    enabled_for_disk_encryption     = true\n    enabled_for_template_deployment = true\n    network_acls = {\n      bypass         = \"AzureServices\"\n      default_action = \"Deny\"\n      ip_rules = [{\n        value = \"124.56.78.91\"\n        }, {\n        value = \"'10.91.4.0/24'\"\n      }]\n      virtual_network_rules = [{\n        id = \"/subscriptions/subid/resourceGroups/rg1/providers/Microsoft.Network/virtualNetworks/test-vnet/subnets/subnet1\"\n      }]\n    }\n    sku = {\n      family = \"A\"\n      name   = \"standard\"\n    }\n    tenant_id = \"00000000-0000-0000-0000-000000000000\"\n  }\n  resource_group_name = \"sample-resource-group\"\n  vault_name          = \"sample-vault\"\n}\n\n```\n\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.azurenative.keyvault.Vault;\nimport com.pulumi.azurenative.keyvault.VaultArgs;\nimport com.pulumi.azurenative.keyvault.inputs.VaultPropertiesArgs;\nimport com.pulumi.azurenative.keyvault.inputs.NetworkRuleSetArgs;\nimport com.pulumi.azurenative.keyvault.inputs.IPRuleArgs;\nimport com.pulumi.azurenative.keyvault.inputs.VirtualNetworkRuleArgs;\nimport com.pulumi.azurenative.keyvault.inputs.SkuArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var vault = new Vault(\"vault\", VaultArgs.builder()\n            .location(\"westus\")\n            .properties(VaultPropertiesArgs.builder()\n                .enabledForDeployment(true)\n                .enabledForDiskEncryption(true)\n                .enabledForTemplateDeployment(true)\n                .networkAcls(NetworkRuleSetArgs.builder()\n                    .bypass(\"AzureServices\")\n                    .defaultAction(\"Deny\")\n                    .ipRules(                    \n                        IPRuleArgs.builder()\n                            .value(\"124.56.78.91\")\n                            .build(),\n                        IPRuleArgs.builder()\n                            .value(\"'10.91.4.0/24'\")\n                            .build())\n                    .virtualNetworkRules(VirtualNetworkRuleArgs.builder()\n                        .id(\"/subscriptions/subid/resourceGroups/rg1/providers/Microsoft.Network/virtualNetworks/test-vnet/subnets/subnet1\")\n                        .build())\n                    .build())\n                .sku(SkuArgs.builder()\n                    .family(\"A\")\n                    .name(\"standard\")\n                    .build())\n                .tenantId(\"00000000-0000-0000-0000-000000000000\")\n                .build())\n            .resourceGroupName(\"sample-resource-group\")\n            .vaultName(\"sample-vault\")\n            .build());\n\n    }\n}\n\n```\n\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as azure_native from \"@pulumi/azure-native\";\n\nconst vault = new azure_native.keyvault.Vault(\"vault\", {\n    location: \"westus\",\n    properties: {\n        enabledForDeployment: true,\n        enabledForDiskEncryption: true,\n        enabledForTemplateDeployment: true,\n        networkAcls: {\n            bypass: azure_native.keyvault.NetworkRuleBypassOptions.AzureServices,\n            defaultAction: azure_native.keyvault.NetworkRuleAction.Deny,\n            ipRules: [\n                {\n                    value: \"124.56.78.91\",\n                },\n                {\n                    value: \"'10.91.4.0/24'\",\n                },\n            ],\n            virtualNetworkRules: [{\n                id: \"/subscriptions/subid/resourceGroups/rg1/providers/Microsoft.Network/virtualNetworks/test-vnet/subnets/subnet1\",\n            }],\n        },\n        sku: {\n            family: azure_native.keyvault.SkuFamily.A,\n            name: azure_native.keyvault.SkuName.Standard,\n        },\n        tenantId: \"00000000-0000-0000-0000-000000000000\",\n    },\n    resourceGroupName: \"sample-resource-group\",\n    vaultName: \"sample-vault\",\n});\n\n```\n\n```python\nimport pulumi\nimport pulumi_azure_native as azure_native\n\nvault = azure_native.keyvault.Vault(\"vault\",\n    location=\"westus\",\n    properties={\n        \"enabled_for_deployment\": True,\n        \"enabled_for_disk_encryption\": True,\n        \"enabled_for_template_deployment\": True,\n        \"network_acls\": {\n            \"bypass\": azure_native.keyvault.NetworkRuleBypassOptions.AZURE_SERVICES,\n            \"default_action\": azure_native.keyvault.NetworkRuleAction.DENY,\n            \"ip_rules\": [\n                {\n                    \"value\": \"124.56.78.91\",\n                },\n                {\n                    \"value\": \"'10.91.4.0/24'\",\n                },\n            ],\n            \"virtual_network_rules\": [{\n                \"id\": \"/subscriptions/subid/resourceGroups/rg1/providers/Microsoft.Network/virtualNetworks/test-vnet/subnets/subnet1\",\n            }],\n        },\n        \"sku\": {\n            \"family\": azure_native.keyvault.SkuFamily.A,\n            \"name\": azure_native.keyvault.SkuName.STANDARD,\n        },\n        \"tenant_id\": \"00000000-0000-0000-0000-000000000000\",\n    },\n    resource_group_name=\"sample-resource-group\",\n    vault_name=\"sample-vault\")\n\n```\n\n```yaml\nresources:\n  vault:\n    type: azure-native:keyvault:Vault\n    properties:\n      location: westus\n      properties:\n        enabledForDeployment: true\n        enabledForDiskEncryption: true\n        enabledForTemplateDeployment: true\n        networkAcls:\n          bypass: AzureServices\n          defaultAction: Deny\n          ipRules:\n            - value: 124.56.78.91\n            - value: '''10.91.4.0/24'''\n          virtualNetworkRules:\n            - id: /subscriptions/subid/resourceGroups/rg1/providers/Microsoft.Network/virtualNetworks/test-vnet/subnets/subnet1\n        sku:\n          family: A\n          name: standard\n        tenantId: 00000000-0000-0000-0000-000000000000\n      resourceGroupName: sample-resource-group\n      vaultName: sample-vault\n\n```\n\n{{% /example %}}\n{{% /examples %}}\n\n## Import\n\nAn existing resource can be imported using its type token, name, and identifier, e.g.\n\n```sh\n$ pulumi import azure-native:keyvault:Vault sample-vault /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.KeyVault/vaults/{vaultName} \n```\n",
             "properties": {
                 "azureApiVersion": {
                     "type": "string",
@@ -830807,7 +830957,7 @@
                 },
                 "name": {
                     "type": "string",
-                    "description": "Name of the key vault resource."
+                    "description": "The name of the resource"
                 },
                 "properties": {
                     "type": "object",
@@ -830817,7 +830967,7 @@
                 "systemData": {
                     "type": "object",
                     "$ref": "#/types/azure-native:keyvault:SystemDataResponse",
-                    "description": "System metadata for the key vault."
+                    "description": "Azure Resource Manager metadata containing createdBy and modifiedBy information."
                 },
                 "tags": {
                     "type": "object",
@@ -830828,7 +830978,7 @@
                 },
                 "type": {
                     "type": "string",
-                    "description": "Resource type of the key vault resource."
+                    "description": "The type of the resource. E.g. \"Microsoft.Compute/virtualMachines\" or \"Microsoft.Storage/storageAccounts\""
                 }
             },
             "type": "object",
@@ -830851,7 +831001,7 @@
                 },
                 "resourceGroupName": {
                     "type": "string",
-                    "description": "The name of the Resource Group to which the server belongs.",
+                    "description": "The name of the resource group. The name is case insensitive.",
                     "willReplaceOnChanges": true
                 },
                 "tags": {
@@ -830863,7 +831013,7 @@
                 },
                 "vaultName": {
                     "type": "string",
-                    "description": "Name of the vault",
+                    "description": "The name of the vault.",
                     "willReplaceOnChanges": true
                 }
             },
@@ -1156776,7 +1156926,7 @@
             }
         },
         "azure-native:keyvault:getKey": {
-            "description": "Gets the current version of the specified key from the specified key vault.\n\nUses Azure REST API version 2024-11-01.\n\nOther available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-12-01-preview, 2025-05-01, 2026-02-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.",
+            "description": "Gets the current version of the specified key from the specified key vault.\n\nUses Azure REST API version 2026-02-01.\n\nOther available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-11-01, 2024-12-01-preview, 2025-05-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.",
             "inputs": {
                 "properties": {
                     "keyName": {
@@ -1156786,7 +1156936,7 @@
                     },
                     "resourceGroupName": {
                         "type": "string",
-                        "description": "The name of the resource group which contains the specified key vault.",
+                        "description": "The name of the resource group. The name is case insensitive.",
                         "willReplaceOnChanges": true
                     },
                     "vaultName": {
@@ -1156820,7 +1156970,7 @@
                     },
                     "id": {
                         "type": "string",
-                        "description": "Fully qualified identifier of the key vault resource."
+                        "description": "Fully qualified resource ID for the resource. E.g. \"/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}\""
                     },
                     "keyOps": {
                         "type": "array",
@@ -1156846,11 +1156996,11 @@
                     },
                     "location": {
                         "type": "string",
-                        "description": "Azure location of the key vault resource."
+                        "description": "The supported Azure location where the managed HSM Pool should be created."
                     },
                     "name": {
                         "type": "string",
-                        "description": "Name of the key vault resource."
+                        "description": "The name of the resource"
                     },
                     "releasePolicy": {
                         "type": "object",
@@ -1156862,16 +1157012,21 @@
                         "$ref": "#/types/azure-native:keyvault:RotationPolicyResponse",
                         "description": "Key rotation policy in response. It will be used for both output and input. Omitted if empty"
                     },
+                    "systemData": {
+                        "type": "object",
+                        "$ref": "#/types/azure-native:keyvault:SystemDataResponse",
+                        "description": "Azure Resource Manager metadata containing createdBy and modifiedBy information."
+                    },
                     "tags": {
                         "type": "object",
                         "additionalProperties": {
                             "type": "string"
                         },
-                        "description": "Tags assigned to the key vault resource."
+                        "description": "Resource tags"
                     },
                     "type": {
                         "type": "string",
-                        "description": "Resource type of the key vault resource."
+                        "description": "The type of the resource. E.g. \"Microsoft.Compute/virtualMachines\" or \"Microsoft.Storage/storageAccounts\""
                     }
                 },
                 "type": "object",
@@ -1156882,18 +1157037,19 @@
                     "keyUriWithVersion",
                     "location",
                     "name",
+                    "systemData",
                     "tags",
                     "type"
                 ]
             }
         },
         "azure-native:keyvault:getMHSMPrivateEndpointConnection": {
-            "description": "Gets the specified private endpoint connection associated with the managed HSM Pool.\n\nUses Azure REST API version 2024-11-01.\n\nOther available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-12-01-preview, 2025-05-01, 2026-02-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.",
+            "description": "Gets the specified private endpoint connection associated with the managed HSM Pool.\n\nUses Azure REST API version 2026-02-01.\n\nOther available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-11-01, 2024-12-01-preview, 2025-05-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.",
             "inputs": {
                 "properties": {
                     "name": {
                         "type": "string",
-                        "description": "Name of the managed HSM Pool",
+                        "description": "The name of the managed HSM Pool.",
                         "willReplaceOnChanges": true
                     },
                     "privateEndpointConnectionName": {
@@ -1156903,7 +1157059,7 @@
                     },
                     "resourceGroupName": {
                         "type": "string",
-                        "description": "Name of the resource group that contains the managed HSM pool.",
+                        "description": "The name of the resource group. The name is case insensitive.",
                         "willReplaceOnChanges": true
                     }
                 },
@@ -1156927,20 +1157083,20 @@
                     },
                     "id": {
                         "type": "string",
-                        "description": "The Azure Resource Manager resource ID for the managed HSM Pool."
+                        "description": "Fully qualified resource ID for the resource. E.g. \"/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}\""
                     },
                     "identity": {
                         "type": "object",
                         "$ref": "#/types/azure-native:keyvault:ManagedServiceIdentityResponse",
-                        "description": "Managed service identity (system assigned and/or user assigned identities)"
+                        "description": "Managed service identity"
                     },
                     "location": {
                         "type": "string",
-                        "description": "The supported Azure location where the managed HSM Pool should be created."
+                        "description": "The geo-location where the resource lives"
                     },
                     "name": {
                         "type": "string",
-                        "description": "The name of the managed HSM Pool."
+                        "description": "The name of the resource"
                     },
                     "privateEndpoint": {
                         "type": "object",
@@ -1156964,18 +1157120,18 @@
                     "systemData": {
                         "type": "object",
                         "$ref": "#/types/azure-native:keyvault:SystemDataResponse",
-                        "description": "Metadata pertaining to creation and last modification of the key vault resource."
+                        "description": "Azure Resource Manager metadata containing createdBy and modifiedBy information."
                     },
                     "tags": {
                         "type": "object",
                         "additionalProperties": {
                             "type": "string"
                         },
-                        "description": "Resource tags"
+                        "description": "Resource tags."
                     },
                     "type": {
                         "type": "string",
-                        "description": "The resource type of the managed HSM Pool."
+                        "description": "The type of the resource. E.g. \"Microsoft.Compute/virtualMachines\" or \"Microsoft.Storage/storageAccounts\""
                     }
                 },
                 "type": "object",
@@ -1156990,7 +1157146,7 @@
             }
         },
         "azure-native:keyvault:getManagedHsm": {
-            "description": "Gets the specified managed HSM Pool.\n\nUses Azure REST API version 2024-11-01.\n\nOther available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-12-01-preview, 2025-05-01, 2026-02-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.",
+            "description": "Gets the specified managed HSM Pool.\n\nUses Azure REST API version 2026-02-01.\n\nOther available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-11-01, 2024-12-01-preview, 2025-05-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.",
             "inputs": {
                 "properties": {
                     "name": {
@@ -1157000,7 +1157156,7 @@
                     },
                     "resourceGroupName": {
                         "type": "string",
-                        "description": "Name of the resource group that contains the managed HSM pool.",
+                        "description": "The name of the resource group. The name is case insensitive.",
                         "willReplaceOnChanges": true
                     }
                 },
@@ -1157019,20 +1157175,20 @@
                     },
                     "id": {
                         "type": "string",
-                        "description": "The Azure Resource Manager resource ID for the managed HSM Pool."
+                        "description": "Fully qualified resource ID for the resource. E.g. \"/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}\""
                     },
                     "identity": {
                         "type": "object",
                         "$ref": "#/types/azure-native:keyvault:ManagedServiceIdentityResponse",
-                        "description": "Managed service identity (system assigned and/or user assigned identities)"
+                        "description": "Managed service identity"
                     },
                     "location": {
                         "type": "string",
-                        "description": "The supported Azure location where the managed HSM Pool should be created."
+                        "description": "The geo-location where the resource lives"
                     },
                     "name": {
                         "type": "string",
-                        "description": "The name of the managed HSM Pool."
+                        "description": "The name of the resource"
                     },
                     "properties": {
                         "type": "object",
@@ -1157047,18 +1157203,18 @@
                     "systemData": {
                         "type": "object",
                         "$ref": "#/types/azure-native:keyvault:SystemDataResponse",
-                        "description": "Metadata pertaining to creation and last modification of the key vault resource."
+                        "description": "Azure Resource Manager metadata containing createdBy and modifiedBy information."
                     },
                     "tags": {
                         "type": "object",
                         "additionalProperties": {
                             "type": "string"
                         },
-                        "description": "Resource tags"
+                        "description": "Resource tags."
                     },
                     "type": {
                         "type": "string",
-                        "description": "The resource type of the managed HSM Pool."
+                        "description": "The type of the resource. E.g. \"Microsoft.Compute/virtualMachines\" or \"Microsoft.Storage/storageAccounts\""
                     }
                 },
                 "type": "object",
@@ -1157073,7 +1157229,7 @@
             }
         },
         "azure-native:keyvault:getPrivateEndpointConnection": {
-            "description": "Gets the specified private endpoint connection associated with the key vault.\n\nUses Azure REST API version 2024-11-01.\n\nOther available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-12-01-preview, 2025-05-01, 2026-02-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.",
+            "description": "Gets the specified private endpoint connection associated with the key vault.\n\nUses Azure REST API version 2026-02-01.\n\nOther available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-11-01, 2024-12-01-preview, 2025-05-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.",
             "inputs": {
                 "properties": {
                     "privateEndpointConnectionName": {
@@ -1157083,12 +1157239,12 @@
                     },
                     "resourceGroupName": {
                         "type": "string",
-                        "description": "Name of the resource group that contains the key vault.",
+                        "description": "The name of the resource group. The name is case insensitive.",
                         "willReplaceOnChanges": true
                     },
                     "vaultName": {
                         "type": "string",
-                        "description": "The name of the key vault.",
+                        "description": "The name of the vault.",
                         "willReplaceOnChanges": true
                     }
                 },
@@ -1157112,7 +1157268,7 @@
                     },
                     "id": {
                         "type": "string",
-                        "description": "Fully qualified identifier of the key vault resource."
+                        "description": "Fully qualified resource ID for the resource. E.g. \"/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}\""
                     },
                     "location": {
                         "type": "string",
@@ -1157120,7 +1157276,7 @@
                     },
                     "name": {
                         "type": "string",
-                        "description": "Name of the key vault resource."
+                        "description": "The name of the resource"
                     },
                     "privateEndpoint": {
                         "type": "object",
@@ -1157136,6 +1157292,11 @@
                         "type": "string",
                         "description": "Provisioning state of the private endpoint connection."
                     },
+                    "systemData": {
+                        "type": "object",
+                        "$ref": "#/types/azure-native:keyvault:SystemDataResponse",
+                        "description": "Azure Resource Manager metadata containing createdBy and modifiedBy information."
+                    },
                     "tags": {
                         "type": "object",
                         "additionalProperties": {
@@ -1157145,7 +1157306,7 @@
                     },
                     "type": {
                         "type": "string",
-                        "description": "Resource type of the key vault resource."
+                        "description": "The type of the resource. E.g. \"Microsoft.Compute/virtualMachines\" or \"Microsoft.Storage/storageAccounts\""
                     }
                 },
                 "type": "object",
@@ -1157155,18 +1157316,19 @@
                     "location",
                     "name",
                     "provisioningState",
+                    "systemData",
                     "tags",
                     "type"
                 ]
             }
         },
         "azure-native:keyvault:getSecret": {
-            "description": "Gets the specified secret.  NOTE: This API is intended for internal use in ARM deployments. Users should use the data-plane REST service for interaction with vault secrets.\n\nUses Azure REST API version 2024-11-01.\n\nOther available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-12-01-preview, 2025-05-01, 2026-02-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.",
+            "description": "Gets the specified secret.  NOTE: This API is intended for internal use in ARM deployments. Users should use the data-plane REST service for interaction with vault secrets.\n\nUses Azure REST API version 2026-02-01.\n\nOther available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-11-01, 2024-12-01-preview, 2025-05-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.",
             "inputs": {
                 "properties": {
                     "resourceGroupName": {
                         "type": "string",
-                        "description": "The name of the Resource Group to which the vault belongs.",
+                        "description": "The name of the resource group. The name is case insensitive.",
                         "willReplaceOnChanges": true
                     },
                     "secretName": {
@@ -1157196,7 +1157358,7 @@
                     },
                     "id": {
                         "type": "string",
-                        "description": "Fully qualified identifier of the key vault resource."
+                        "description": "Fully qualified resource ID for the resource. E.g. \"/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}\""
                     },
                     "location": {
                         "type": "string",
@@ -1157204,12 +1157366,17 @@
                     },
                     "name": {
                         "type": "string",
-                        "description": "Name of the key vault resource."
+                        "description": "The name of the resource"
                     },
                     "properties": {
                         "type": "object",
                         "$ref": "#/types/azure-native:keyvault:SecretPropertiesResponse",
                         "description": "Properties of the secret"
+                    },
+                    "systemData": {
+                        "type": "object",
+                        "$ref": "#/types/azure-native:keyvault:SystemDataResponse",
+                        "description": "Azure Resource Manager metadata containing createdBy and modifiedBy information."
                     },
                     "tags": {
                         "type": "object",
@@ -1157220,7 +1157387,7 @@
                     },
                     "type": {
                         "type": "string",
-                        "description": "Resource type of the key vault resource."
+                        "description": "The type of the resource. E.g. \"Microsoft.Compute/virtualMachines\" or \"Microsoft.Storage/storageAccounts\""
                     }
                 },
                 "type": "object",
@@ -1157230,18 +1157397,19 @@
                     "location",
                     "name",
                     "properties",
+                    "systemData",
                     "tags",
                     "type"
                 ]
             }
         },
         "azure-native:keyvault:getVault": {
-            "description": "Gets the specified Azure key vault.\n\nUses Azure REST API version 2024-11-01.\n\nOther available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-12-01-preview, 2025-05-01, 2026-02-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.",
+            "description": "Gets the specified Azure key vault.\n\nUses Azure REST API version 2026-02-01.\n\nOther available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-11-01, 2024-12-01-preview, 2025-05-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.",
             "inputs": {
                 "properties": {
                     "resourceGroupName": {
                         "type": "string",
-                        "description": "The name of the Resource Group to which the vault belongs.",
+                        "description": "The name of the resource group. The name is case insensitive.",
                         "willReplaceOnChanges": true
                     },
                     "vaultName": {
@@ -1157265,7 +1157433,7 @@
                     },
                     "id": {
                         "type": "string",
-                        "description": "Fully qualified identifier of the key vault resource."
+                        "description": "Fully qualified resource ID for the resource. E.g. \"/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}\""
                     },
                     "location": {
                         "type": "string",
@@ -1157273,7 +1157441,7 @@
                     },
                     "name": {
                         "type": "string",
-                        "description": "Name of the key vault resource."
+                        "description": "The name of the resource"
                     },
                     "properties": {
                         "type": "object",
@@ -1157283,7 +1157451,7 @@
                     "systemData": {
                         "type": "object",
                         "$ref": "#/types/azure-native:keyvault:SystemDataResponse",
-                        "description": "System metadata for the key vault."
+                        "description": "Azure Resource Manager metadata containing createdBy and modifiedBy information."
                     },
                     "tags": {
                         "type": "object",
@@ -1157294,7 +1157462,7 @@
                     },
                     "type": {
                         "type": "string",
-                        "description": "Resource type of the key vault resource."
+                        "description": "The type of the resource. E.g. \"Microsoft.Compute/virtualMachines\" or \"Microsoft.Storage/storageAccounts\""
                     }
                 },
                 "type": "object",

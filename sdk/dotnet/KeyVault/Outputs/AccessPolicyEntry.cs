@@ -17,7 +17,7 @@ namespace Pulumi.AzureNative.KeyVault.Outputs
     public sealed class AccessPolicyEntry
     {
         /// <summary>
-        ///  Application ID of the client making request on behalf of a principal
+        /// Application ID of the client making request on behalf of a principal
         /// </summary>
         public readonly string? ApplicationId;
         /// <summary>

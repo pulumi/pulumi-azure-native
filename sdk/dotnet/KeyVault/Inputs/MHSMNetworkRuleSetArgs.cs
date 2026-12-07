@@ -39,6 +39,18 @@ namespace Pulumi.AzureNative.KeyVault.Inputs
             set => _ipRules = value;
         }
 
+        [Input("serviceTags")]
+        private InputList<Inputs.MHSMServiceTagRuleArgs>? _serviceTags;
+
+        /// <summary>
+        /// The list of service tags.
+        /// </summary>
+        public InputList<Inputs.MHSMServiceTagRuleArgs> ServiceTags
+        {
+            get => _serviceTags ?? (_serviceTags = new InputList<Inputs.MHSMServiceTagRuleArgs>());
+            set => _serviceTags = value;
+        }
+
         [Input("virtualNetworkRules")]
         private InputList<Inputs.MHSMVirtualNetworkRuleArgs>? _virtualNetworkRules;
 

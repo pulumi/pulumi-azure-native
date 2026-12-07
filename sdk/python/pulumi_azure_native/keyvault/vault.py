@@ -31,10 +31,10 @@ class VaultArgs:
         The set of arguments for constructing a Vault resource.
 
         :param pulumi.Input['VaultPropertiesArgs'] properties: Properties of the vault
-        :param pulumi.Input[_builtins.str] resource_group_name: The name of the Resource Group to which the server belongs.
+        :param pulumi.Input[_builtins.str] resource_group_name: The name of the resource group. The name is case insensitive.
         :param pulumi.Input[_builtins.str] location: The supported Azure location where the key vault should be created.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tags that will be assigned to the key vault.
-        :param pulumi.Input[_builtins.str] vault_name: Name of the vault
+        :param pulumi.Input[_builtins.str] vault_name: The name of the vault.
         """
         pulumi.set(__self__, "properties", properties)
         pulumi.set(__self__, "resource_group_name", resource_group_name)
@@ -61,7 +61,7 @@ class VaultArgs:
     @pulumi.getter(name="resourceGroupName")
     def resource_group_name(self) -> pulumi.Input[_builtins.str]:
         """
-        The name of the Resource Group to which the server belongs.
+        The name of the resource group. The name is case insensitive.
         """
         return pulumi.get(self, "resource_group_name")
 
@@ -97,7 +97,7 @@ class VaultArgs:
     @pulumi.getter(name="vaultName")
     def vault_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Name of the vault
+        The name of the vault.
         """
         return pulumi.get(self, "vault_name")
 
@@ -121,17 +121,17 @@ class Vault(pulumi.CustomResource):
         """
         Resource information with extended details.
 
-        Uses Azure REST API version 2024-11-01. In version 2.x of the Azure Native provider, it used API version 2023-02-01.
+        Uses Azure REST API version 2026-02-01. In version 2.x of the Azure Native provider, it used API version 2023-02-01.
 
-        Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-12-01-preview, 2025-05-01, 2026-02-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+        Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-11-01, 2024-12-01-preview, 2025-05-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] location: The supported Azure location where the key vault should be created.
         :param pulumi.Input[Union['VaultPropertiesArgs', 'VaultPropertiesArgsDict']] properties: Properties of the vault
-        :param pulumi.Input[_builtins.str] resource_group_name: The name of the Resource Group to which the server belongs.
+        :param pulumi.Input[_builtins.str] resource_group_name: The name of the resource group. The name is case insensitive.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tags that will be assigned to the key vault.
-        :param pulumi.Input[_builtins.str] vault_name: Name of the vault
+        :param pulumi.Input[_builtins.str] vault_name: The name of the vault.
         """
         ...
     @overload
@@ -142,9 +142,9 @@ class Vault(pulumi.CustomResource):
         """
         Resource information with extended details.
 
-        Uses Azure REST API version 2024-11-01. In version 2.x of the Azure Native provider, it used API version 2023-02-01.
+        Uses Azure REST API version 2026-02-01. In version 2.x of the Azure Native provider, it used API version 2023-02-01.
 
-        Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-12-01-preview, 2025-05-01, 2026-02-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+        Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-11-01, 2024-12-01-preview, 2025-05-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 
         :param str resource_name: The name of the resource.
         :param VaultArgs args: The arguments to use to populate this resource's properties.
@@ -241,7 +241,7 @@ class Vault(pulumi.CustomResource):
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        Name of the key vault resource.
+        The name of the resource
         """
         return pulumi.get(self, "name")
 
@@ -257,7 +257,7 @@ class Vault(pulumi.CustomResource):
     @pulumi.getter(name="systemData")
     def system_data(self) -> pulumi.Output['outputs.SystemDataResponse']:
         """
-        System metadata for the key vault.
+        Azure Resource Manager metadata containing createdBy and modifiedBy information.
         """
         return pulumi.get(self, "system_data")
 
@@ -273,7 +273,7 @@ class Vault(pulumi.CustomResource):
     @pulumi.getter
     def type(self) -> pulumi.Output[_builtins.str]:
         """
-        Resource type of the key vault resource.
+        The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
         """
         return pulumi.get(self, "type")
 

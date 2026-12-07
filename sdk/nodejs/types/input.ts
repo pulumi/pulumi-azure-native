@@ -119435,7 +119435,7 @@ export namespace keyvault {
      */
     export interface AccessPolicyEntryArgs {
         /**
-         *  Application ID of the client making request on behalf of a principal
+         * Application ID of the client making request on behalf of a principal
          */
         applicationId?: pulumi.Input<string | undefined>;
         /**
@@ -119620,6 +119620,10 @@ export namespace keyvault {
          */
         ipRules?: pulumi.Input<pulumi.Input<inputs.keyvault.MHSMIPRuleArgs>[] | undefined>;
         /**
+         * The list of service tags.
+         */
+        serviceTags?: pulumi.Input<pulumi.Input<inputs.keyvault.MHSMServiceTagRuleArgs>[] | undefined>;
+        /**
          * The list of virtual network rules.
          */
         virtualNetworkRules?: pulumi.Input<pulumi.Input<inputs.keyvault.MHSMVirtualNetworkRuleArgs>[] | undefined>;
@@ -119641,6 +119645,16 @@ export namespace keyvault {
          * Indicates whether the connection has been approved, rejected or removed by the key vault owner.
          */
         status?: pulumi.Input<string | enums.keyvault.PrivateEndpointServiceConnectionStatus | undefined>;
+    }
+
+    /**
+     * A rule governing the accessibility of a managed hsm pool from a specific service tags.
+     */
+    export interface MHSMServiceTagRuleArgs {
+        /**
+         * Name of the service tag.
+         */
+        tag: pulumi.Input<string>;
     }
 
     /**
@@ -119933,7 +119947,6 @@ export namespace keyvault {
     export function vaultPropertiesArgsProvideDefaults(val: VaultPropertiesArgs): VaultPropertiesArgs {
         return {
             ...val,
-            enableRbacAuthorization: (val.enableRbacAuthorization) ?? false,
             enableSoftDelete: (val.enableSoftDelete) ?? true,
             enabledForDeployment: (val.enabledForDeployment) ?? false,
             enabledForDiskEncryption: (val.enabledForDiskEncryption) ?? false,

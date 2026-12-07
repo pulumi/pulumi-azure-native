@@ -7753,33 +7753,33 @@ IoTOperationsOrchestrator:
         RpNamespace: Microsoft.IoTOperationsOrchestrator
 KeyVault:
     Key:
-        ApiVersion: "2024-11-01"
-        SpecFilePath: specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2024-11-01/keys.json
+        ApiVersion: "2026-02-01"
+        SpecFilePath: specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2026-02-01/openapi.json
         ResourceUri: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.KeyVault/vaults/{vaultName}/keys/{keyName}
         RpNamespace: Microsoft.KeyVault
     MHSMPrivateEndpointConnection:
-        ApiVersion: "2024-11-01"
-        SpecFilePath: specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2024-11-01/managedHsm.json
+        ApiVersion: "2026-02-01"
+        SpecFilePath: specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2026-02-01/openapi.json
         ResourceUri: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.KeyVault/managedHSMs/{name}/privateEndpointConnections/{privateEndpointConnectionName}
         RpNamespace: Microsoft.KeyVault
     ManagedHsm:
-        ApiVersion: "2024-11-01"
-        SpecFilePath: specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2024-11-01/managedHsm.json
+        ApiVersion: "2026-02-01"
+        SpecFilePath: specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2026-02-01/openapi.json
         ResourceUri: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.KeyVault/managedHSMs/{name}
         RpNamespace: Microsoft.KeyVault
     PrivateEndpointConnection:
-        ApiVersion: "2024-11-01"
-        SpecFilePath: specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2024-11-01/keyvault.json
+        ApiVersion: "2026-02-01"
+        SpecFilePath: specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2026-02-01/openapi.json
         ResourceUri: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.KeyVault/vaults/{vaultName}/privateEndpointConnections/{privateEndpointConnectionName}
         RpNamespace: Microsoft.KeyVault
     Secret:
-        ApiVersion: "2024-11-01"
-        SpecFilePath: specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2024-11-01/secrets.json
+        ApiVersion: "2026-02-01"
+        SpecFilePath: specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2026-02-01/openapi.json
         ResourceUri: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.KeyVault/vaults/{vaultName}/secrets/{secretName}
         RpNamespace: Microsoft.KeyVault
     Vault:
-        ApiVersion: "2024-11-01"
-        SpecFilePath: specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2024-11-01/keyvault.json
+        ApiVersion: "2026-02-01"
+        SpecFilePath: specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2026-02-01/openapi.json
         ResourceUri: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.KeyVault/vaults/{vaultName}
         RpNamespace: Microsoft.KeyVault
 Kubernetes:

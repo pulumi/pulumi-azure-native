@@ -31,9 +31,9 @@ class KeyArgs:
         The set of arguments for constructing a Key resource.
 
         :param pulumi.Input['KeyPropertiesArgs'] properties: The properties of the key to be created.
-        :param pulumi.Input[_builtins.str] resource_group_name: The name of the resource group which contains the specified key vault.
-        :param pulumi.Input[_builtins.str] vault_name: The name of the key vault which contains the key to be created.
-        :param pulumi.Input[_builtins.str] key_name: The name of the key to be created. The value you provide may be copied globally for the purpose of running the service. The value provided should not include personally identifiable or sensitive information.
+        :param pulumi.Input[_builtins.str] resource_group_name: The name of the resource group. The name is case insensitive.
+        :param pulumi.Input[_builtins.str] vault_name: The name of the vault which contains the key to be retrieved.
+        :param pulumi.Input[_builtins.str] key_name: The name of the key to be retrieved.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tags that will be assigned to the key.
         """
         pulumi.set(__self__, "properties", properties)
@@ -60,7 +60,7 @@ class KeyArgs:
     @pulumi.getter(name="resourceGroupName")
     def resource_group_name(self) -> pulumi.Input[_builtins.str]:
         """
-        The name of the resource group which contains the specified key vault.
+        The name of the resource group. The name is case insensitive.
         """
         return pulumi.get(self, "resource_group_name")
 
@@ -72,7 +72,7 @@ class KeyArgs:
     @pulumi.getter(name="vaultName")
     def vault_name(self) -> pulumi.Input[_builtins.str]:
         """
-        The name of the key vault which contains the key to be created.
+        The name of the vault which contains the key to be retrieved.
         """
         return pulumi.get(self, "vault_name")
 
@@ -84,7 +84,7 @@ class KeyArgs:
     @pulumi.getter(name="keyName")
     def key_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the key to be created. The value you provide may be copied globally for the purpose of running the service. The value provided should not include personally identifiable or sensitive information.
+        The name of the key to be retrieved.
         """
         return pulumi.get(self, "key_name")
 
@@ -120,17 +120,17 @@ class Key(pulumi.CustomResource):
         """
         The key resource.
 
-        Uses Azure REST API version 2024-11-01. In version 2.x of the Azure Native provider, it used API version 2023-02-01.
+        Uses Azure REST API version 2026-02-01. In version 2.x of the Azure Native provider, it used API version 2023-02-01.
 
-        Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-12-01-preview, 2025-05-01, 2026-02-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+        Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-11-01, 2024-12-01-preview, 2025-05-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] key_name: The name of the key to be created. The value you provide may be copied globally for the purpose of running the service. The value provided should not include personally identifiable or sensitive information.
+        :param pulumi.Input[_builtins.str] key_name: The name of the key to be retrieved.
         :param pulumi.Input[Union['KeyPropertiesArgs', 'KeyPropertiesArgsDict']] properties: The properties of the key to be created.
-        :param pulumi.Input[_builtins.str] resource_group_name: The name of the resource group which contains the specified key vault.
+        :param pulumi.Input[_builtins.str] resource_group_name: The name of the resource group. The name is case insensitive.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tags that will be assigned to the key.
-        :param pulumi.Input[_builtins.str] vault_name: The name of the key vault which contains the key to be created.
+        :param pulumi.Input[_builtins.str] vault_name: The name of the vault which contains the key to be retrieved.
         """
         ...
     @overload
@@ -141,9 +141,9 @@ class Key(pulumi.CustomResource):
         """
         The key resource.
 
-        Uses Azure REST API version 2024-11-01. In version 2.x of the Azure Native provider, it used API version 2023-02-01.
+        Uses Azure REST API version 2026-02-01. In version 2.x of the Azure Native provider, it used API version 2023-02-01.
 
-        Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-12-01-preview, 2025-05-01, 2026-02-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+        Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-11-01, 2024-12-01-preview, 2025-05-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 
         :param str resource_name: The name of the resource.
         :param KeyArgs args: The arguments to use to populate this resource's properties.
@@ -197,6 +197,7 @@ class Key(pulumi.CustomResource):
             __props__.__dict__["name"] = None
             __props__.__dict__["release_policy"] = None
             __props__.__dict__["rotation_policy"] = None
+            __props__.__dict__["system_data"] = None
             __props__.__dict__["type"] = None
         alias_opts = pulumi.ResourceOptions(aliases=[pulumi.Alias(type_="azure-native:keyvault/v20190901:Key"), pulumi.Alias(type_="azure-native:keyvault/v20200401preview:Key"), pulumi.Alias(type_="azure-native:keyvault/v20210401preview:Key"), pulumi.Alias(type_="azure-native:keyvault/v20210601preview:Key"), pulumi.Alias(type_="azure-native:keyvault/v20211001:Key"), pulumi.Alias(type_="azure-native:keyvault/v20211101preview:Key"), pulumi.Alias(type_="azure-native:keyvault/v20220201preview:Key"), pulumi.Alias(type_="azure-native:keyvault/v20220701:Key"), pulumi.Alias(type_="azure-native:keyvault/v20221101:Key"), pulumi.Alias(type_="azure-native:keyvault/v20230201:Key"), pulumi.Alias(type_="azure-native:keyvault/v20230701:Key"), pulumi.Alias(type_="azure-native:keyvault/v20240401preview:Key"), pulumi.Alias(type_="azure-native:keyvault/v20241101:Key"), pulumi.Alias(type_="azure-native:keyvault/v20241201preview:Key"), pulumi.Alias(type_="azure-native:keyvault/v20250501:Key"), pulumi.Alias(type_="azure-native:keyvault/v20260201:Key"), pulumi.Alias(type_="azure-native:keyvault/v20260301preview:Key")])
         opts = pulumi.ResourceOptions.merge(opts, alias_opts)
@@ -234,6 +235,7 @@ class Key(pulumi.CustomResource):
         __props__.__dict__["name"] = None
         __props__.__dict__["release_policy"] = None
         __props__.__dict__["rotation_policy"] = None
+        __props__.__dict__["system_data"] = None
         __props__.__dict__["tags"] = None
         __props__.__dict__["type"] = None
         return Key(resource_name, opts=opts, __props__=__props__)
@@ -303,7 +305,7 @@ class Key(pulumi.CustomResource):
     @pulumi.getter
     def location(self) -> pulumi.Output[_builtins.str]:
         """
-        Azure location of the key vault resource.
+        The supported Azure location where the managed HSM Pool should be created.
         """
         return pulumi.get(self, "location")
 
@@ -311,7 +313,7 @@ class Key(pulumi.CustomResource):
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        Name of the key vault resource.
+        The name of the resource
         """
         return pulumi.get(self, "name")
 
@@ -332,10 +334,18 @@ class Key(pulumi.CustomResource):
         return pulumi.get(self, "rotation_policy")
 
     @_builtins.property
+    @pulumi.getter(name="systemData")
+    def system_data(self) -> pulumi.Output['outputs.SystemDataResponse']:
+        """
+        Azure Resource Manager metadata containing createdBy and modifiedBy information.
+        """
+        return pulumi.get(self, "system_data")
+
+    @_builtins.property
     @pulumi.getter
     def tags(self) -> pulumi.Output[Mapping[str, _builtins.str]]:
         """
-        Tags assigned to the key vault resource.
+        Resource tags
         """
         return pulumi.get(self, "tags")
 
@@ -343,7 +353,7 @@ class Key(pulumi.CustomResource):
     @pulumi.getter
     def type(self) -> pulumi.Output[_builtins.str]:
         """
-        Resource type of the key vault resource.
+        The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
         """
         return pulumi.get(self, "type")
 

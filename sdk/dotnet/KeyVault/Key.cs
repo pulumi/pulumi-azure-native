@@ -12,9 +12,9 @@ namespace Pulumi.AzureNative.KeyVault
     /// <summary>
     /// The key resource.
     /// 
-    /// Uses Azure REST API version 2024-11-01. In version 2.x of the Azure Native provider, it used API version 2023-02-01.
+    /// Uses Azure REST API version 2026-02-01. In version 2.x of the Azure Native provider, it used API version 2023-02-01.
     /// 
-    /// Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-12-01-preview, 2025-05-01, 2026-02-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+    /// Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-11-01, 2024-12-01-preview, 2025-05-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
     /// </summary>
     [AzureNativeResourceType("azure-native:keyvault:Key")]
     public partial class Key : global::Pulumi.CustomResource
@@ -65,13 +65,13 @@ namespace Pulumi.AzureNative.KeyVault
         public Output<string?> Kty { get; private set; } = null!;
 
         /// <summary>
-        /// Azure location of the key vault resource.
+        /// The supported Azure location where the managed HSM Pool should be created.
         /// </summary>
         [Output("location")]
         public Output<string> Location { get; private set; } = null!;
 
         /// <summary>
-        /// Name of the key vault resource.
+        /// The name of the resource
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
@@ -89,13 +89,19 @@ namespace Pulumi.AzureNative.KeyVault
         public Output<Outputs.RotationPolicyResponse?> RotationPolicy { get; private set; } = null!;
 
         /// <summary>
-        /// Tags assigned to the key vault resource.
+        /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
+        /// </summary>
+        [Output("systemData")]
+        public Output<Outputs.SystemDataResponse> SystemData { get; private set; } = null!;
+
+        /// <summary>
+        /// Resource tags
         /// </summary>
         [Output("tags")]
         public Output<ImmutableDictionary<string, string>> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// Resource type of the key vault resource.
+        /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
         /// </summary>
         [Output("type")]
         public Output<string> Type { get; private set; } = null!;
@@ -166,7 +172,7 @@ namespace Pulumi.AzureNative.KeyVault
     public sealed class KeyArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The name of the key to be created. The value you provide may be copied globally for the purpose of running the service. The value provided should not include personally identifiable or sensitive information.
+        /// The name of the key to be retrieved.
         /// </summary>
         [Input("keyName")]
         public Input<string>? KeyName { get; set; }
@@ -178,7 +184,7 @@ namespace Pulumi.AzureNative.KeyVault
         public Input<Inputs.KeyPropertiesArgs> Properties { get; set; } = null!;
 
         /// <summary>
-        /// The name of the resource group which contains the specified key vault.
+        /// The name of the resource group. The name is case insensitive.
         /// </summary>
         [Input("resourceGroupName", required: true)]
         public Input<string> ResourceGroupName { get; set; } = null!;
@@ -196,7 +202,7 @@ namespace Pulumi.AzureNative.KeyVault
         }
 
         /// <summary>
-        /// The name of the key vault which contains the key to be created.
+        /// The name of the vault which contains the key to be retrieved.
         /// </summary>
         [Input("vaultName", required: true)]
         public Input<string> VaultName { get; set; } = null!;

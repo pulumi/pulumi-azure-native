@@ -40,6 +40,8 @@ __all__ = [
     'MHSMNetworkRuleSetArgsDict',
     'MHSMPrivateLinkServiceConnectionStateArgs',
     'MHSMPrivateLinkServiceConnectionStateArgsDict',
+    'MHSMServiceTagRuleArgs',
+    'MHSMServiceTagRuleArgsDict',
     'MHSMVirtualNetworkRuleArgs',
     'MHSMVirtualNetworkRuleArgsDict',
     'ManagedHsmPropertiesArgs',
@@ -88,7 +90,7 @@ class AccessPolicyEntryArgsDict(TypedDict):
     """
     application_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-     Application ID of the client making request on behalf of a principal
+    Application ID of the client making request on behalf of a principal
     """
 
 @pulumi.input_type
@@ -104,7 +106,7 @@ class AccessPolicyEntryArgs:
         :param pulumi.Input[_builtins.str] object_id: The object ID of a user, service principal or security group in the Azure Active Directory tenant for the vault. The object ID must be unique for the list of access policies.
         :param pulumi.Input['PermissionsArgs'] permissions: Permissions the identity has for keys, secrets and certificates.
         :param pulumi.Input[_builtins.str] tenant_id: The Azure Active Directory tenant ID that should be used for authenticating requests to the key vault.
-        :param pulumi.Input[_builtins.str] application_id:  Application ID of the client making request on behalf of a principal
+        :param pulumi.Input[_builtins.str] application_id: Application ID of the client making request on behalf of a principal
         """
         pulumi.set(__self__, "object_id", object_id)
         pulumi.set(__self__, "permissions", permissions)
@@ -152,7 +154,7 @@ class AccessPolicyEntryArgs:
     @pulumi.getter(name="applicationId")
     def application_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-         Application ID of the client making request on behalf of a principal
+        Application ID of the client making request on behalf of a principal
         """
         return pulumi.get(self, "application_id")
 
@@ -698,6 +700,10 @@ class MHSMNetworkRuleSetArgsDict(TypedDict):
     """
     The list of IP address rules.
     """
+    service_tags: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['MHSMServiceTagRuleArgsDict']]]]]
+    """
+    The list of service tags.
+    """
     virtual_network_rules: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['MHSMVirtualNetworkRuleArgsDict']]]]]
     """
     The list of virtual network rules.
@@ -709,6 +715,7 @@ class MHSMNetworkRuleSetArgs:
                  bypass: pulumi.Input[Optional[Union[_builtins.str, 'NetworkRuleBypassOptions']]] = None,
                  default_action: pulumi.Input[Optional[Union[_builtins.str, 'NetworkRuleAction']]] = None,
                  ip_rules: pulumi.Input[Optional[Sequence[pulumi.Input['MHSMIPRuleArgs']]]] = None,
+                 service_tags: pulumi.Input[Optional[Sequence[pulumi.Input['MHSMServiceTagRuleArgs']]]] = None,
                  virtual_network_rules: pulumi.Input[Optional[Sequence[pulumi.Input['MHSMVirtualNetworkRuleArgs']]]] = None):
         """
         A set of rules governing the network accessibility of a managed hsm pool.
@@ -716,6 +723,7 @@ class MHSMNetworkRuleSetArgs:
         :param pulumi.Input[Union[_builtins.str, 'NetworkRuleBypassOptions']] bypass: Tells what traffic can bypass network rules. This can be 'AzureServices' or 'None'.  If not specified the default is 'AzureServices'.
         :param pulumi.Input[Union[_builtins.str, 'NetworkRuleAction']] default_action: The default action when no rule from ipRules and from virtualNetworkRules match. This is only used after the bypass property has been evaluated.
         :param pulumi.Input[Sequence[pulumi.Input['MHSMIPRuleArgs']]] ip_rules: The list of IP address rules.
+        :param pulumi.Input[Sequence[pulumi.Input['MHSMServiceTagRuleArgs']]] service_tags: The list of service tags.
         :param pulumi.Input[Sequence[pulumi.Input['MHSMVirtualNetworkRuleArgs']]] virtual_network_rules: The list of virtual network rules.
         """
         if bypass is not None:
@@ -724,6 +732,8 @@ class MHSMNetworkRuleSetArgs:
             pulumi.set(__self__, "default_action", default_action)
         if ip_rules is not None:
             pulumi.set(__self__, "ip_rules", ip_rules)
+        if service_tags is not None:
+            pulumi.set(__self__, "service_tags", service_tags)
         if virtual_network_rules is not None:
             pulumi.set(__self__, "virtual_network_rules", virtual_network_rules)
 
@@ -762,6 +772,18 @@ class MHSMNetworkRuleSetArgs:
     @ip_rules.setter
     def ip_rules(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['MHSMIPRuleArgs']]]]):
         pulumi.set(self, "ip_rules", value)
+
+    @_builtins.property
+    @pulumi.getter(name="serviceTags")
+    def service_tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['MHSMServiceTagRuleArgs']]]]:
+        """
+        The list of service tags.
+        """
+        return pulumi.get(self, "service_tags")
+
+    @service_tags.setter
+    def service_tags(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['MHSMServiceTagRuleArgs']]]]):
+        pulumi.set(self, "service_tags", value)
 
     @_builtins.property
     @pulumi.getter(name="virtualNetworkRules")
@@ -848,6 +870,39 @@ class MHSMPrivateLinkServiceConnectionStateArgs:
     @status.setter
     def status(self, value: pulumi.Input[Optional[Union[_builtins.str, 'PrivateEndpointServiceConnectionStatus']]]):
         pulumi.set(self, "status", value)
+
+
+class MHSMServiceTagRuleArgsDict(TypedDict):
+    """
+    A rule governing the accessibility of a managed hsm pool from a specific service tags.
+    """
+    tag: pulumi.Input[_builtins.str]
+    """
+    Name of the service tag.
+    """
+
+@pulumi.input_type
+class MHSMServiceTagRuleArgs:
+    def __init__(__self__, *,
+                 tag: pulumi.Input[_builtins.str]):
+        """
+        A rule governing the accessibility of a managed hsm pool from a specific service tags.
+
+        :param pulumi.Input[_builtins.str] tag: Name of the service tag.
+        """
+        pulumi.set(__self__, "tag", tag)
+
+    @_builtins.property
+    @pulumi.getter
+    def tag(self) -> pulumi.Input[_builtins.str]:
+        """
+        Name of the service tag.
+        """
+        return pulumi.get(self, "tag")
+
+    @tag.setter
+    def tag(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "tag", value)
 
 
 class MHSMVirtualNetworkRuleArgsDict(TypedDict):
@@ -1850,8 +1905,6 @@ class VaultPropertiesArgs:
             pulumi.set(__self__, "create_mode", create_mode)
         if enable_purge_protection is not None:
             pulumi.set(__self__, "enable_purge_protection", enable_purge_protection)
-        if enable_rbac_authorization is None:
-            enable_rbac_authorization = False
         if enable_rbac_authorization is not None:
             pulumi.set(__self__, "enable_rbac_authorization", enable_rbac_authorization)
         if enable_soft_delete is None:

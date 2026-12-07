@@ -894,9 +894,6 @@
   "IoTOperationsMQ": [],
   "IoTOperationsOrchestrator": [],
   "KeyVault": [
-    "2024-12-01-preview",
-    "2025-05-01",
-    "2026-02-01",
     "2026-03-01-preview"
   ],
   "Kubernetes": [

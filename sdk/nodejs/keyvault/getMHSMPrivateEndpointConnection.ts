@@ -10,9 +10,9 @@ import * as utilities from "../utilities";
 /**
  * Gets the specified private endpoint connection associated with the managed HSM Pool.
  *
- * Uses Azure REST API version 2024-11-01.
+ * Uses Azure REST API version 2026-02-01.
  *
- * Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-12-01-preview, 2025-05-01, 2026-02-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+ * Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-11-01, 2024-12-01-preview, 2025-05-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
  */
 export function getMHSMPrivateEndpointConnection(args: GetMHSMPrivateEndpointConnectionArgs, opts?: pulumi.InvokeOptions): Promise<GetMHSMPrivateEndpointConnectionResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -25,7 +25,7 @@ export function getMHSMPrivateEndpointConnection(args: GetMHSMPrivateEndpointCon
 
 export interface GetMHSMPrivateEndpointConnectionArgs {
     /**
-     * Name of the managed HSM Pool
+     * The name of the managed HSM Pool.
      */
     name: string;
     /**
@@ -33,7 +33,7 @@ export interface GetMHSMPrivateEndpointConnectionArgs {
      */
     privateEndpointConnectionName: string;
     /**
-     * Name of the resource group that contains the managed HSM pool.
+     * The name of the resource group. The name is case insensitive.
      */
     resourceGroupName: string;
 }
@@ -51,19 +51,19 @@ export interface GetMHSMPrivateEndpointConnectionResult {
      */
     readonly etag?: string;
     /**
-     * The Azure Resource Manager resource ID for the managed HSM Pool.
+     * Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
      */
     readonly id: string;
     /**
-     * Managed service identity (system assigned and/or user assigned identities)
+     * Managed service identity
      */
     readonly identity?: outputs.keyvault.ManagedServiceIdentityResponse;
     /**
-     * The supported Azure location where the managed HSM Pool should be created.
+     * The geo-location where the resource lives
      */
     readonly location?: string;
     /**
-     * The name of the managed HSM Pool.
+     * The name of the resource
      */
     readonly name: string;
     /**
@@ -83,24 +83,24 @@ export interface GetMHSMPrivateEndpointConnectionResult {
      */
     readonly sku?: outputs.keyvault.ManagedHsmSkuResponse;
     /**
-     * Metadata pertaining to creation and last modification of the key vault resource.
+     * Azure Resource Manager metadata containing createdBy and modifiedBy information.
      */
     readonly systemData: outputs.keyvault.SystemDataResponse;
     /**
-     * Resource tags
+     * Resource tags.
      */
     readonly tags?: {[key: string]: string};
     /**
-     * The resource type of the managed HSM Pool.
+     * The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
      */
     readonly type: string;
 }
 /**
  * Gets the specified private endpoint connection associated with the managed HSM Pool.
  *
- * Uses Azure REST API version 2024-11-01.
+ * Uses Azure REST API version 2026-02-01.
  *
- * Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-12-01-preview, 2025-05-01, 2026-02-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+ * Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-11-01, 2024-12-01-preview, 2025-05-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
  */
 export function getMHSMPrivateEndpointConnectionOutput(args: GetMHSMPrivateEndpointConnectionOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetMHSMPrivateEndpointConnectionResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -113,7 +113,7 @@ export function getMHSMPrivateEndpointConnectionOutput(args: GetMHSMPrivateEndpo
 
 export interface GetMHSMPrivateEndpointConnectionOutputArgs {
     /**
-     * Name of the managed HSM Pool
+     * The name of the managed HSM Pool.
      */
     name: pulumi.Input<string>;
     /**
@@ -121,7 +121,7 @@ export interface GetMHSMPrivateEndpointConnectionOutputArgs {
      */
     privateEndpointConnectionName: pulumi.Input<string>;
     /**
-     * Name of the resource group that contains the managed HSM pool.
+     * The name of the resource group. The name is case insensitive.
      */
     resourceGroupName: pulumi.Input<string>;
 }

@@ -155634,7 +155634,7 @@ export namespace keyvault {
      */
     export interface AccessPolicyEntry {
         /**
-         *  Application ID of the client making request on behalf of a principal
+         * Application ID of the client making request on behalf of a principal
          */
         applicationId?: string;
         /**
@@ -155656,7 +155656,7 @@ export namespace keyvault {
      */
     export interface AccessPolicyEntryResponse {
         /**
-         *  Application ID of the client making request on behalf of a principal
+         * Application ID of the client making request on behalf of a principal
          */
         applicationId?: string;
         /**
@@ -155824,6 +155824,10 @@ export namespace keyvault {
          */
         ipRules?: outputs.keyvault.MHSMIPRuleResponse[];
         /**
+         * The list of service tags.
+         */
+        serviceTags?: outputs.keyvault.MHSMServiceTagRuleResponse[];
+        /**
          * The list of virtual network rules.
          */
         virtualNetworkRules?: outputs.keyvault.MHSMVirtualNetworkRuleResponse[];
@@ -155881,6 +155885,16 @@ export namespace keyvault {
          * Indicates whether the connection has been approved, rejected or removed by the key vault owner.
          */
         status?: string;
+    }
+
+    /**
+     * A rule governing the accessibility of a managed hsm pool from a specific service tags.
+     */
+    export interface MHSMServiceTagRuleResponse {
+        /**
+         * Name of the service tag.
+         */
+        tag: string;
     }
 
     /**
@@ -156215,31 +156229,31 @@ export namespace keyvault {
     }
 
     /**
-     * Metadata pertaining to creation and last modification of the key vault resource.
+     * Metadata pertaining to creation and last modification of the resource.
      */
     export interface SystemDataResponse {
         /**
-         * The timestamp of the key vault resource creation (UTC).
+         * The timestamp of resource creation (UTC).
          */
         createdAt?: string;
         /**
-         * The identity that created the key vault resource.
+         * The identity that created the resource.
          */
         createdBy?: string;
         /**
-         * The type of identity that created the key vault resource.
+         * The type of identity that created the resource.
          */
         createdByType?: string;
         /**
-         * The timestamp of the key vault resource last modification (UTC).
+         * The timestamp of resource last modification (UTC)
          */
         lastModifiedAt?: string;
         /**
-         * The identity that last modified the key vault resource.
+         * The identity that last modified the resource.
          */
         lastModifiedBy?: string;
         /**
-         * The type of identity that last modified the key vault resource.
+         * The type of identity that last modified the resource.
          */
         lastModifiedByType?: string;
     }
@@ -156345,7 +156359,6 @@ export namespace keyvault {
     export function vaultPropertiesResponseProvideDefaults(val: VaultPropertiesResponse): VaultPropertiesResponse {
         return {
             ...val,
-            enableRbacAuthorization: (val.enableRbacAuthorization) ?? false,
             enableSoftDelete: (val.enableSoftDelete) ?? true,
             enabledForDeployment: (val.enabledForDeployment) ?? false,
             enabledForDiskEncryption: (val.enabledForDiskEncryption) ?? false,
