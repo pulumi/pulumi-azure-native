@@ -20,6 +20,7 @@ resources:
       resourceGroupName: ${resourceGroup.name}
       location: ${resourceGroup.location}
       properties:
+        enableRbacAuthorization: false
         sku:
           family: A
           name: standard

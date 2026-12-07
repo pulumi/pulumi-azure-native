@@ -13,6 +13,8 @@ const vault = new keyvault.Vault("vault", {
     resourceGroupName: resourceGroup.name,
     location: resourceGroup.location,
     properties: {
+        // Uses access policies; new vaults default to RBAC since API version 2026-02-01.
+        enableRbacAuthorization: false,
         sku: {
             family: keyvault.SkuFamily.A,
             name: keyvault.SkuName.Standard,

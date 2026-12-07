@@ -15,6 +15,7 @@ resources:
     properties:
       resourceGroupName: ${rg.name}
       properties:
+        enableRbacAuthorization: false
         accessPolicies:
           - objectId: ${clientConfig.objectId}
             permissions:
