@@ -83855,6 +83855,11 @@
     "resourceTypes": [
       {
         "apiVersions": [
+          "2026-10-01-preview",
+          "2026-06-01-preview",
+          "2026-05-15",
+          "2026-03-01-preview",
+          "2026-02-01",
           "2025-05-01",
           "2024-12-01-preview",
           "2024-11-01",
@@ -83871,6 +83876,11 @@
       },
       {
         "apiVersions": [
+          "2026-10-01-preview",
+          "2026-06-01-preview",
+          "2026-05-15",
+          "2026-03-01-preview",
+          "2026-02-01",
           "2025-05-01",
           "2024-12-01-preview",
           "2024-11-01",
@@ -83898,6 +83908,11 @@
       },
       {
         "apiVersions": [
+          "2026-10-01-preview",
+          "2026-06-01-preview",
+          "2026-05-15",
+          "2026-03-01-preview",
+          "2026-02-01",
           "2025-05-01",
           "2024-12-01-preview",
           "2024-11-01",
@@ -83953,6 +83968,7 @@
           "Norway West",
           "Germany West Central",
           "Italy North",
+          "Taiwan North",
           "Israel Central",
           "Australia Central 2",
           "Brazil Southeast",
@@ -83970,12 +83986,20 @@
           "Indonesia Central",
           "Chile Central",
           "Austria East",
-          "Belgium Central"
+          "Belgium Central",
+          "Denmark East",
+          "India South Central",
+          "Southeast Asia 3"
         ],
         "resourceType": "deletedManagedHSMs"
       },
       {
         "apiVersions": [
+          "2026-10-01-preview",
+          "2026-06-01-preview",
+          "2026-05-15",
+          "2026-03-01-preview",
+          "2026-02-01",
           "2025-05-01",
           "2024-12-01-preview",
           "2024-11-01",
@@ -84035,6 +84059,7 @@
           "Sweden Central",
           "Qatar Central",
           "Poland Central",
+          "Taiwan North",
           "Italy North",
           "Israel Central",
           "Mexico Central",
@@ -84045,6 +84070,9 @@
           "Chile Central",
           "Austria East",
           "Belgium Central",
+          "Denmark East",
+          "India South Central",
+          "Southeast Asia 3",
           "East US 2 EUAP",
           "Central US EUAP"
         ],
@@ -84052,6 +84080,11 @@
       },
       {
         "apiVersions": [
+          "2026-10-01-preview",
+          "2026-06-01-preview",
+          "2026-05-15",
+          "2026-03-01-preview",
+          "2026-02-01",
           "2025-05-01",
           "2024-12-01-preview",
           "2024-11-01",
@@ -84078,6 +84111,11 @@
       },
       {
         "apiVersions": [
+          "2026-10-01-preview",
+          "2026-06-01-preview",
+          "2026-05-15",
+          "2026-03-01-preview",
+          "2026-02-01",
           "2025-05-01",
           "2024-12-01-preview",
           "2024-11-01",
@@ -84137,6 +84175,7 @@
           "Sweden Central",
           "Qatar Central",
           "Poland Central",
+          "Taiwan North",
           "Italy North",
           "Israel Central",
           "Mexico Central",
@@ -84147,6 +84186,9 @@
           "Chile Central",
           "Austria East",
           "Belgium Central",
+          "Denmark East",
+          "India South Central",
+          "Southeast Asia 3",
           "Central US EUAP",
           "East US 2 EUAP"
         ],
@@ -84154,6 +84196,11 @@
       },
       {
         "apiVersions": [
+          "2026-10-01-preview",
+          "2026-06-01-preview",
+          "2026-05-15",
+          "2026-03-01-preview",
+          "2026-02-01",
           "2025-05-01",
           "2024-12-01-preview",
           "2024-11-01",
@@ -84209,6 +84256,7 @@
           "Norway West",
           "Germany West Central",
           "Italy North",
+          "Taiwan North",
           "Israel Central",
           "Australia Central 2",
           "Brazil Southeast",
@@ -84226,12 +84274,20 @@
           "Indonesia Central",
           "Chile Central",
           "Austria East",
-          "Belgium Central"
+          "Belgium Central",
+          "Denmark East",
+          "India South Central",
+          "Southeast Asia 3"
         ],
         "resourceType": "locations/deletedManagedHSMs"
       },
       {
         "apiVersions": [
+          "2026-10-01-preview",
+          "2026-06-01-preview",
+          "2026-05-15",
+          "2026-03-01-preview",
+          "2026-02-01",
           "2025-05-01",
           "2024-12-01-preview",
           "2024-11-01",
@@ -84291,6 +84347,7 @@
           "Sweden Central",
           "Qatar Central",
           "Poland Central",
+          "Taiwan North",
           "Italy North",
           "Israel Central",
           "Mexico Central",
@@ -84301,6 +84358,9 @@
           "Chile Central",
           "Austria East",
           "Belgium Central",
+          "Denmark East",
+          "India South Central",
+          "Southeast Asia 3",
           "East US 2 EUAP",
           "Central US EUAP"
         ],
@@ -84308,6 +84368,11 @@
       },
       {
         "apiVersions": [
+          "2026-10-01-preview",
+          "2026-06-01-preview",
+          "2026-05-15",
+          "2026-03-01-preview",
+          "2026-02-01",
           "2025-05-01",
           "2024-12-01-preview",
           "2024-11-01",
@@ -84375,17 +84440,26 @@
           "Korea South",
           "South Africa West",
           "UAE Central",
+          "Taiwan North",
           "New Zealand North",
           "Malaysia West",
           "Indonesia Central",
           "Chile Central",
           "Austria East",
-          "Belgium Central"
+          "Belgium Central",
+          "Denmark East",
+          "India South Central",
+          "Southeast Asia 3"
         ],
         "resourceType": "locations/managedHsmOperationResults"
       },
       {
         "apiVersions": [
+          "2026-10-01-preview",
+          "2026-06-01-preview",
+          "2026-05-15",
+          "2026-03-01-preview",
+          "2026-02-01",
           "2025-05-01",
           "2024-12-01-preview",
           "2024-11-01",
@@ -84452,15 +84526,24 @@
           "Italy North",
           "Malaysia West",
           "Indonesia Central",
+          "Taiwan North",
           "New Zealand North",
           "Chile Central",
           "Austria East",
-          "Belgium Central"
+          "Belgium Central",
+          "Denmark East",
+          "India South Central",
+          "Southeast Asia 3"
         ],
         "resourceType": "locations/notifyNetworkSecurityPerimeterUpdatesAvailable"
       },
       {
         "apiVersions": [
+          "2026-10-01-preview",
+          "2026-06-01-preview",
+          "2026-05-15",
+          "2026-03-01-preview",
+          "2026-02-01",
           "2025-05-01",
           "2024-12-01-preview",
           "2024-11-01",
@@ -84520,6 +84603,7 @@
           "Sweden Central",
           "Qatar Central",
           "Poland Central",
+          "Taiwan North",
           "Italy North",
           "Israel Central",
           "Mexico Central",
@@ -84530,6 +84614,9 @@
           "Chile Central",
           "Austria East",
           "Belgium Central",
+          "Denmark East",
+          "India South Central",
+          "Southeast Asia 3",
           "East US 2 EUAP",
           "Central US EUAP"
         ],
@@ -84537,6 +84624,11 @@
       },
       {
         "apiVersions": [
+          "2026-10-01-preview",
+          "2026-06-01-preview",
+          "2026-05-15",
+          "2026-03-01-preview",
+          "2026-02-01",
           "2025-05-01",
           "2024-12-01-preview",
           "2024-11-01",
@@ -84593,6 +84685,7 @@
           "Norway West",
           "Germany West Central",
           "Italy North",
+          "Taiwan North",
           "Israel Central",
           "Australia Central 2",
           "Brazil Southeast",
@@ -84610,12 +84703,20 @@
           "Indonesia Central",
           "Chile Central",
           "Austria East",
-          "Belgium Central"
+          "Belgium Central",
+          "Denmark East",
+          "India South Central",
+          "Southeast Asia 3"
         ],
         "resourceType": "managedHSMs"
       },
       {
         "apiVersions": [
+          "2026-10-01-preview",
+          "2026-06-01-preview",
+          "2026-05-15",
+          "2026-03-01-preview",
+          "2026-02-01",
           "2025-05-01",
           "2024-12-01-preview",
           "2024-11-01",
@@ -84664,6 +84765,7 @@
           "Norway West",
           "Germany West Central",
           "Italy North",
+          "Taiwan North",
           "Israel Central",
           "Australia Central 2",
           "Brazil Southeast",
@@ -84681,12 +84783,20 @@
           "Indonesia Central",
           "Chile Central",
           "Austria East",
-          "Belgium Central"
+          "Belgium Central",
+          "Denmark East",
+          "India South Central",
+          "Southeast Asia 3"
         ],
         "resourceType": "managedHSMs/keys"
       },
       {
         "apiVersions": [
+          "2026-10-01-preview",
+          "2026-06-01-preview",
+          "2026-05-15",
+          "2026-03-01-preview",
+          "2026-02-01",
           "2025-05-01",
           "2024-12-01-preview",
           "2024-11-01",
@@ -84735,6 +84845,7 @@
           "Norway West",
           "Germany West Central",
           "Italy North",
+          "Taiwan North",
           "Israel Central",
           "Australia Central 2",
           "Brazil Southeast",
@@ -84752,12 +84863,20 @@
           "Indonesia Central",
           "Chile Central",
           "Austria East",
-          "Belgium Central"
+          "Belgium Central",
+          "Denmark East",
+          "India South Central",
+          "Southeast Asia 3"
         ],
         "resourceType": "managedHSMs/keys/versions"
       },
       {
         "apiVersions": [
+          "2026-10-01-preview",
+          "2026-06-01-preview",
+          "2026-05-15",
+          "2026-03-01-preview",
+          "2026-02-01",
           "2025-05-01",
           "2024-12-01-preview",
           "2024-11-01",
@@ -84786,6 +84905,11 @@
       },
       {
         "apiVersions": [
+          "2026-10-01-preview",
+          "2026-06-01-preview",
+          "2026-05-15",
+          "2026-03-01-preview",
+          "2026-02-01",
           "2025-05-01",
           "2024-12-01-preview",
           "2024-11-01",
@@ -84846,6 +84970,7 @@
           "Sweden Central",
           "Qatar Central",
           "Poland Central",
+          "Taiwan North",
           "Italy North",
           "Israel Central",
           "Mexico Central",
@@ -84856,6 +84981,9 @@
           "Chile Central",
           "Austria East",
           "Belgium Central",
+          "Denmark East",
+          "India South Central",
+          "Southeast Asia 3",
           "East US 2 EUAP",
           "Central US EUAP"
         ],
@@ -84863,6 +84991,11 @@
       },
       {
         "apiVersions": [
+          "2026-10-01-preview",
+          "2026-06-01-preview",
+          "2026-05-15",
+          "2026-03-01-preview",
+          "2026-02-01",
           "2025-05-01",
           "2024-12-01-preview",
           "2024-11-01",
@@ -84923,6 +85056,7 @@
           "Sweden Central",
           "Qatar Central",
           "Poland Central",
+          "Taiwan North",
           "Italy North",
           "Israel Central",
           "Mexico Central",
@@ -84933,6 +85067,9 @@
           "Chile Central",
           "Austria East",
           "Belgium Central",
+          "Denmark East",
+          "India South Central",
+          "Southeast Asia 3",
           "East US 2 EUAP",
           "Central US EUAP"
         ],
@@ -84940,6 +85077,11 @@
       },
       {
         "apiVersions": [
+          "2026-10-01-preview",
+          "2026-06-01-preview",
+          "2026-05-15",
+          "2026-03-01-preview",
+          "2026-02-01",
           "2025-05-01",
           "2024-12-01-preview",
           "2024-11-01",
@@ -84998,6 +85140,7 @@
           "Sweden Central",
           "Qatar Central",
           "Poland Central",
+          "Taiwan North",
           "Italy North",
           "Israel Central",
           "Mexico Central",
@@ -85008,6 +85151,9 @@
           "Chile Central",
           "Austria East",
           "Belgium Central",
+          "Denmark East",
+          "India South Central",
+          "Southeast Asia 3",
           "East US 2 EUAP",
           "Central US EUAP"
         ],
@@ -85015,6 +85161,11 @@
       },
       {
         "apiVersions": [
+          "2026-10-01-preview",
+          "2026-06-01-preview",
+          "2026-05-15",
+          "2026-03-01-preview",
+          "2026-02-01",
           "2025-05-01",
           "2024-12-01-preview",
           "2024-11-01",
@@ -85071,6 +85222,7 @@
           "Sweden Central",
           "Qatar Central",
           "Poland Central",
+          "Taiwan North",
           "Italy North",
           "Israel Central",
           "Mexico Central",
@@ -85081,6 +85233,9 @@
           "Chile Central",
           "Austria East",
           "Belgium Central",
+          "Denmark East",
+          "India South Central",
+          "Southeast Asia 3",
           "East US 2 EUAP",
           "Central US EUAP"
         ],
@@ -85088,6 +85243,11 @@
       },
       {
         "apiVersions": [
+          "2026-10-01-preview",
+          "2026-06-01-preview",
+          "2026-05-15",
+          "2026-03-01-preview",
+          "2026-02-01",
           "2025-05-01",
           "2024-12-01-preview",
           "2024-11-01",
@@ -85144,6 +85304,7 @@
           "Sweden Central",
           "Qatar Central",
           "Poland Central",
+          "Taiwan North",
           "Italy North",
           "Israel Central",
           "Mexico Central",
@@ -85154,6 +85315,9 @@
           "Chile Central",
           "Austria East",
           "Belgium Central",
+          "Denmark East",
+          "India South Central",
+          "Southeast Asia 3",
           "East US 2 EUAP",
           "Central US EUAP"
         ],
@@ -85161,6 +85325,11 @@
       },
       {
         "apiVersions": [
+          "2026-10-01-preview",
+          "2026-06-01-preview",
+          "2026-05-15",
+          "2026-03-01-preview",
+          "2026-02-01",
           "2025-05-01",
           "2024-12-01-preview",
           "2024-11-01",
@@ -85221,6 +85390,7 @@
           "Sweden Central",
           "Qatar Central",
           "Poland Central",
+          "Taiwan North",
           "Italy North",
           "Israel Central",
           "Mexico Central",
@@ -85231,6 +85401,9 @@
           "Chile Central",
           "Austria East",
           "Belgium Central",
+          "Denmark East",
+          "India South Central",
+          "Southeast Asia 3",
           "East US 2 EUAP",
           "Central US EUAP"
         ],
