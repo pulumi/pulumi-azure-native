@@ -165,6 +165,36 @@ func TestKeyVaultSecretAndKeySoftDeleteRecovery(t *testing.T) {
 	assertrefresh.HasNoChanges(t, pt.Refresh(t))
 }
 
+// TestKeyVaultRbacDefaultOnlyAppliesToNewVaults is a regression test for issue #4860: API version
+// 2026-02-01 changed the spec default of enableRbacAuthorization to true, which the SDKs would send on
+// every PUT and so switch existing access-policy vaults to RBAC. The default is dropped (noDefaultMap),
+// so existing vaults keep their access model and only new vaults get Azure's RBAC default.
+func TestKeyVaultRbacDefaultOnlyAppliesToNewVaults(t *testing.T) {
+	t.Parallel()
+	pt := newPulumiTest(t, "keyvault-rbac-default/step1")
+	defer func() {
+		pt.Destroy(t)
+	}()
+
+	up := pt.Up(t)
+	assert.Equal(t, false, up.Outputs["vaultRbac"].Value)
+
+	// Old state has enableRbacAuthorization: false in its inputs and the program no longer sends it,
+	// so the vault is updated once, with the property omitted from the PUT body.
+	pt.UpdateSource(t, "test-programs", "keyvault-rbac-default", "step2")
+	up = pt.Up(t)
+	upSummary := changesummary.FromStringIntMap(*up.Summary.ResourceChanges)
+	assert.Equal(t, 1, upSummary[apitype.OpUpdate], "expected only the existing vault to be updated")
+	assert.Equal(t, 1, upSummary[apitype.OpCreate], "expected only the new vault to be created")
+
+	assert.Equal(t, false, up.Outputs["vaultRbac"].Value, "existing vault must keep using access policies")
+	assert.Equal(t, true, up.Outputs["newVaultRbac"].Value, "new vault should get Azure's RBAC default")
+
+	// The standalone AccessPolicy must survive the vault update.
+	assertrefresh.HasNoChanges(t, pt.Refresh(t))
+	assertpreview.HasNoChanges(t, pt.Preview(t))
+}
+
 func assertNonEmptyStringOutput(t *testing.T, up auto.UpResult, name string) {
 	t.Helper()
 	value, ok := up.Outputs[name].Value.(string)

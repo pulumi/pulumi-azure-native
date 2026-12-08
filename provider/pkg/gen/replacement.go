@@ -164,6 +164,13 @@ var caseInsensitiveDiffMap = map[openapi.ModuleName]map[string]codegen.StringSet
 // rejects (or misbehaves on) receiving the spec's own default value, i.e. that the spec documents a
 // default the RP won't actually accept on the wire for every flavour of the resource.
 var noDefaultMap = map[openapi.ModuleName]map[string]codegen.StringSet{
+	"KeyVault": {
+		// API version 2026-02-01 changed the spec default from false to true, but Azure applies it
+		// only on create. Sending it on every PUT would switch existing access-policy vaults to RBAC.
+		// Verified live that omitting it keeps an existing vault's model, while new vaults get RBAC.
+		// See https://github.com/pulumi/pulumi-azure-native/issues/4860.
+		"Vault": codegen.NewStringSet("enableRbacAuthorization"),
+	},
 	"ServiceBus": {
 		// The networkRuleSets/default sub-resource shares its publicNetworkAccess with the parent
 		// namespace: they are one and the same setting. The spec's `default: "Enabled"` makes the

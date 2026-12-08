@@ -27,7 +27,7 @@ class GetKeyResult:
     """
     The key resource.
     """
-    def __init__(__self__, attributes=None, azure_api_version=None, curve_name=None, id=None, key_ops=None, key_size=None, key_uri=None, key_uri_with_version=None, kty=None, location=None, name=None, release_policy=None, rotation_policy=None, tags=None, type=None):
+    def __init__(__self__, attributes=None, azure_api_version=None, curve_name=None, id=None, key_ops=None, key_size=None, key_uri=None, key_uri_with_version=None, kty=None, location=None, name=None, release_policy=None, rotation_policy=None, system_data=None, tags=None, type=None):
         if attributes and not isinstance(attributes, dict):
             raise TypeError("Expected argument 'attributes' to be a dict")
         pulumi.set(__self__, "attributes", attributes)
@@ -67,6 +67,9 @@ class GetKeyResult:
         if rotation_policy and not isinstance(rotation_policy, dict):
             raise TypeError("Expected argument 'rotation_policy' to be a dict")
         pulumi.set(__self__, "rotation_policy", rotation_policy)
+        if system_data and not isinstance(system_data, dict):
+            raise TypeError("Expected argument 'system_data' to be a dict")
+        pulumi.set(__self__, "system_data", system_data)
         if tags and not isinstance(tags, dict):
             raise TypeError("Expected argument 'tags' to be a dict")
         pulumi.set(__self__, "tags", tags)
@@ -102,7 +105,7 @@ class GetKeyResult:
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        Fully qualified identifier of the key vault resource.
+        Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
         """
         return pulumi.get(self, "id")
 
@@ -147,7 +150,7 @@ class GetKeyResult:
     @pulumi.getter
     def location(self) -> _builtins.str:
         """
-        Azure location of the key vault resource.
+        The supported Azure location where the managed HSM Pool should be created.
         """
         return pulumi.get(self, "location")
 
@@ -155,7 +158,7 @@ class GetKeyResult:
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Name of the key vault resource.
+        The name of the resource
         """
         return pulumi.get(self, "name")
 
@@ -176,10 +179,18 @@ class GetKeyResult:
         return pulumi.get(self, "rotation_policy")
 
     @_builtins.property
+    @pulumi.getter(name="systemData")
+    def system_data(self) -> 'outputs.SystemDataResponse':
+        """
+        Azure Resource Manager metadata containing createdBy and modifiedBy information.
+        """
+        return pulumi.get(self, "system_data")
+
+    @_builtins.property
     @pulumi.getter
     def tags(self) -> Mapping[str, _builtins.str]:
         """
-        Tags assigned to the key vault resource.
+        Resource tags
         """
         return pulumi.get(self, "tags")
 
@@ -187,7 +198,7 @@ class GetKeyResult:
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        Resource type of the key vault resource.
+        The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
         """
         return pulumi.get(self, "type")
 
@@ -211,6 +222,7 @@ class AwaitableGetKeyResult(GetKeyResult):
             name=self.name,
             release_policy=self.release_policy,
             rotation_policy=self.rotation_policy,
+            system_data=self.system_data,
             tags=self.tags,
             type=self.type)
 
@@ -222,12 +234,12 @@ def get_key(key_name: Optional[_builtins.str] = None,
     """
     Gets the current version of the specified key from the specified key vault.
 
-    Uses Azure REST API version 2024-11-01.
+    Uses Azure REST API version 2026-02-01.
 
-    Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-12-01-preview, 2025-05-01, 2026-02-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+    Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-11-01, 2024-12-01-preview, 2025-05-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 
     :param _builtins.str key_name: The name of the key to be retrieved.
-    :param _builtins.str resource_group_name: The name of the resource group which contains the specified key vault.
+    :param _builtins.str resource_group_name: The name of the resource group. The name is case insensitive.
     :param _builtins.str vault_name: The name of the vault which contains the key to be retrieved.
     """
     __args__ = dict()
@@ -251,6 +263,7 @@ def get_key(key_name: Optional[_builtins.str] = None,
         name=pulumi.get(__ret__, 'name'),
         release_policy=pulumi.get(__ret__, 'release_policy'),
         rotation_policy=pulumi.get(__ret__, 'rotation_policy'),
+        system_data=pulumi.get(__ret__, 'system_data'),
         tags=pulumi.get(__ret__, 'tags'),
         type=pulumi.get(__ret__, 'type'))
 def get_key_output(key_name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -260,12 +273,12 @@ def get_key_output(key_name: pulumi.Input[Optional[_builtins.str]] = None,
     """
     Gets the current version of the specified key from the specified key vault.
 
-    Uses Azure REST API version 2024-11-01.
+    Uses Azure REST API version 2026-02-01.
 
-    Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-12-01-preview, 2025-05-01, 2026-02-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+    Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-11-01, 2024-12-01-preview, 2025-05-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 
     :param _builtins.str key_name: The name of the key to be retrieved.
-    :param _builtins.str resource_group_name: The name of the resource group which contains the specified key vault.
+    :param _builtins.str resource_group_name: The name of the resource group. The name is case insensitive.
     :param _builtins.str vault_name: The name of the vault which contains the key to be retrieved.
     """
     __args__ = dict()
@@ -288,5 +301,6 @@ def get_key_output(key_name: pulumi.Input[Optional[_builtins.str]] = None,
         name=pulumi.get(__response__, 'name'),
         release_policy=pulumi.get(__response__, 'release_policy'),
         rotation_policy=pulumi.get(__response__, 'rotation_policy'),
+        system_data=pulumi.get(__response__, 'system_data'),
         tags=pulumi.get(__response__, 'tags'),
         type=pulumi.get(__response__, 'type')))

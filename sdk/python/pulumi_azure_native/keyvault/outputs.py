@@ -31,6 +31,7 @@ __all__ = [
     'MHSMPrivateEndpointConnectionItemResponse',
     'MHSMPrivateEndpointResponse',
     'MHSMPrivateLinkServiceConnectionStateResponse',
+    'MHSMServiceTagRuleResponse',
     'MHSMVirtualNetworkRuleResponse',
     'ManagedHSMSecurityDomainPropertiesResponse',
     'ManagedHsmPropertiesResponse',
@@ -90,7 +91,7 @@ class AccessPolicyEntry(dict):
         :param _builtins.str object_id: The object ID of a user, service principal or security group in the Azure Active Directory tenant for the vault. The object ID must be unique for the list of access policies.
         :param 'Permissions' permissions: Permissions the identity has for keys, secrets and certificates.
         :param _builtins.str tenant_id: The Azure Active Directory tenant ID that should be used for authenticating requests to the key vault.
-        :param _builtins.str application_id:  Application ID of the client making request on behalf of a principal
+        :param _builtins.str application_id: Application ID of the client making request on behalf of a principal
         """
         pulumi.set(__self__, "object_id", object_id)
         pulumi.set(__self__, "permissions", permissions)
@@ -126,7 +127,7 @@ class AccessPolicyEntry(dict):
     @pulumi.getter(name="applicationId")
     def application_id(self) -> Optional[_builtins.str]:
         """
-         Application ID of the client making request on behalf of a principal
+        Application ID of the client making request on behalf of a principal
         """
         return pulumi.get(self, "application_id")
 
@@ -168,7 +169,7 @@ class AccessPolicyEntryResponse(dict):
         :param _builtins.str object_id: The object ID of a user, service principal or security group in the Azure Active Directory tenant for the vault. The object ID must be unique for the list of access policies.
         :param 'PermissionsResponse' permissions: Permissions the identity has for keys, secrets and certificates.
         :param _builtins.str tenant_id: The Azure Active Directory tenant ID that should be used for authenticating requests to the key vault.
-        :param _builtins.str application_id:  Application ID of the client making request on behalf of a principal
+        :param _builtins.str application_id: Application ID of the client making request on behalf of a principal
         """
         pulumi.set(__self__, "object_id", object_id)
         pulumi.set(__self__, "permissions", permissions)
@@ -204,7 +205,7 @@ class AccessPolicyEntryResponse(dict):
     @pulumi.getter(name="applicationId")
     def application_id(self) -> Optional[_builtins.str]:
         """
-         Application ID of the client making request on behalf of a principal
+        Application ID of the client making request on behalf of a principal
         """
         return pulumi.get(self, "application_id")
 
@@ -605,6 +606,8 @@ class MHSMNetworkRuleSetResponse(dict):
             suggest = "default_action"
         elif key == "ipRules":
             suggest = "ip_rules"
+        elif key == "serviceTags":
+            suggest = "service_tags"
         elif key == "virtualNetworkRules":
             suggest = "virtual_network_rules"
 
@@ -623,6 +626,7 @@ class MHSMNetworkRuleSetResponse(dict):
                  bypass: Optional[_builtins.str] = None,
                  default_action: Optional[_builtins.str] = None,
                  ip_rules: Optional[Sequence['outputs.MHSMIPRuleResponse']] = None,
+                 service_tags: Optional[Sequence['outputs.MHSMServiceTagRuleResponse']] = None,
                  virtual_network_rules: Optional[Sequence['outputs.MHSMVirtualNetworkRuleResponse']] = None):
         """
         A set of rules governing the network accessibility of a managed hsm pool.
@@ -630,6 +634,7 @@ class MHSMNetworkRuleSetResponse(dict):
         :param _builtins.str bypass: Tells what traffic can bypass network rules. This can be 'AzureServices' or 'None'.  If not specified the default is 'AzureServices'.
         :param _builtins.str default_action: The default action when no rule from ipRules and from virtualNetworkRules match. This is only used after the bypass property has been evaluated.
         :param Sequence['MHSMIPRuleResponse'] ip_rules: The list of IP address rules.
+        :param Sequence['MHSMServiceTagRuleResponse'] service_tags: The list of service tags.
         :param Sequence['MHSMVirtualNetworkRuleResponse'] virtual_network_rules: The list of virtual network rules.
         """
         if bypass is not None:
@@ -638,6 +643,8 @@ class MHSMNetworkRuleSetResponse(dict):
             pulumi.set(__self__, "default_action", default_action)
         if ip_rules is not None:
             pulumi.set(__self__, "ip_rules", ip_rules)
+        if service_tags is not None:
+            pulumi.set(__self__, "service_tags", service_tags)
         if virtual_network_rules is not None:
             pulumi.set(__self__, "virtual_network_rules", virtual_network_rules)
 
@@ -664,6 +671,14 @@ class MHSMNetworkRuleSetResponse(dict):
         The list of IP address rules.
         """
         return pulumi.get(self, "ip_rules")
+
+    @_builtins.property
+    @pulumi.getter(name="serviceTags")
+    def service_tags(self) -> Optional[Sequence['outputs.MHSMServiceTagRuleResponse']]:
+        """
+        The list of service tags.
+        """
+        return pulumi.get(self, "service_tags")
 
     @_builtins.property
     @pulumi.getter(name="virtualNetworkRules")
@@ -852,6 +867,29 @@ class MHSMPrivateLinkServiceConnectionStateResponse(dict):
         Indicates whether the connection has been approved, rejected or removed by the key vault owner.
         """
         return pulumi.get(self, "status")
+
+
+@pulumi.output_type
+class MHSMServiceTagRuleResponse(dict):
+    """
+    A rule governing the accessibility of a managed hsm pool from a specific service tags.
+    """
+    def __init__(__self__, *,
+                 tag: _builtins.str):
+        """
+        A rule governing the accessibility of a managed hsm pool from a specific service tags.
+
+        :param _builtins.str tag: Name of the service tag.
+        """
+        pulumi.set(__self__, "tag", tag)
+
+    @_builtins.property
+    @pulumi.getter
+    def tag(self) -> _builtins.str:
+        """
+        Name of the service tag.
+        """
+        return pulumi.get(self, "tag")
 
 
 @pulumi.output_type
@@ -1909,7 +1947,7 @@ class SkuResponse(dict):
 @pulumi.output_type
 class SystemDataResponse(dict):
     """
-    Metadata pertaining to creation and last modification of the key vault resource.
+    Metadata pertaining to creation and last modification of the resource.
     """
     @staticmethod
     def __key_warning(key: str):
@@ -1946,14 +1984,14 @@ class SystemDataResponse(dict):
                  last_modified_by: Optional[_builtins.str] = None,
                  last_modified_by_type: Optional[_builtins.str] = None):
         """
-        Metadata pertaining to creation and last modification of the key vault resource.
+        Metadata pertaining to creation and last modification of the resource.
 
-        :param _builtins.str created_at: The timestamp of the key vault resource creation (UTC).
-        :param _builtins.str created_by: The identity that created the key vault resource.
-        :param _builtins.str created_by_type: The type of identity that created the key vault resource.
-        :param _builtins.str last_modified_at: The timestamp of the key vault resource last modification (UTC).
-        :param _builtins.str last_modified_by: The identity that last modified the key vault resource.
-        :param _builtins.str last_modified_by_type: The type of identity that last modified the key vault resource.
+        :param _builtins.str created_at: The timestamp of resource creation (UTC).
+        :param _builtins.str created_by: The identity that created the resource.
+        :param _builtins.str created_by_type: The type of identity that created the resource.
+        :param _builtins.str last_modified_at: The timestamp of resource last modification (UTC)
+        :param _builtins.str last_modified_by: The identity that last modified the resource.
+        :param _builtins.str last_modified_by_type: The type of identity that last modified the resource.
         """
         if created_at is not None:
             pulumi.set(__self__, "created_at", created_at)
@@ -1972,7 +2010,7 @@ class SystemDataResponse(dict):
     @pulumi.getter(name="createdAt")
     def created_at(self) -> Optional[_builtins.str]:
         """
-        The timestamp of the key vault resource creation (UTC).
+        The timestamp of resource creation (UTC).
         """
         return pulumi.get(self, "created_at")
 
@@ -1980,7 +2018,7 @@ class SystemDataResponse(dict):
     @pulumi.getter(name="createdBy")
     def created_by(self) -> Optional[_builtins.str]:
         """
-        The identity that created the key vault resource.
+        The identity that created the resource.
         """
         return pulumi.get(self, "created_by")
 
@@ -1988,7 +2026,7 @@ class SystemDataResponse(dict):
     @pulumi.getter(name="createdByType")
     def created_by_type(self) -> Optional[_builtins.str]:
         """
-        The type of identity that created the key vault resource.
+        The type of identity that created the resource.
         """
         return pulumi.get(self, "created_by_type")
 
@@ -1996,7 +2034,7 @@ class SystemDataResponse(dict):
     @pulumi.getter(name="lastModifiedAt")
     def last_modified_at(self) -> Optional[_builtins.str]:
         """
-        The timestamp of the key vault resource last modification (UTC).
+        The timestamp of resource last modification (UTC)
         """
         return pulumi.get(self, "last_modified_at")
 
@@ -2004,7 +2042,7 @@ class SystemDataResponse(dict):
     @pulumi.getter(name="lastModifiedBy")
     def last_modified_by(self) -> Optional[_builtins.str]:
         """
-        The identity that last modified the key vault resource.
+        The identity that last modified the resource.
         """
         return pulumi.get(self, "last_modified_by")
 
@@ -2012,7 +2050,7 @@ class SystemDataResponse(dict):
     @pulumi.getter(name="lastModifiedByType")
     def last_modified_by_type(self) -> Optional[_builtins.str]:
         """
-        The type of identity that last modified the key vault resource.
+        The type of identity that last modified the resource.
         """
         return pulumi.get(self, "last_modified_by_type")
 
@@ -2218,8 +2256,6 @@ class VaultPropertiesResponse(dict):
             pulumi.set(__self__, "access_policies", access_policies)
         if enable_purge_protection is not None:
             pulumi.set(__self__, "enable_purge_protection", enable_purge_protection)
-        if enable_rbac_authorization is None:
-            enable_rbac_authorization = False
         if enable_rbac_authorization is not None:
             pulumi.set(__self__, "enable_rbac_authorization", enable_rbac_authorization)
         if enable_soft_delete is None:

@@ -16,7 +16,7 @@ namespace Pulumi.AzureNative.KeyVault.Inputs
     public sealed class AccessPolicyEntryArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        ///  Application ID of the client making request on behalf of a principal
+        /// Application ID of the client making request on behalf of a principal
         /// </summary>
         [Input("applicationId")]
         public Input<string>? ApplicationId { get; set; }

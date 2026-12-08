@@ -1,0 +1,39 @@
+name: keyvault-rbac-default
+runtime: yaml
+description: An access-policy vault as previous provider versions deployed it, with the old `false` default sent explicitly
+variables:
+  clientConfig:
+    fn::invoke:
+      function: azure-native:authorization:getClientConfig
+
+resources:
+  rg:
+    type: azure-native:resources:ResourceGroup
+
+  vault:
+    type: azure-native:keyvault:Vault
+    properties:
+      resourceGroupName: ${rg.name}
+      properties:
+        enableRbacAuthorization: false
+        softDeleteRetentionInDays: 7
+        sku:
+          family: A
+          name: standard
+        tenantId: ${clientConfig.tenantId}
+
+  policy:
+    type: azure-native:keyvault:AccessPolicy
+    properties:
+      resourceGroupName: ${rg.name}
+      vaultName: ${vault.name}
+      policy:
+        objectId: ${clientConfig.objectId}
+        permissions:
+          secrets:
+            - get
+            - list
+        tenantId: ${clientConfig.tenantId}
+
+outputs:
+  vaultRbac: ${vault.properties.enableRbacAuthorization}

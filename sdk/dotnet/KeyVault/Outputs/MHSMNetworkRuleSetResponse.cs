@@ -29,6 +29,10 @@ namespace Pulumi.AzureNative.KeyVault.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.MHSMIPRuleResponse> IpRules;
         /// <summary>
+        /// The list of service tags.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.MHSMServiceTagRuleResponse> ServiceTags;
+        /// <summary>
         /// The list of virtual network rules.
         /// </summary>
         public readonly ImmutableArray<Outputs.MHSMVirtualNetworkRuleResponse> VirtualNetworkRules;
@@ -41,11 +45,14 @@ namespace Pulumi.AzureNative.KeyVault.Outputs
 
             ImmutableArray<Outputs.MHSMIPRuleResponse> ipRules,
 
+            ImmutableArray<Outputs.MHSMServiceTagRuleResponse> serviceTags,
+
             ImmutableArray<Outputs.MHSMVirtualNetworkRuleResponse> virtualNetworkRules)
         {
             Bypass = bypass;
             DefaultAction = defaultAction;
             IpRules = ipRules;
+            ServiceTags = serviceTags;
             VirtualNetworkRules = virtualNetworkRules;
         }
     }

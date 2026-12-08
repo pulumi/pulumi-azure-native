@@ -65,7 +65,7 @@ class GetVaultResult:
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        Fully qualified identifier of the key vault resource.
+        Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
         """
         return pulumi.get(self, "id")
 
@@ -81,7 +81,7 @@ class GetVaultResult:
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Name of the key vault resource.
+        The name of the resource
         """
         return pulumi.get(self, "name")
 
@@ -97,7 +97,7 @@ class GetVaultResult:
     @pulumi.getter(name="systemData")
     def system_data(self) -> 'outputs.SystemDataResponse':
         """
-        System metadata for the key vault.
+        Azure Resource Manager metadata containing createdBy and modifiedBy information.
         """
         return pulumi.get(self, "system_data")
 
@@ -113,7 +113,7 @@ class GetVaultResult:
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        Resource type of the key vault resource.
+        The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
         """
         return pulumi.get(self, "type")
 
@@ -140,11 +140,11 @@ def get_vault(resource_group_name: Optional[_builtins.str] = None,
     """
     Gets the specified Azure key vault.
 
-    Uses Azure REST API version 2024-11-01.
+    Uses Azure REST API version 2026-02-01.
 
-    Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-12-01-preview, 2025-05-01, 2026-02-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+    Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-11-01, 2024-12-01-preview, 2025-05-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 
-    :param _builtins.str resource_group_name: The name of the Resource Group to which the vault belongs.
+    :param _builtins.str resource_group_name: The name of the resource group. The name is case insensitive.
     :param _builtins.str vault_name: The name of the vault.
     """
     __args__ = dict()
@@ -168,11 +168,11 @@ def get_vault_output(resource_group_name: pulumi.Input[Optional[_builtins.str]] 
     """
     Gets the specified Azure key vault.
 
-    Uses Azure REST API version 2024-11-01.
+    Uses Azure REST API version 2026-02-01.
 
-    Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-12-01-preview, 2025-05-01, 2026-02-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+    Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-11-01, 2024-12-01-preview, 2025-05-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 
-    :param _builtins.str resource_group_name: The name of the Resource Group to which the vault belongs.
+    :param _builtins.str resource_group_name: The name of the resource group. The name is case insensitive.
     :param _builtins.str vault_name: The name of the vault.
     """
     __args__ = dict()

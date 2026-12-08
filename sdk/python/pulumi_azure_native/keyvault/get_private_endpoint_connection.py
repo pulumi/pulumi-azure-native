@@ -27,7 +27,7 @@ class GetPrivateEndpointConnectionResult:
     """
     Private endpoint connection resource.
     """
-    def __init__(__self__, azure_api_version=None, etag=None, id=None, location=None, name=None, private_endpoint=None, private_link_service_connection_state=None, provisioning_state=None, tags=None, type=None):
+    def __init__(__self__, azure_api_version=None, etag=None, id=None, location=None, name=None, private_endpoint=None, private_link_service_connection_state=None, provisioning_state=None, system_data=None, tags=None, type=None):
         if azure_api_version and not isinstance(azure_api_version, str):
             raise TypeError("Expected argument 'azure_api_version' to be a str")
         pulumi.set(__self__, "azure_api_version", azure_api_version)
@@ -52,6 +52,9 @@ class GetPrivateEndpointConnectionResult:
         if provisioning_state and not isinstance(provisioning_state, str):
             raise TypeError("Expected argument 'provisioning_state' to be a str")
         pulumi.set(__self__, "provisioning_state", provisioning_state)
+        if system_data and not isinstance(system_data, dict):
+            raise TypeError("Expected argument 'system_data' to be a dict")
+        pulumi.set(__self__, "system_data", system_data)
         if tags and not isinstance(tags, dict):
             raise TypeError("Expected argument 'tags' to be a dict")
         pulumi.set(__self__, "tags", tags)
@@ -79,7 +82,7 @@ class GetPrivateEndpointConnectionResult:
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        Fully qualified identifier of the key vault resource.
+        Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
         """
         return pulumi.get(self, "id")
 
@@ -95,7 +98,7 @@ class GetPrivateEndpointConnectionResult:
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Name of the key vault resource.
+        The name of the resource
         """
         return pulumi.get(self, "name")
 
@@ -124,6 +127,14 @@ class GetPrivateEndpointConnectionResult:
         return pulumi.get(self, "provisioning_state")
 
     @_builtins.property
+    @pulumi.getter(name="systemData")
+    def system_data(self) -> 'outputs.SystemDataResponse':
+        """
+        Azure Resource Manager metadata containing createdBy and modifiedBy information.
+        """
+        return pulumi.get(self, "system_data")
+
+    @_builtins.property
     @pulumi.getter
     def tags(self) -> Mapping[str, _builtins.str]:
         """
@@ -135,7 +146,7 @@ class GetPrivateEndpointConnectionResult:
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        Resource type of the key vault resource.
+        The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
         """
         return pulumi.get(self, "type")
 
@@ -154,6 +165,7 @@ class AwaitableGetPrivateEndpointConnectionResult(GetPrivateEndpointConnectionRe
             private_endpoint=self.private_endpoint,
             private_link_service_connection_state=self.private_link_service_connection_state,
             provisioning_state=self.provisioning_state,
+            system_data=self.system_data,
             tags=self.tags,
             type=self.type)
 
@@ -165,13 +177,13 @@ def get_private_endpoint_connection(private_endpoint_connection_name: Optional[_
     """
     Gets the specified private endpoint connection associated with the key vault.
 
-    Uses Azure REST API version 2024-11-01.
+    Uses Azure REST API version 2026-02-01.
 
-    Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-12-01-preview, 2025-05-01, 2026-02-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+    Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-11-01, 2024-12-01-preview, 2025-05-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 
     :param _builtins.str private_endpoint_connection_name: Name of the private endpoint connection associated with the key vault.
-    :param _builtins.str resource_group_name: Name of the resource group that contains the key vault.
-    :param _builtins.str vault_name: The name of the key vault.
+    :param _builtins.str resource_group_name: The name of the resource group. The name is case insensitive.
+    :param _builtins.str vault_name: The name of the vault.
     """
     __args__ = dict()
     __args__['privateEndpointConnectionName'] = private_endpoint_connection_name
@@ -189,6 +201,7 @@ def get_private_endpoint_connection(private_endpoint_connection_name: Optional[_
         private_endpoint=pulumi.get(__ret__, 'private_endpoint'),
         private_link_service_connection_state=pulumi.get(__ret__, 'private_link_service_connection_state'),
         provisioning_state=pulumi.get(__ret__, 'provisioning_state'),
+        system_data=pulumi.get(__ret__, 'system_data'),
         tags=pulumi.get(__ret__, 'tags'),
         type=pulumi.get(__ret__, 'type'))
 def get_private_endpoint_connection_output(private_endpoint_connection_name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -198,13 +211,13 @@ def get_private_endpoint_connection_output(private_endpoint_connection_name: pul
     """
     Gets the specified private endpoint connection associated with the key vault.
 
-    Uses Azure REST API version 2024-11-01.
+    Uses Azure REST API version 2026-02-01.
 
-    Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-12-01-preview, 2025-05-01, 2026-02-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+    Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-11-01, 2024-12-01-preview, 2025-05-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 
     :param _builtins.str private_endpoint_connection_name: Name of the private endpoint connection associated with the key vault.
-    :param _builtins.str resource_group_name: Name of the resource group that contains the key vault.
-    :param _builtins.str vault_name: The name of the key vault.
+    :param _builtins.str resource_group_name: The name of the resource group. The name is case insensitive.
+    :param _builtins.str vault_name: The name of the vault.
     """
     __args__ = dict()
     __args__['privateEndpointConnectionName'] = private_endpoint_connection_name
@@ -221,5 +234,6 @@ def get_private_endpoint_connection_output(private_endpoint_connection_name: pul
         private_endpoint=pulumi.get(__response__, 'private_endpoint'),
         private_link_service_connection_state=pulumi.get(__response__, 'private_link_service_connection_state'),
         provisioning_state=pulumi.get(__response__, 'provisioning_state'),
+        system_data=pulumi.get(__response__, 'system_data'),
         tags=pulumi.get(__response__, 'tags'),
         type=pulumi.get(__response__, 'type')))

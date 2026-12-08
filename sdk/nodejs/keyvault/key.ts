@@ -10,9 +10,9 @@ import * as utilities from "../utilities";
 /**
  * The key resource.
  *
- * Uses Azure REST API version 2024-11-01. In version 2.x of the Azure Native provider, it used API version 2023-02-01.
+ * Uses Azure REST API version 2026-02-01. In version 2.x of the Azure Native provider, it used API version 2023-02-01.
  *
- * Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-12-01-preview, 2025-05-01, 2026-02-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+ * Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-11-01, 2024-12-01-preview, 2025-05-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
  */
 export class Key extends pulumi.CustomResource {
     /**
@@ -71,11 +71,11 @@ export class Key extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly kty: pulumi.Output<string | undefined>;
     /**
-     * Azure location of the key vault resource.
+     * The supported Azure location where the managed HSM Pool should be created.
      */
     declare public /*out*/ readonly location: pulumi.Output<string>;
     /**
-     * Name of the key vault resource.
+     * The name of the resource
      */
     declare public /*out*/ readonly name: pulumi.Output<string>;
     /**
@@ -87,11 +87,15 @@ export class Key extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly rotationPolicy: pulumi.Output<outputs.keyvault.RotationPolicyResponse | undefined>;
     /**
-     * Tags assigned to the key vault resource.
+     * Azure Resource Manager metadata containing createdBy and modifiedBy information.
+     */
+    declare public /*out*/ readonly systemData: pulumi.Output<outputs.keyvault.SystemDataResponse>;
+    /**
+     * Resource tags
      */
     declare public readonly tags: pulumi.Output<{[key: string]: string}>;
     /**
-     * Resource type of the key vault resource.
+     * The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
      */
     declare public /*out*/ readonly type: pulumi.Output<string>;
 
@@ -132,6 +136,7 @@ export class Key extends pulumi.CustomResource {
             resourceInputs["name"] = undefined /*out*/;
             resourceInputs["releasePolicy"] = undefined /*out*/;
             resourceInputs["rotationPolicy"] = undefined /*out*/;
+            resourceInputs["systemData"] = undefined /*out*/;
             resourceInputs["type"] = undefined /*out*/;
         } else {
             resourceInputs["attributes"] = undefined /*out*/;
@@ -146,6 +151,7 @@ export class Key extends pulumi.CustomResource {
             resourceInputs["name"] = undefined /*out*/;
             resourceInputs["releasePolicy"] = undefined /*out*/;
             resourceInputs["rotationPolicy"] = undefined /*out*/;
+            resourceInputs["systemData"] = undefined /*out*/;
             resourceInputs["tags"] = undefined /*out*/;
             resourceInputs["type"] = undefined /*out*/;
         }
@@ -161,7 +167,7 @@ export class Key extends pulumi.CustomResource {
  */
 export interface KeyArgs {
     /**
-     * The name of the key to be created. The value you provide may be copied globally for the purpose of running the service. The value provided should not include personally identifiable or sensitive information.
+     * The name of the key to be retrieved.
      */
     keyName?: pulumi.Input<string | undefined>;
     /**
@@ -169,7 +175,7 @@ export interface KeyArgs {
      */
     properties: pulumi.Input<inputs.keyvault.KeyPropertiesArgs>;
     /**
-     * The name of the resource group which contains the specified key vault.
+     * The name of the resource group. The name is case insensitive.
      */
     resourceGroupName: pulumi.Input<string>;
     /**
@@ -177,7 +183,7 @@ export interface KeyArgs {
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * The name of the key vault which contains the key to be created.
+     * The name of the vault which contains the key to be retrieved.
      */
     vaultName: pulumi.Input<string>;
 }
