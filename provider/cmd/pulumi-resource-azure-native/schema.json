@@ -830395,8 +830395,7 @@
                 },
                 "location": {
                     "type": "string",
-                    "description": "The geo-location where the resource lives",
-                    "willReplaceOnChanges": true
+                    "description": "The geo-location where the resource lives"
                 },
                 "name": {
                     "type": "string",
@@ -830546,8 +830545,7 @@
                 },
                 "location": {
                     "type": "string",
-                    "description": "The geo-location where the resource lives",
-                    "willReplaceOnChanges": true
+                    "description": "The geo-location where the resource lives"
                 },
                 "name": {
                     "type": "string",

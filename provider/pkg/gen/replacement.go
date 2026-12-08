@@ -83,12 +83,6 @@ var forceNewMap = map[openapi.ModuleName]map[string]codegen.StringSet{
 	"Insights": {
 		"Component": codegen.NewStringSet(), // covered by x-ms-mutability
 	},
-	"KeyVault": {
-		// Marked x-ms-mutability [create, read] up to API version 2024-11-01; the TypeSpec-generated
-		// specs from 2025-05-01 on dropped that, but a Managed HSM still cannot move regions in place.
-		"ManagedHsm":                    codegen.NewStringSet("location"),
-		"MHSMPrivateEndpointConnection": codegen.NewStringSet("location"),
-	},
 	"Monitor": {
 		// scopes has no x-ms-mutability extension in the spec, but Azure rejects any change to it with
 		// 400 "Scope can not be updated" (verified live, including same-type and multi-resource
