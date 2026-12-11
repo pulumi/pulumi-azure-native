@@ -255,9 +255,8 @@ jobs:
     # *calling* workflow's filename rather than this one (see
     # https://docs.npmjs.com/trusted-publishers), so both entry points that call
     # publish.yml -- release.yml (tagged releases) and master.yml (continuous
-    # dev/prerelease builds) -- must each be registered as a separate Trusted Publisher on
-    # npmjs.com, with Environment name set to `publish-npm` to match the environment below.
-    environment: publish-npm
+    # dev/prerelease builds) -- are registered as separate Trusted Publishers on npmjs.com,
+    # with the environment left empty on both.
     permissions:
       id-token: write # For npm trusted publishing (OIDC).
       contents: read
@@ -269,11 +268,6 @@ jobs:
 
       - name: Install Languages & Frameworks
         uses: ./.github/actions/install
-
-      - name: Ensure npm meets the trusted-publishing floor
-        # Trusted publishing requires npm >= 11.5.1 and Node >= 22.14; the install action's
-        # Node 22 setup ships an older bundled npm.
-        run: npm install -g npm@11.5.1
 
       - name: Download nodejs SDK
         uses: actions/download-artifact@v4
@@ -291,9 +285,11 @@ jobs:
 
       - name: Publish Node.JS SDK
         working-directory: sdk/nodejs/bin
-        # No token: npm CLI authenticates via OIDC (trusted publishing) using the job's
-        # id-token permission above.
         run: npm publish --tag "${{ steps.tag.outputs.tag }}"
+        env:
+          # Empty: npm CLI authenticates via OIDC (trusted publishing) using the job's
+          # id-token permission above, not a long-lived token.
+          NODE_AUTH_TOKEN: ""
 
       - if: failure() && github.event_name == 'push'
         name: Notify Slack
