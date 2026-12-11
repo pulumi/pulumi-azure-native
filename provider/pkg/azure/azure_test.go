@@ -55,7 +55,7 @@ func TestIsNotFound(t *testing.T) {
 		// Test all valid "not found" error codes
 		validCodes := []string{"NotFound", "ResourceNotFound", "ResourceGroupNotFound", "LockNotFound", "StorageAccountNotFound",
 			"ContainerNotFound", "ShareNotFound", "QueueNotFound", "ManagementPolicyNotFound", "BlobInventoryPolicyNotFound",
-			"ObjectReplicationPolicyNotFound"}
+			"ObjectReplicationPolicyNotFound", "UserErrorGenericResourceNotFound"}
 		for _, code := range validCodes {
 			assert.True(t, IsNotFound(&azcore.ResponseError{
 				StatusCode: http.StatusNotFound,
@@ -91,7 +91,7 @@ func TestIsNotFound(t *testing.T) {
 		// Test all valid "not found" error codes
 		validCodes := []string{"NotFound", "ResourceNotFound", "ResourceGroupNotFound", "LockNotFound", "StorageAccountNotFound",
 			"ContainerNotFound", "ShareNotFound", "QueueNotFound", "ManagementPolicyNotFound", "BlobInventoryPolicyNotFound",
-			"ObjectReplicationPolicyNotFound"}
+			"ObjectReplicationPolicyNotFound", "UserErrorGenericResourceNotFound"}
 		for _, code := range validCodes {
 			assert.True(t, IsNotFound(&PulumiAzcoreResponseError{
 				StatusCode: http.StatusNotFound,
