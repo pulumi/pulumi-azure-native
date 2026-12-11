@@ -250,25 +250,30 @@ jobs:
     runs-on: pulumi-ubuntu-8core
     name: publish-nodejs-sdk
     needs: publish-provider
+    # npm's Trusted Publisher policy is bound to (repo, workflow filename, optional
+    # environment name). This job runs via `workflow_call`, and npm validates against the
+    # *calling* workflow's filename rather than this one (see
+    # https://docs.npmjs.com/trusted-publishers), so both entry points that call
+    # publish.yml -- release.yml (tagged releases) and master.yml (continuous
+    # dev/prerelease builds) -- must each be registered as a separate Trusted Publisher on
+    # npmjs.com, with Environment name set to `publish-npm` to match the environment below.
+    environment: publish-npm
     permissions:
-      id-token: write # For ESC secrets.
+      id-token: write # For npm trusted publishing (OIDC).
+      contents: read
     steps:
       - name: Checkout Repo
         uses: actions/checkout@v4
         with:
           submodules: true
 
-      - env:
-          ESC_ACTION_ENVIRONMENT: github-secrets/${{ github.repository_owner }}-${{ github.event.repository.name }}
-          ESC_ACTION_OIDC_AUTH: "true"
-          ESC_ACTION_OIDC_ORGANIZATION: pulumi
-          ESC_ACTION_OIDC_REQUESTED_TOKEN_TYPE: urn:pulumi:token-type:access_token:organization
-        id: esc-secrets
-        name: Fetch secrets from ESC
-        uses: pulumi/esc-action@9eb774255b1a4afb7855678ae8d4a77359da0d9b
-
       - name: Install Languages & Frameworks
         uses: ./.github/actions/install
+
+      - name: Ensure npm meets the trusted-publishing floor
+        # Trusted publishing requires npm >= 11.5.1 and Node >= 22.14; the install action's
+        # Node 22 setup ships an older bundled npm.
+        run: npm install -g npm@11.5.1
 
       - name: Download nodejs SDK
         uses: actions/download-artifact@v4
@@ -286,9 +291,9 @@ jobs:
 
       - name: Publish Node.JS SDK
         working-directory: sdk/nodejs/bin
+        # No token: npm CLI authenticates via OIDC (trusted publishing) using the job's
+        # id-token permission above.
         run: npm publish --tag "${{ steps.tag.outputs.tag }}"
-        env:
-          NODE_AUTH_TOKEN: ${{ steps.esc-secrets.outputs.NPM_TOKEN }}
 
       - if: failure() && github.event_name == 'push'
         name: Notify Slack
