@@ -283,6 +283,13 @@ jobs:
         id: tag
         run: echo "tag=$(./.github/scripts/calculate-npm-tag.sh "${{ inputs.version }}")" >> "$GITHUB_OUTPUT"
 
+      # npm trusted publishing (OIDC) needs npm >= 11.5.1. Node 22 bundles npm 10.9,
+      # so publish with Node 24 (npm 11).
+      - name: Setup Node for npm trusted publishing
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
       - name: Publish Node.JS SDK
         working-directory: sdk/nodejs/bin
         run: npm publish --tag "${{ steps.tag.outputs.tag }}"
