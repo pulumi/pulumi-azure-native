@@ -143,8 +143,10 @@ jobs:
     runs-on: pulumi-ubuntu-8core
     name: publish-python-sdk
     needs: publish-provider
+    # PyPI trusted publishing matches the job_workflow_ref claim, which names this
+    # reusable workflow (publish.yml), not the caller.
     permissions:
-      id-token: write # For ESC secrets.
+      id-token: write # For ESC secrets and PyPI trusted publishing (OIDC).
     steps:
       - name: Checkout Repo
         uses: actions/checkout@v4
@@ -174,13 +176,14 @@ jobs:
           ${{github.workspace}}/sdk/python
 
       - name: Install Twine
-        run: python -m pip install pip twine
+        run: python -m pip install pip 'twine>=6.1.0'
 
+      # No -u/-p: twine (>= 6.1.0) defaults to __token__ on PyPI and exchanges the
+      # GitHub OIDC token for a short-lived upload token (trusted publishing).
       - name: Publish PyPi Package
         run: >
           twine upload
-          -u "__token__"
-          -p "${{ steps.esc-secrets.outputs.PYPI_API_TOKEN }}"
+          --non-interactive
           "${{ github.workspace }}/sdk/python/bin/dist/*"
           --skip-existing
           --verbose
@@ -197,8 +200,10 @@ jobs:
     runs-on: pulumi-ubuntu-8core
     name: publish-dotnet-sdk
     needs: publish-provider
+    # NuGet trusted publishing matches the job_workflow_ref claim, which names this
+    # reusable workflow (publish.yml), not the caller.
     permissions:
-      id-token: write # For ESC secrets.
+      id-token: write # For ESC secrets and NuGet trusted publishing (OIDC).
     steps:
       - name: Checkout Repo
         uses: actions/checkout@v4
@@ -233,10 +238,18 @@ jobs:
         run: tar -zxf ${{github.workspace}}/sdk/dotnet.tar.gz -C
           ${{github.workspace}}/sdk/dotnet
 
+      - name: Log in to NuGet with OIDC
+        id: nuget-login
+        uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
+        with:
+          user: ${{ steps.esc-secrets.outputs.NUGET_USER }}
+
       - name: Publish NuGet Package
         run: |
           find "sdk/dotnet/bin/Debug/" -name 'Pulumi.*.nupkg' \
-            -exec dotnet nuget push -k "${{ steps.esc-secrets.outputs.NUGET_PUBLISH_KEY }}" -s https://api.nuget.org/v3/index.json {} ';'
+            -exec dotnet nuget push -k "${NUGET_API_KEY}" -s https://api.nuget.org/v3/index.json {} ';'
+        env:
+          NUGET_API_KEY: ${{ steps.nuget-login.outputs.NUGET_API_KEY }}
 
       - if: failure() && github.event_name == 'push'
         name: Notify Slack
