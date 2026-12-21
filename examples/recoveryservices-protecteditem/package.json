@@ -7,6 +7,6 @@
     },
     "dependencies": {
         "@pulumi/azure-native": "3.32.2",
-        "@pulumi/pulumi": "3.281.0"
+        "@pulumi/pulumi": "3.282.0"
     }
 }
