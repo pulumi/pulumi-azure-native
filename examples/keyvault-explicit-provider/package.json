@@ -6,6 +6,6 @@
     },
     "dependencies": {
         "@pulumi/pulumi": "3.283.0",
-        "@pulumi/random": "4.21.6"
+        "@pulumi/random": "4.21.7"
     }
 }
