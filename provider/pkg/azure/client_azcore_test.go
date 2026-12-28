@@ -999,6 +999,43 @@ func TestNewResponseError(t *testing.T) {
 	})
 }
 
+// TestIsNotFoundWithoutErrorCode is a regression test for issue #4964: Azure answers a GET of a deleted Postgres
+// administrator with a 404 that has neither a body nor an error code.
+func TestIsNotFoundWithoutErrorCode(t *testing.T) {
+	armHeader := http.Header{"X-Ms-Routing-Request-Id": []string{"WESTEUROPE:20260101T000000Z:00000000-0000-0000-0000-000000000000"}}
+
+	for name, tc := range map[string]struct {
+		method   string
+		header   http.Header
+		body     string
+		expected bool
+	}{
+		"empty response from ARM":      {method: http.MethodGet, header: armHeader, expected: true},
+		"empty response from a proxy":  {method: http.MethodGet, header: http.Header{}},
+		"ARM response with other code": {method: http.MethodGet, header: armHeader, body: `{"error": {"code": "InvalidResourceType"}}`},
+		"ARM response with other body": {method: http.MethodGet, header: armHeader, body: `<html>not found</html>`},
+		"HEAD response from ARM":       {method: http.MethodHead, header: armHeader},
+	} {
+		t.Run(name, func(t *testing.T) {
+			client := newClientWithPreparedResponses([]*http.Response{{
+				StatusCode: http.StatusNotFound,
+				Header:     tc.header,
+				Body:       io.NopCloser(strings.NewReader(tc.body)),
+				Request:    &http.Request{Method: tc.method, URL: &url.URL{}},
+			}})
+
+			var err error
+			if tc.method == http.MethodHead {
+				err = client.Head(context.Background(), "/subscriptions/123", "2022-09-01")
+			} else {
+				_, err = client.Get(context.Background(), "/subscriptions/123", "2022-09-01", nil)
+			}
+			require.Error(t, err)
+			assert.Equal(t, tc.expected, IsNotFound(err))
+		})
+	}
+}
+
 func TestIsWatchlistDelete(t *testing.T) {
 	watchlistID := "/subscriptions/sub/resourceGroups/rg/providers/Microsoft.OperationalInsights/" +
 		"workspaces/ws/providers/Microsoft.SecurityInsights/Watchlists/my-watchlist"
