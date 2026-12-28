@@ -14,6 +14,7 @@ import (
 
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
 	_ "github.com/Azure/azure-sdk-for-go/sdk/azcore/arm/runtime"
+	"github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime"
 	"github.com/pulumi/pulumi/sdk/v3/go/common/util/logging"
 )
 
@@ -39,7 +40,8 @@ func BuildUserAgent(partnerID string) (userAgent string) {
 	return
 }
 
-// IsNotFound returns true if the error is a HTTP 404 with a valid Azure "not found" error code.
+// IsNotFound returns true if the error is a HTTP 404 with a valid Azure "not found" error code, or one without any
+// error code or body that demonstrably came from Azure Resource Manager.
 // This helps distinguish legitimate Azure "not found" responses from proxy/WAF 404 responses.
 func IsNotFound(err error) bool {
 	validNotFoundCodes := map[string]bool{
@@ -79,6 +81,17 @@ func IsNotFound(err error) bool {
 			// Check if ErrorCode contains a valid Azure error code
 			if validNotFoundCodes[responseError.ErrorCode] {
 				return true
+			}
+			// Some services, such as Postgres administrators, report a missing resource with neither an error code nor
+			// a body. Accept that only if ARM routed the response: a proxy/WAF that answers on its own doesn't set this
+			// header. HEAD responses never have a body, so there its absence could be hiding a different error.
+			// See pulumi/pulumi-azure-native#4964.
+			if resp := responseError.RawResponse; responseError.ErrorCode == "" && resp != nil &&
+				resp.Header.Get("x-ms-routing-request-id") != "" &&
+				(resp.Request == nil || resp.Request.Method != http.MethodHead) {
+				if body, err := runtime.Payload(resp); err == nil && len(body) == 0 {
+					return true
+				}
 			}
 			logging.V(3).Infof("Received HTTP 404 without valid Azure error code (ErrorCode=%q). "+
 				"This may indicate a proxy/WAF response rather than a legitimate Azure resource not found error.",
