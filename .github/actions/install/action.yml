@@ -51,4 +51,4 @@ runs:
       if: inputs.skip_dotnet_and_java != 'true'
       uses: gradle/actions/setup-gradle@v4
       with:
-        gradle-version: "8.13"
+        gradle-version: "8.14.9"
