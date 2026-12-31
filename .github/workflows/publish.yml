@@ -346,7 +346,7 @@ jobs:
         if: inputs.prerelease == false
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: 8.13
+          gradle-version: 8.14.9
 
       - name: Publish Java SDK
         # Maven doesn't use lock files and version ranges can't exclude prereleases.
